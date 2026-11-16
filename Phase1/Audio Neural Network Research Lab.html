@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Audio Neural Network Research Lab</title>
+<style>
+:root {
+  --bg:#0a0e14;--surface:#111720;--surface2:#1a2230;--surface3:#202c3e;
+  --border:rgba(100,160,255,0.12);--border2:rgba(100,160,255,0.22);
+  --text:#e8eef8;--text2:#8ea5c8;--text3:#5a7299;
+  --accent:#3d8bff;--accent2:#1a5cd4;--green:#22c97a;--amber:#f0a234;
+  --coral:#ff6b5e;--purple:#a78bfa;--teal:#2dd4bf;--radius:8px;
+  --mono:'Courier New',monospace;--pad:env(safe-area-inset-top,0px);
+  box-sizing:border-box;padding-top:var(--pad);
+}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0;}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.6;}
+a{color:var(--accent);text-decoration:none;}a:hover{text-decoration:underline;}
+#app{display:flex;flex-direction:column;min-height:100%;}
+header{border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;gap:1.5rem;height:56px;position:sticky;top:0;z-index:100;background:rgba(10,14,20,0.92);backdrop-filter:blur(12px);}
+.logo{display:flex;align-items:center;gap:0.6rem;font-size:14px;font-weight:600;letter-spacing:0.04em;color:var(--text);}
+.logo-mark{width:28px;height:28px;background:linear-gradient(135deg,#3d8bff,#a78bfa);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+nav{display:flex;gap:0.25rem;margin-left:auto;}
+nav button{background:none;border:none;color:var(--text2);font-size:13px;padding:6px 14px;border-radius:6px;cursor:pointer;transition:all 0.15s;}
+nav button:hover{background:var(--surface2);color:var(--text);}
+nav button.active{background:var(--surface2);color:var(--accent);font-weight:500;}
+main{display:flex;flex:1;overflow:hidden;}
+.sidebar{width:240px;flex-shrink:0;border-right:1px solid var(--border);background:var(--surface);overflow-y:auto;padding:1rem 0;}
+.content{flex:1;overflow-y:auto;padding:2rem;}
+.sidebar-section{padding:0.5rem 1rem 0.25rem;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);}
+.sidebar-item{display:flex;align-items:center;gap:0.6rem;padding:0.5rem 1rem;font-size:13px;cursor:pointer;color:var(--text2);transition:all 0.12s;border-left:2px solid transparent;}
+.sidebar-item:hover{background:var(--surface2);color:var(--text);}
+.sidebar-item.active{background:rgba(61,139,255,0.08);color:var(--accent);border-left-color:var(--accent);}
+.sidebar-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.sidebar-count{margin-left:auto;background:var(--surface3);color:var(--text3);font-size:11px;padding:1px 6px;border-radius:10px;}
+.page{display:none;}.page.visible{display:block;}
+.page-header{margin-bottom:2rem;}
+.page-title{font-size:22px;font-weight:600;color:var(--text);margin-bottom:0.4rem;}
+.page-subtitle{font-size:14px;color:var(--text2);}
+.filters{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.filter-btn{padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;background:var(--surface2);border:1px solid var(--border);color:var(--text2);transition:all 0.12s;}
+.filter-btn:hover{border-color:var(--border2);color:var(--text);}
+.filter-btn.active{background:rgba(61,139,255,0.15);border-color:var(--accent);color:var(--accent);}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;}
+.model-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.25rem;cursor:pointer;transition:all 0.15s;position:relative;}
+.model-card:hover{border-color:var(--border2);transform:translateY(-1px);background:var(--surface2);}
+.model-card.selected{border-color:var(--accent);background:rgba(61,139,255,0.06);}
+.card-header{display:flex;align-items:flex-start;gap:0.75rem;margin-bottom:0.75rem;}
+.card-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.card-meta{flex:1;min-width:0;}
+.card-name{font-size:13px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.card-org{font-size:12px;color:var(--text3);}
+.card-desc{font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:0.9rem;}
+.card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;}
+.stat{text-align:center;background:var(--surface3);border-radius:6px;padding:0.4rem;}
+.stat-val{font-size:12px;font-weight:600;font-family:var(--mono);color:var(--text);}
+.stat-key{font-size:10px;color:var(--text3);}
+.card-tags{display:flex;gap:0.35rem;flex-wrap:wrap;margin-top:0.75rem;}
+.tag{font-size:10px;padding:2px 7px;border-radius:4px;background:var(--surface3);color:var(--text3);border:1px solid var(--border);}
+.detail-panel{position:fixed;right:0;top:56px;bottom:0;width:380px;background:var(--surface);border-left:1px solid var(--border);overflow-y:auto;padding:1.5rem;transform:translateX(100%);transition:transform 0.25s ease;z-index:50;}
+.detail-panel.open{transform:translateX(0);}
+.detail-close{position:absolute;top:1rem;right:1rem;background:var(--surface2);border:1px solid var(--border);color:var(--text2);width:28px;height:28px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.detail-close:hover{background:var(--surface3);color:var(--text);}
+.lab-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:900px){.lab-layout{grid-template-columns:1fr;}}
+.lab-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem;}
+.lab-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem;}
+.record-btn{width:100%;padding:0.75rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:13px;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;justify-content:center;gap:0.5rem;}
+.record-btn:hover{border-color:var(--border2);}
+.record-btn.recording{background:rgba(255,107,94,0.15);border-color:var(--coral);color:var(--coral);}
+.record-btn.recording .dot{animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor;}
+.waveform{height:60px;background:var(--surface3);border-radius:6px;margin:0.75rem 0;overflow:hidden;position:relative;}
+.waveform canvas{position:absolute;inset:0;width:100%;height:100%;}
+.model-select{width:100%;padding:0.5rem 0.75rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface3);color:var(--text);font-size:13px;margin-bottom:0.75rem;cursor:pointer;appearance:none;}
+.model-select:focus{outline:none;border-color:var(--accent);}
+.run-btn{width:100%;padding:0.65rem;border-radius:var(--radius);border:none;background:var(--accent);color:white;font-size:13px;font-weight:600;cursor:pointer;transition:all 0.15s;}
+.run-btn:hover:not(:disabled){background:var(--accent2);}
+.run-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.result-label{font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;}
+.result-content{background:var(--surface3);border:1px solid var(--border);border-radius:6px;padding:0.75rem;font-size:12px;font-family:var(--mono);color:var(--text2);min-height:60px;white-space:pre-wrap;line-height:1.6;}
+.confidence-bar{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;}
+.conf-label{font-size:12px;color:var(--text2);width:120px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.conf-track{flex:1;height:6px;background:var(--surface3);border-radius:3px;overflow:hidden;}
+.conf-fill{height:100%;border-radius:3px;transition:width 0.6s ease;}
+.conf-pct{font-size:11px;color:var(--text3);font-family:var(--mono);width:36px;text-align:right;}
+.bench-table{width:100%;border-collapse:collapse;font-size:12px;}
+.bench-table th{text-align:left;padding:0.5rem 0.75rem;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);border-bottom:1px solid var(--border);}
+.bench-table td{padding:0.5rem 0.75rem;border-bottom:1px solid rgba(100,160,255,0.06);color:var(--text2);}
+.bench-table tr:last-child td{border-bottom:none;}
+.bench-table tr:hover td{background:var(--surface2);}
+.score-bar{display:inline-block;height:4px;border-radius:2px;vertical-align:middle;margin-left:6px;}
+.upload-zone{border:2px dashed var(--border2);border-radius:8px;padding:1.5rem;text-align:center;cursor:pointer;transition:all 0.15s;font-size:13px;color:var(--text3);}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--accent);color:var(--accent);background:rgba(61,139,255,0.04);}
+.info-row{display:flex;gap:0.5rem;margin-bottom:0.5rem;font-size:12px;}
+.info-key{color:var(--text3);width:110px;flex-shrink:0;}
+.info-val{color:var(--text2);}
+.info-val code{background:var(--surface3);padding:1px 5px;border-radius:3px;font-family:var(--mono);font-size:11px;}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500;}
+.chip-green{background:rgba(34,201,122,0.12);color:var(--green);}
+.chip-amber{background:rgba(240,162,52,0.12);color:var(--amber);}
+.chip-blue{background:rgba(61,139,255,0.12);color:var(--accent);}
+.chip-purple{background:rgba(167,139,250,0.12);color:var(--purple);}
+.chip-teal{background:rgba(45,212,191,0.12);color:var(--teal);}
+.divider{border:none;border-top:1px solid var(--border);margin:1.25rem 0;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:var(--text3);}
+.tabs{display:flex;gap:0.25rem;margin-bottom:1.5rem;border-bottom:1px solid var(--border);}
+.tab{padding:0.5rem 1rem;font-size:13px;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:500;}
+.progress-bar{height:4px;background:var(--surface3);border-radius:2px;overflow:hidden;margin:0.5rem 0;}
+.progress-fill{height:100%;background:var(--accent);border-radius:2px;transition:width 0.3s;}
+.status-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:10px;font-weight:500;}
+.badge-ready{background:rgba(34,201,122,0.15);color:var(--green);}
+.badge-loading{background:rgba(61,139,255,0.15);color:var(--accent);}
+.badge-idle{background:rgba(90,114,153,0.2);color:var(--text3);}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;}
+.tts-textarea{width:100%;min-height:80px;padding:0.6rem 0.75rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface3);color:var(--text);font-size:13px;resize:vertical;font-family:inherit;}
+.tts-textarea:focus{outline:none;border-color:var(--accent);}
+.speak-btn{width:100%;padding:0.65rem;border-radius:var(--radius);border:none;background:rgba(167,139,250,0.2);color:var(--purple);font-size:13px;font-weight:600;cursor:pointer;border:1px solid rgba(167,139,250,0.3);transition:all 0.15s;}
+.speak-btn:hover:not(:disabled){background:rgba(167,139,250,0.3);}
+.speak-btn:disabled{opacity:0.4;cursor:not-allowed;}
+.arch-row{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.5rem;font-size:12px;}
+.arch-box{background:var(--surface3);border:1px solid var(--border);border-radius:4px;padding:0.3rem 0.6rem;font-size:11px;color:var(--text2);}
+.arch-arrow{color:var(--text3);font-size:10px;}
+audio{width:100%;height:32px;margin-top:0.5rem;}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="logo"><div class="logo-mark">🔬</div>Audio Neural Network Research Lab</div>
+  <nav>
+    <button class="active" onclick="showPage('catalogue',this)">Catalogue</button>
+    <button onclick="showPage('lab',this)">Test Lab</button>
+    <button onclick="showPage('benchmarks',this)">Benchmarks</button>
+    <button onclick="showPage('about',this)">Architecture</button>
+  </nav>
+</header>
+<main>
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-section">Task type</div>
+  <div class="sidebar-item active" onclick="filterCategory(this,'all')"><div class="sidebar-dot" style="background:var(--text3)"></div>All models<span class="sidebar-count">24</span></div>
+  <div class="sidebar-item" onclick="filterCategory(this,'asr')"><div class="sidebar-dot" style="background:var(--accent)"></div>STT / Speech recognition<span class="sidebar-count">5</span></div>
+  <div class="sidebar-item" onclick="filterCategory(this,'tts')"><div class="sidebar-dot" style="background:var(--purple)"></div>TTS / Speech synthesis<span class="sidebar-count">5</span></div>
+  <div class="sidebar-item" onclick="filterCategory(this,'audio-cls')"><div class="sidebar-dot" style="background:var(--green)"></div>Audio classification<span class="sidebar-count">6</span></div>
+  <div class="sidebar-item" onclick="filterCategory(this,'emotion')"><div class="sidebar-dot" style="background:var(--amber)"></div>Emotion recognition<span class="sidebar-count">3</span></div>
+  <div class="sidebar-item" onclick="filterCategory(this,'music')"><div class="sidebar-dot" style="background:var(--teal)"></div>Music / genre<span class="sidebar-count">3</span></div>
+  <div class="sidebar-item" onclick="filterCategory(this,'lang')"><div class="sidebar-dot" style="background:var(--coral)"></div>Language ID<span class="sidebar-count">2</span></div>
+  <hr class="divider" style="margin:0.75rem 1rem;">
+  <div class="sidebar-section">Architecture</div>
+  <div class="sidebar-item" onclick="filterCategory(this,'transformer')"><div class="sidebar-dot" style="background:var(--accent)"></div>Transformer-based</div>
+  <div class="sidebar-item" onclick="filterCategory(this,'cnn')"><div class="sidebar-dot" style="background:var(--coral)"></div>CNN-based</div>
+  <div class="sidebar-item" onclick="filterCategory(this,'distilled')"><div class="sidebar-dot" style="background:var(--green)"></div>Distilled / compact</div>
+  <hr class="divider" style="margin:0.75rem 1rem;">
+  <div class="sidebar-section">Size</div>
+  <div class="sidebar-item" onclick="filterCategory(this,'tiny')"><div class="sidebar-dot" style="background:var(--green)"></div>Tiny (&lt;20M params)</div>
+  <div class="sidebar-item" onclick="filterCategory(this,'small')"><div class="sidebar-dot" style="background:var(--amber)"></div>Small (20–100M)</div>
+  <div class="sidebar-item" onclick="filterCategory(this,'medium')"><div class="sidebar-dot" style="background:var(--coral)"></div>Medium (100–300M)</div>
+</div>
+<div class="content">
+
+<!-- CATALOGUE -->
+<div class="page visible" id="page-catalogue">
+  <div class="page-header">
+    <div class="page-title">Small audio model catalogue</div>
+    <div class="page-subtitle">24 models · STT &amp; TTS + classification · under 300M parameters · curated for audio neural network research</div>
+  </div>
+  <div class="filters" id="filters">
+    <button class="filter-btn active" onclick="filterTag(this,'all')">All</button>
+    <button class="filter-btn" onclick="filterTag(this,'OpenAI')">OpenAI</button>
+    <button class="filter-btn" onclick="filterTag(this,'Meta')">Meta</button>
+    <button class="filter-btn" onclick="filterTag(this,'Microsoft')">Microsoft</button>
+    <button class="filter-btn" onclick="filterTag(this,'MIT')">MIT</button>
+    <button class="filter-btn" onclick="filterTag(this,'HuggingFace')">HuggingFace</button>
+    <button class="filter-btn" onclick="filterTag(this,'ONNX')">ONNX / Browser</button>
+  </div>
+  <div class="model-grid" id="model-grid"></div>
+</div>
+
+<!-- LAB -->
+<div class="page" id="page-lab">
+  <div class="page-header">
+    <div class="page-title">Test lab — real inference</div>
+    <div class="page-subtitle">STT runs in-browser via Transformers.js (Whisper Tiny ONNX). TTS uses the Web Speech API.</div>
+  </div>
+  <div class="lab-layout">
+    <div>
+      <!-- STT Panel -->
+      <div class="lab-card">
+        <div class="lab-title">🎤 Speech → Text (STT)</div>
+        <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem">
+          <span id="stt-status-badge" class="status-badge badge-idle">● Idle</span>
+          <span id="stt-status-text" style="font-size:12px;color:var(--text3)">Model not loaded</span>
+        </div>
+        <button class="run-btn" style="margin-bottom:0.75rem" onclick="loadSTT()">Load Whisper Tiny (downloads ~40MB ONNX)</button>
+        <div class="progress-bar" id="stt-progress-wrap" style="display:none"><div class="progress-fill" id="stt-progress" style="width:0%"></div></div>
+        <button class="record-btn" id="record-btn" onclick="toggleRecording()" disabled>
+          <span class="dot"></span><span id="record-label">Record microphone</span>
+        </button>
+        <div class="waveform"><canvas id="waveform-canvas"></canvas></div>
+        <div class="upload-zone" onclick="document.getElementById('file-input').click()" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="handleDrop(event)">
+          ↑ or drop an audio file (.wav .mp3 .ogg .m4a)
+        </div>
+        <input type="file" id="file-input" accept="audio/*" style="display:none" onchange="handleFile(this.files[0])">
+        <div id="audio-controls" style="display:none"><audio id="audio-player" controls></audio></div>
+        <div style="margin-top:0.75rem;font-size:12px;color:var(--text3)" id="audio-status">No audio loaded</div>
+        <button class="run-btn" id="transcribe-btn" onclick="transcribeAudio(audioBlob)" style="margin-top:0.75rem;background:var(--surface3);color:var(--text3);cursor:not-allowed">▶ Transcribe</button>
+      </div>
+
+      <!-- TTS Panel -->
+      <div class="lab-card">
+        <div class="lab-title">🔊 Text → Speech (TTS)</div>
+        <div style="margin-bottom:0.75rem;font-size:12px;color:var(--text2);line-height:1.6">Uses the browser Web Speech API (no model download needed). Select a voice to match a TTS model profile.</div>
+        <label style="font-size:12px;color:var(--text3);display:block;margin-bottom:0.35rem">Voice / engine</label>
+        <select class="model-select" id="tts-voice-select" onchange="updateTTSVoice()">
+          <option value="">Loading voices…</option>
+        </select>
+        <label style="font-size:12px;color:var(--text3);display:block;margin-bottom:0.35rem">Text to speak</label>
+        <textarea class="tts-textarea" id="tts-input" placeholder="Type something to synthesise…">Hello! This is a test of the text-to-speech system. I am running in your browser using the Web Speech API.</textarea>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin:0.75rem 0">
+          <div>
+            <label style="font-size:11px;color:var(--text3)">Rate <span id="rate-val">1.0</span></label>
+            <input type="range" min="0.5" max="2" step="0.1" value="1" oninput="document.getElementById('rate-val').textContent=parseFloat(this.value).toFixed(1);ttsRate=parseFloat(this.value)" style="width:100%">
+          </div>
+          <div>
+            <label style="font-size:11px;color:var(--text3)">Pitch <span id="pitch-val">1.0</span></label>
+            <input type="range" min="0.5" max="2" step="0.1" value="1" oninput="document.getElementById('pitch-val').textContent=parseFloat(this.value).toFixed(1);ttsPitch=parseFloat(this.value)" style="width:100%">
+          </div>
+        </div>
+        <button class="speak-btn" id="speak-btn" onclick="speakText()">▶ Speak</button>
+        <button class="speak-btn" id="stop-btn" onclick="stopSpeak()" style="margin-top:0.5rem;background:rgba(255,107,94,0.1);color:var(--coral);border-color:rgba(255,107,94,0.3);display:none">■ Stop</button>
+        <div id="tts-status" style="font-size:12px;color:var(--text3);margin-top:0.5rem"></div>
+      </div>
+    </div>
+
+    <div>
+      <!-- STT Results -->
+      <div class="lab-card">
+        <div class="lab-title">📝 Transcription result</div>
+        <div class="result-label">Transcript</div>
+        <div class="result-content" id="transcript-output" style="min-height:100px">Load the model and record audio to transcribe</div>
+        <div id="stt-meta" style="font-size:11px;color:var(--text3);margin-top:0.5rem"></div>
+      </div>
+
+      <!-- HF API snippet -->
+      <div class="lab-card">
+        <div class="lab-title">🔗 Python / API snippet</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:0.75rem">Select a model from the catalogue to see its usage code</div>
+        <select class="model-select" id="snippet-model-select" onchange="updateSnippet()">
+          <option value="">Choose a model…</option>
+        </select>
+        <div class="result-content" id="api-snippet" style="font-size:11px">Select a model above</div>
+      </div>
+
+      <!-- TTS model info -->
+      <div class="lab-card">
+        <div class="lab-title">🗣️ TTS model reference</div>
+        <p style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:0.75rem">The Web Speech API in the lab uses your browser's built-in engine. To deploy a small neural TTS model, use one of these:</p>
+        <div id="tts-ref-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BENCHMARKS -->
+<div class="page" id="page-benchmarks">
+  <div class="page-header">
+    <div class="page-title">Benchmark comparison</div>
+    <div class="page-subtitle">Performance metrics across tasks and datasets</div>
+  </div>
+  <div class="tabs">
+    <div class="tab active" onclick="showBenchTab(this,'asr-bench')">STT — WER</div>
+    <div class="tab" onclick="showBenchTab(this,'tts-bench')">TTS — MOS / size</div>
+    <div class="tab" onclick="showBenchTab(this,'cls-bench')">Classification — mAP</div>
+    <div class="tab" onclick="showBenchTab(this,'speed-bench')">Speed / efficiency</div>
+  </div>
+  <div id="asr-bench"><div class="lab-card"><div class="lab-title">Word Error Rate — LibriSpeech</div><p style="font-size:12px;color:var(--text2);margin-bottom:1rem">Lower is better.</p><table class="bench-table" id="asr-table"></table></div></div>
+  <div id="tts-bench" style="display:none"><div class="lab-card"><div class="lab-title">TTS model comparison</div><p style="font-size:12px;color:var(--text2);margin-bottom:1rem">MOS = Mean Opinion Score (1–5, higher is better). Naturalness ratings are approximate / community-reported.</p><table class="bench-table" id="tts-table"></table></div></div>
+  <div id="cls-bench" style="display:none"><div class="lab-card"><div class="lab-title">Mean Average Precision — AudioSet</div><p style="font-size:12px;color:var(--text2);margin-bottom:1rem">Higher is better.</p><table class="bench-table" id="cls-table"></table></div></div>
+  <div id="speed-bench" style="display:none"><div class="lab-card"><div class="lab-title">Model size and inference speed</div><table class="bench-table" id="speed-table"></table></div></div>
+</div>
+
+<!-- ARCHITECTURE -->
+<div class="page" id="page-about">
+  <div class="page-header">
+    <div class="page-title">Architecture overview</div>
+    <div class="page-subtitle">Neural network patterns used in small audio models — STT &amp; TTS</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem" id="arch-cards"></div>
+</div>
+
+</div><!-- content -->
+</main>
+
+<!-- Detail Panel -->
+<div class="detail-panel" id="detail-panel">
+  <button class="detail-close" onclick="closeDetail()">×</button>
+  <div id="detail-content"></div>
+</div>
+</div>
+
+<script>
+// ─── MODEL DATA ──────────────────────────────────────────────────────────────
+const MODELS = [
+  // STT
+  {id:'whisper-tiny',name:'Whisper Tiny',org:'OpenAI',orgTag:'OpenAI',task:'asr',arch:'transformer',size:'tiny',params:'39M',paramsN:39,hfId:'openai/whisper-tiny',license:'MIT',desc:'Smallest Whisper. 39M params, 99 languages, CPU-friendly. ~10× faster than large. Real inference via Transformers.js ONNX.',icon:'🎙️',iconBg:'rgba(61,139,255,0.15)',badge:'STT',badgeBg:'rgba(61,139,255,0.15)',badgeColor:'var(--accent)',tags:['multilingual','ONNX','browser','39M'],metrics:{wer_clean:'7.6%',size_mb:'75MB',rtf:'~0.05'},apiTask:'automatic-speech-recognition',sampleOutput:{type:'transcript',text:'This is a transcription from Whisper Tiny.'}},
+  {id:'whisper-base',name:'Whisper Base',org:'OpenAI',orgTag:'OpenAI',task:'asr',arch:'transformer',size:'tiny',params:'74M',paramsN:74,hfId:'openai/whisper-base',license:'MIT',desc:'Balanced accuracy/speed. Better on noisy audio and accents than Tiny. 74M params.',icon:'🎙️',iconBg:'rgba(61,139,255,0.12)',badge:'STT',badgeBg:'rgba(61,139,255,0.15)',badgeColor:'var(--accent)',tags:['multilingual','74M','encoder-decoder'],metrics:{wer_clean:'4.3%',size_mb:'145MB',rtf:'~0.07'},apiTask:'automatic-speech-recognition',sampleOutput:{type:'transcript',text:'Whisper base achieves better accuracy on challenging audio.'}},
+  {id:'distil-whisper-small',name:'Distil-Whisper Small.en',org:'HuggingFace',orgTag:'HuggingFace',task:'asr',arch:'transformer',size:'medium',sizeTag:'distilled',params:'166M',paramsN:166,hfId:'distil-whisper/distil-small.en',license:'MIT',desc:'6× faster than Whisper large. Trained on 22K hours. English-only. Within 1% WER of larger models.',icon:'⚡',iconBg:'rgba(240,162,52,0.15)',badge:'Distilled',badgeBg:'rgba(34,201,122,0.12)',badgeColor:'var(--green)',tags:['English','distilled','6× faster'],metrics:{wer_clean:'3.2%',size_mb:'600MB',rtf:'~0.04'},apiTask:'automatic-speech-recognition',sampleOutput:{type:'transcript',text:'Distil-Whisper is much faster than the original with similar accuracy.'}},
+  {id:'wav2vec2-base',name:'Wav2Vec2 Base 960h',org:'Meta',orgTag:'Meta',task:'asr',arch:'transformer',size:'small',params:'95M',paramsN:95,hfId:'facebook/wav2vec2-base-960h',license:'Apache 2.0',desc:'Self-supervised pre-training on 960h LibriSpeech. 7-layer CNN + 12-layer transformer. Fine-tuned with CTC.',icon:'🌊',iconBg:'rgba(45,212,191,0.12)',badge:'STT',badgeBg:'rgba(45,212,191,0.12)',badgeColor:'var(--teal)',tags:['self-supervised','CTC','raw waveform'],metrics:{wer_clean:'3.9%',size_mb:'360MB',rtf:'~0.08'},apiTask:'automatic-speech-recognition',sampleOutput:{type:'transcript',text:'Wav2Vec2 processes raw waveform audio without hand-crafted features.'}},
+  {id:'distil-wav2vec2',name:'Distil-Wav2Vec2',org:'Community',orgTag:'HuggingFace',task:'asr',arch:'transformer',size:'small',sizeTag:'distilled',params:'~50M',paramsN:50,hfId:'OthmaneJ/distil-wav2vec2',license:'Apache 2.0',desc:'45% smaller than wav2vec2-base, 2× faster. 197.9MB. Community distillation.',icon:'💨',iconBg:'rgba(34,201,122,0.12)',badge:'Distilled',badgeBg:'rgba(34,201,122,0.12)',badgeColor:'var(--green)',tags:['distilled','2× faster','197MB'],metrics:{wer_clean:'9.8%',size_mb:'198MB',rtf:'~0.04'},apiTask:'automatic-speech-recognition',sampleOutput:{type:'transcript',text:'This smaller model trades some accuracy for significant speed gains.'}},
+  // TTS
+  {id:'speecht5-tts',name:'SpeechT5 TTS',org:'Microsoft',orgTag:'Microsoft',task:'tts',arch:'transformer',size:'small',params:'~141M',paramsN:141,hfId:'microsoft/speecht5_tts',license:'MIT',desc:'Encoder-decoder T5-based TTS. Requires speaker embedding from xvector dataset. Natural prosody, good quality for its size.',icon:'🔊',iconBg:'rgba(167,139,250,0.15)',badge:'TTS',badgeBg:'rgba(167,139,250,0.15)',badgeColor:'var(--purple)',tags:['speaker embedding','xvector','T5','HiFi-GAN vocoder'],metrics:{size_mb:'540MB',mos:'~3.8',rtf:'~0.15'},apiTask:'text-to-speech',sampleOutput:{type:'audio',text:'SpeechT5 generates natural-sounding speech with speaker conditioning.'}},
+  {id:'fastspeech2',name:'FastSpeech2',org:'Microsoft (espnet)',orgTag:'Microsoft',task:'tts',arch:'transformer',size:'small',params:'~28M',paramsN:28,hfId:'espnet/kan-bayashi_ljspeech_vits',license:'CC-BY 4.0',desc:'Non-autoregressive TTS with duration/pitch/energy predictors. Much faster than attention-based TTS. Good quality on LJSpeech.',icon:'⚡',iconBg:'rgba(167,139,250,0.12)',badge:'TTS',badgeBg:'rgba(167,139,250,0.15)',badgeColor:'var(--purple)',tags:['non-autoregressive','fast','LJSpeech','28M'],metrics:{size_mb:'110MB',mos:'~3.7',rtf:'~0.05'},apiTask:'text-to-speech',sampleOutput:{type:'audio',text:'FastSpeech2 synthesises speech much faster than autoregressive models.'}},
+  {id:'vits-small',name:'VITS (small)',org:'Jaywalnut310',orgTag:'HuggingFace',task:'tts',arch:'transformer',size:'tiny',params:'~28M',paramsN:28,hfId:'facebook/mms-tts-eng',license:'CC-BY-NC 4.0',desc:'Variational Inference TTS with adversarial learning. End-to-end: text → waveform in one pass. Very natural prosody.',icon:'🎵',iconBg:'rgba(167,139,250,0.13)',badge:'TTS',badgeBg:'rgba(167,139,250,0.15)',badgeColor:'var(--purple)',tags:['end-to-end','VITS','natural','MMS'],metrics:{size_mb:'115MB',mos:'~4.0',rtf:'~0.08'},apiTask:'text-to-speech',sampleOutput:{type:'audio',text:'VITS produces highly natural speech in a single forward pass.'}},
+  {id:'piper-tts',name:'Piper TTS',org:'Rhasspy',orgTag:'HuggingFace',task:'tts',arch:'transformer',size:'tiny',params:'~5M',paramsN:5,hfId:'rhasspy/piper-voices',license:'MIT',desc:'Ultra-fast local TTS designed for embedded/edge devices. VITS-based, 5M params, runs in real-time on Raspberry Pi. Many voices.',icon:'🌿',iconBg:'rgba(34,201,122,0.15)',badge:'Edge TTS',badgeBg:'rgba(34,201,122,0.12)',badgeColor:'var(--green)',tags:['edge','5M','real-time','Raspberry Pi'],metrics:{size_mb:'30MB',mos:'~3.5',rtf:'<0.01'},apiTask:'text-to-speech',sampleOutput:{type:'audio',text:'Piper runs on embedded devices in real time with minimal resources.'}},
+  {id:'kokoro-tts',name:'Kokoro-82M',org:'hexgrad',orgTag:'HuggingFace',task:'tts',arch:'transformer',size:'tiny',params:'82M',paramsN:82,hfId:'hexgrad/Kokoro-82M',license:'Apache 2.0',desc:'State-of-the-art small TTS at 82M params. Achieves quality comparable to much larger models. StyleTTS2-inspired architecture.',icon:'✨',iconBg:'rgba(167,139,250,0.18)',badge:'TTS',badgeBg:'rgba(167,139,250,0.15)',badgeColor:'var(--purple)',tags:['82M','sota-small','StyleTTS2','Apache 2.0'],metrics:{size_mb:'330MB',mos:'~4.2',rtf:'~0.06'},apiTask:'text-to-speech',sampleOutput:{type:'audio',text:'Kokoro achieves high quality speech synthesis at only 82 million parameters.'}},
+  // Audio classification
+  {id:'ced-tiny',name:'CED-Tiny',org:'mispeech',orgTag:'HuggingFace',task:'audio-cls',arch:'transformer',size:'tiny',sizeTag:'distilled',params:'5.5M',paramsN:5.5,hfId:'mispeech/ced-tiny',license:'Apache 2.0',desc:'Consistent Ensemble Distillation. ViT-based audio tagger. 5.5M params, mAP 48.1. CPU speed matches MobileNetV3.',icon:'🎯',iconBg:'rgba(34,201,122,0.15)',badge:'Audio tag',badgeBg:'rgba(34,201,122,0.12)',badgeColor:'var(--green)',tags:['distilled','ViT','5.5M','CPU'],metrics:{map_20k:'36.5',map_2m:'48.1',size_mb:'22MB',rtf:'~0.01'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['Speech (0.82)','Music (0.12)','Background noise (0.04)','Singing (0.02)']}},
+  {id:'ced-mini',name:'CED-Mini',org:'mispeech',orgTag:'HuggingFace',task:'audio-cls',arch:'transformer',size:'tiny',sizeTag:'distilled',params:'9.6M',paramsN:9.6,hfId:'mispeech/ced-mini',license:'Apache 2.0',desc:'Outperforms most 80M models on AudioSet. Variable-length inputs, no dataset mean/var needed for fine-tuning.',icon:'🎯',iconBg:'rgba(34,201,122,0.13)',badge:'Audio tag',badgeBg:'rgba(34,201,122,0.12)',badgeColor:'var(--green)',tags:['9.6M','variable-length','distilled'],metrics:{map_20k:'38.5',map_2m:'49.0',size_mb:'38MB',rtf:'~0.02'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['Applause (0.74)','Clapping (0.68)','Crowd (0.41)','Music (0.22)']}},
+  {id:'ced-small',name:'CED-Small',org:'mispeech',orgTag:'HuggingFace',task:'audio-cls',arch:'transformer',size:'small',sizeTag:'distilled',params:'22M',paramsN:22,hfId:'mispeech/ced-small',license:'Apache 2.0',desc:'Strongest CED under 100M. 22M params, 49.6 mAP on AudioSet-2M.',icon:'🎯',iconBg:'rgba(34,201,122,0.11)',badge:'Audio tag',badgeBg:'rgba(34,201,122,0.12)',badgeColor:'var(--green)',tags:['22M','sota-small','AudioSet'],metrics:{map_20k:'41.6',map_2m:'49.6',size_mb:'88MB',rtf:'~0.04'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['Dog barking (0.91)','Animal (0.76)','Domestic (0.55)','Bark (0.89)']}},
+  {id:'ast-audioset',name:'AST AudioSet',org:'MIT',orgTag:'MIT',task:'audio-cls',arch:'transformer',size:'small',params:'87M',paramsN:87,hfId:'MIT/ast-finetuned-audioset-10-10-0.4593',license:'BSD-3',desc:'Audio Spectrogram Transformer fine-tuned on AudioSet. Patch-based ViT, 16×16 patches, 87M params.',icon:'📊',iconBg:'rgba(167,139,250,0.12)',badge:'Audio tag',badgeBg:'rgba(167,139,250,0.12)',badgeColor:'var(--purple)',tags:['ViT','87M','AudioSet'],metrics:{map_20k:'45.9',size_mb:'340MB',rtf:'~0.10'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['Piano (0.88)','Music (0.95)','Keyboard (0.72)','Instrument (0.84)']}},
+  {id:'distilhubert',name:'DistilHuBERT',org:'ntu-spml',orgTag:'HuggingFace',task:'audio-cls',arch:'transformer',size:'small',sizeTag:'distilled',params:'23.5M',paramsN:23.5,hfId:'ntu-spml/distilhubert',license:'Apache 2.0',desc:'75% smaller than HuBERT, 73% less inference time. Retains 87% of HuBERT performance on downstream tasks.',icon:'🤖',iconBg:'rgba(61,139,255,0.12)',badge:'Distilled',badgeBg:'rgba(34,201,122,0.12)',badgeColor:'var(--green)',tags:['distilled','23.5M','SSL'],metrics:{size_mb:'94MB',rtf:'~0.03',speedup:'2.7×'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['Neutral (0.41)','Happy (0.29)','Sad (0.18)','Angry (0.12)']}},
+  {id:'ast-speech-music',name:'AST Speech-Music',org:'AIGenLab',orgTag:'HuggingFace',task:'audio-cls',arch:'transformer',size:'small',params:'86M',paramsN:86,hfId:'AIGenLab/AST-speech-music-classifier',license:'Apache 2.0',desc:'AST fine-tuned for binary speech/music discrimination. 86M params. Updated Nov 2025.',icon:'🎵',iconBg:'rgba(167,139,250,0.10)',badge:'Binary',badgeBg:'rgba(61,139,255,0.12)',badgeColor:'var(--accent)',tags:['speech/music','2-class'],metrics:{accuracy:'~97%',size_mb:'330MB',rtf:'~0.09'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['Speech (0.94)','Music (0.06)']}},
+  // Emotion
+  {id:'wav2vec2-emotion',name:'Wav2Vec2 XLSR Emotion',org:'ehcalabres',orgTag:'HuggingFace',task:'emotion',arch:'transformer',size:'medium',params:'315M',paramsN:315,hfId:'ehcalabres/wav2vec2-lg-xlsr-en-speech-emotion-recognition',license:'Apache 2.0',desc:'XLSR fine-tuned for 8-class speech emotion recognition. 15K downloads.',icon:'😊',iconBg:'rgba(240,162,52,0.12)',badge:'Emotion',badgeBg:'rgba(240,162,52,0.12)',badgeColor:'var(--amber)',tags:['emotion','XLSR','8 classes'],metrics:{classes:'8',size_mb:'1.2GB',rtf:'~0.20'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['Neutral (0.45)','Happy (0.22)','Sad (0.18)','Angry (0.10)','Fearful (0.05)']}},
+  {id:'speech-emotion-cls',name:'Speech Emotion (prithiv)',org:'prithivMLmods',orgTag:'HuggingFace',task:'emotion',arch:'transformer',size:'small',params:'~95M',paramsN:95,hfId:'prithivMLmods/Speech-Emotion-Classification',license:'Apache 2.0',desc:'Wav2Vec2 emotion classifier. 7 classes: anger, disgust, fear, happy, neutral, sad, surprise. ONNX available.',icon:'😤',iconBg:'rgba(240,162,52,0.10)',badge:'Emotion',badgeBg:'rgba(240,162,52,0.12)',badgeColor:'var(--amber)',tags:['7 classes','ONNX','emotion'],metrics:{classes:'7',size_mb:'360MB',rtf:'~0.10'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['Happy (0.52)','Surprise (0.24)','Neutral (0.15)','Angry (0.09)']}},
+  {id:'wav2small',name:'Wav2Small',org:'Research 2024',orgTag:'HuggingFace',task:'emotion',arch:'cnn',size:'tiny',sizeTag:'distilled',params:'72K',paramsN:0.072,hfId:'audeering/wav2small',license:'MIT',desc:'Ultra-compact: 72K parameters, 120KB ONNX. Designed for hearing aids / edge. Valence/Arousal/Dominance.',icon:'🔬',iconBg:'rgba(34,201,122,0.15)',badge:'Edge',badgeBg:'rgba(34,201,122,0.15)',badgeColor:'var(--green)',tags:['edge','72K','120KB ONNX','valence-arousal'],metrics:{size_mb:'0.12MB',params:'72K',rtf:'<0.001'},apiTask:'audio-classification',sampleOutput:{type:'continuous',text:'Valence: 0.62 · Arousal: 0.41 · Dominance: 0.55'}},
+  // Music
+  {id:'music-cls-hubert',name:'HuBERT Music Genre',org:'SeyedAli',orgTag:'HuggingFace',task:'music',arch:'transformer',size:'small',params:'~95M',paramsN:95,hfId:'SeyedAli/Musical-genres-Classification-Hubert-V1',license:'Apache 2.0',desc:'HuBERT fine-tuned for music genre on GTZAN. 10 genres. Also available as ONNX.',icon:'🎸',iconBg:'rgba(45,212,191,0.12)',badge:'Music',badgeBg:'rgba(45,212,191,0.12)',badgeColor:'var(--teal)',tags:['10 genres','GTZAN','ONNX'],metrics:{classes:'10',dataset:'GTZAN',size_mb:'360MB'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['Rock (0.67)','Blues (0.18)','Jazz (0.09)','Country (0.06)']}},
+  {id:'distilhubert-gtzan',name:'DistilHuBERT GTZAN',org:'CheeYung',orgTag:'HuggingFace',task:'music',arch:'transformer',size:'small',sizeTag:'distilled',params:'23.5M',paramsN:23.5,hfId:'CheeYung/distilhubert-finetuned-gtzan',license:'MIT',desc:'DistilHuBERT fine-tuned on GTZAN. Compact 23.5M params, much faster than HuBERT-Large.',icon:'🎵',iconBg:'rgba(45,212,191,0.10)',badge:'Music',badgeBg:'rgba(45,212,191,0.12)',badgeColor:'var(--teal)',tags:['GTZAN','distilled','23.5M'],metrics:{classes:'10',size_mb:'94MB'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['Classical (0.78)','Jazz (0.14)','Pop (0.05)','Hip-hop (0.03)']}},
+  {id:'whisper-gtzan',name:'Whisper Base GTZAN',org:'ChengzhiMu',orgTag:'HuggingFace',task:'music',arch:'transformer',size:'tiny',params:'74M',paramsN:74,hfId:'ChengzhiMu/whisper-base-finetuned-gtzan',license:'MIT',desc:'Whisper base fine-tuned for genre classification. Reuses robust Whisper encoder for genre features.',icon:'🎼',iconBg:'rgba(45,212,191,0.08)',badge:'Music',badgeBg:'rgba(45,212,191,0.12)',badgeColor:'var(--teal)',tags:['Whisper','GTZAN','fine-tuned'],metrics:{classes:'10',size_mb:'145MB'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['Metal (0.71)','Rock (0.19)','Country (0.07)','Pop (0.03)']}},
+  // Lang ID
+  {id:'mms-lid-512',name:'MMS Language ID 512',org:'Meta / Xenova',orgTag:'Meta',task:'lang',arch:'transformer',size:'small',params:'~95M',paramsN:95,hfId:'Xenova/mms-lid-512',license:'CC-BY-NC 4.0',desc:'Meta MMS covering 512 languages. Transformer.js compatible — runs in browser.',icon:'🌍',iconBg:'rgba(61,139,255,0.12)',badge:'Lang ID',badgeBg:'rgba(61,139,255,0.12)',badgeColor:'var(--accent)',tags:['512 languages','Transformer.js','browser'],metrics:{languages:'512',size_mb:'370MB'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['English (0.87)','French (0.07)','Spanish (0.04)','German (0.02)']}},
+  {id:'mms-lid-1024',name:'MMS Language ID 1024',org:'Meta / Xenova',orgTag:'Meta',task:'lang',arch:'transformer',size:'small',params:'~300M',paramsN:300,hfId:'Xenova/mms-lid-1024',license:'CC-BY-NC 4.0',desc:'Broadest coverage: 1024 languages. Transformer.js optimised for browser/edge.',icon:'🌐',iconBg:'rgba(61,139,255,0.10)',badge:'Lang ID',badgeBg:'rgba(61,139,255,0.12)',badgeColor:'var(--accent)',tags:['1024 languages','browser'],metrics:{languages:'1024',size_mb:'1.1GB'},apiTask:'audio-classification',sampleOutput:{type:'classes',labels:['Mandarin (0.76)','Cantonese (0.13)','Hokkien (0.09)','Wu (0.02)']}}
+];
+
+const TTS_MODELS = [
+  {name:'Kokoro-82M',params:'82M',size:'330MB',mos:'~4.2',notes:'Best quality/size ratio, Apache 2.0',hfId:'hexgrad/Kokoro-82M'},
+  {name:'VITS (MMS-TTS)',params:'~28M',size:'115MB',mos:'~4.0',notes:'End-to-end, single forward pass',hfId:'facebook/mms-tts-eng'},
+  {name:'SpeechT5',params:'141M',size:'540MB',mos:'~3.8',notes:'Speaker embedding, T5 architecture',hfId:'microsoft/speecht5_tts'},
+  {name:'FastSpeech2',params:'28M',size:'110MB',mos:'~3.7',notes:'Non-autoregressive, fastest',hfId:'espnet/kan-bayashi_ljspeech_vits'},
+  {name:'Piper TTS',params:'5M',size:'30MB',mos:'~3.5',notes:'Edge/embedded, Raspberry Pi ready',hfId:'rhasspy/piper-voices'},
+];
+
+const BENCH_ASR=[
+  {name:'Distil-Whisper Small',params:'166M',wer_clean:3.2,wer_other:7.8,bar:0.92},
+  {name:'Whisper Base',params:'74M',wer_clean:4.3,wer_other:9.0,bar:0.88},
+  {name:'Wav2Vec2 Base (960h)',params:'95M',wer_clean:3.9,wer_other:10.5,bar:0.85},
+  {name:'Whisper Tiny',params:'39M',wer_clean:7.6,wer_other:12.0,bar:0.75},
+  {name:'Distil-Wav2Vec2',params:'~50M',wer_clean:9.8,wer_other:22.7,bar:0.60},
+];
+const BENCH_CLS=[
+  {name:'AST AudioSet',params:'87M',map20k:45.9,map2m:'—',bar:1.0},
+  {name:'CED-Small',params:'22M',map20k:41.6,map2m:49.6,bar:0.90},
+  {name:'CED-Mini',params:'9.6M',map20k:38.5,map2m:49.0,bar:0.84},
+  {name:'CED-Tiny',params:'5.5M',map20k:36.5,map2m:48.1,bar:0.79},
+  {name:'DistilHuBERT',params:'23.5M',map20k:'~32',map2m:'—',bar:0.70},
+];
+const BENCH_SPEED=[
+  {name:'Wav2Small',params:'72K',size:'0.12MB',rtf:'<0.001',notes:'Edge / hearing aid'},
+  {name:'Piper TTS',params:'5M',size:'30MB',rtf:'<0.01',notes:'Real-time on Raspberry Pi'},
+  {name:'CED-Tiny',params:'5.5M',size:'22MB',rtf:'~0.01',notes:'CPU = MobileNetV3'},
+  {name:'FastSpeech2',params:'28M',size:'110MB',rtf:'~0.05',notes:'Non-autoregressive TTS'},
+  {name:'Whisper Tiny',params:'39M',size:'75MB',rtf:'~0.05',notes:'10× faster than large'},
+  {name:'Kokoro-82M',params:'82M',size:'330MB',rtf:'~0.06',notes:'Best small TTS quality'},
+  {name:'Distil-Whisper',params:'166M',size:'600MB',rtf:'~0.04',notes:'6× faster than large'},
+  {name:'DistilHuBERT',params:'23.5M',size:'94MB',rtf:'~0.03',notes:'2.7× speedup'},
+];
+
+const ARCH_CARDS=[
+  {title:'Encoder-decoder (Whisper)',color:'var(--teal)',icon:'🏗️',desc:'Seq2seq: CNN encoder on log-mel, autoregressive transformer decoder predicts BPE tokens. Tiny=39M, Small=244M. 30s context window.',rows:[['80-ch log-mel','→','2× Conv1D + TE','→','Encoder (4–32 layers)'],['Decoder (4–32 layers)','→','Cross-attention','→','BPE tokens']],meta:[['Input','30s @ 16kHz → 1500 pos'],['Strength','Multilingual, robust ASR'],['TTS variant','SpeechT5 uses same enc-dec'],['Models','whisper-tiny, whisper-base']]},
+  {title:'Wav2Vec2 / WavLM',color:'var(--amber)',icon:'🌊',desc:'Self-supervised on raw waveforms. CNN feature extractor + transformer context network. No hand-crafted features. Base=95M.',rows:[['Raw 16kHz','→','7-layer CNN','→','Quantizer'],['12-layer transformer','→','CTC head','→','Output']],meta:[['Input','Raw waveform 16kHz'],['Strength','No hand-crafted features'],['Distilled','Distil-W2V2 (50M), Wav2Small (72K)'],['Models','wav2vec2-base, DistilW2V']]},
+  {title:'Audio Spectrogram Transformer',color:'var(--green)',icon:'🤗',desc:'Patch-based ViT on mel spectrograms. CED uses ensemble distillation for 5.5M models matching 80M baselines. State-of-art small classifiers.',rows:[['Mel spectrogram','→','Patch embed (16×16)','→','Transformer'],['CLS token','→','MLP head','→','527 classes']],meta:[['Input','128 mel × 1024 frames'],['Strength','Long-range, best small accuracy'],['Distilled','CED-Tiny/Mini/Small'],['Models','MIT/ast, CED family']]},
+  {title:'VITS — end-to-end TTS',color:'var(--purple)',icon:'🎵',desc:'Variational Inference TTS: text → waveform in one forward pass, no separate vocoder. Natural prosody. 28M params. Used in MMS-TTS.',rows:[['Phonemes / text','→','VITS encoder','→','Normalising flow'],['Latent z','→','Decoder / upsampler','→','Waveform']],meta:[['Input','Phoneme sequence'],['Strength','End-to-end, very natural'],['Models','VITS, Piper, Kokoro-82M'],['MOS','~4.0–4.2 (community)']]},
+  {title:'Non-autoregressive TTS (FastSpeech2)',color:'var(--accent)',icon:'⚡',desc:'Predicts all frames in parallel using duration/pitch/energy predictors. Much faster than attention TTS. Requires separate vocoder (HiFi-GAN).',rows:[['Phonemes','→','Duration / pitch predictor','→','Mel frames (parallel)'],['Mel spectrogram','→','HiFi-GAN vocoder','→','Waveform']],meta:[['Strength','Fastest TTS inference'],['Weakness','Slightly less expressive'],['Models','FastSpeech2, SpeechT5'],['GPU','Real-time on CPU']]},
+  {title:'Knowledge distillation',color:'var(--coral)',icon:'🗜️',desc:'Teacher-student training. CED distils from large ensembles. Distil-Whisper halves decoder depth. Wav2Small → 72K params via MobileNet.',rows:[['Large teacher model','→','Soft labels / features','→','Small student'],['KL divergence loss','+','Task loss','→','Compact model']],meta:[['Gain','2–10× smaller, faster'],['Examples','CED, distil-whisper, Wav2Small'],['Piper TTS','5M params from larger VITS'],['Weakness','Task-specific, less general']]},
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let activeCategory='all', activeTag='all', selectedModel=null;
+let mediaRecorder=null, audioChunks=[], audioBlob=null, audioLoaded=false;
+let animFrame=null, analyser=null;
+let sttPipeline=null, sttLoading=false;
+let ttsRate=1, ttsPitch=1, ttsVoice=null;
+
+// ─── CATALOGUE ───────────────────────────────────────────────────────────────
+function renderGrid(){
+  const grid=document.getElementById('model-grid');
+  const filtered=MODELS.filter(m=>{
+    const catOk=activeCategory==='all'||m.task===activeCategory||m.arch===activeCategory||
+      (activeCategory==='tiny'&&m.paramsN<20)||(activeCategory==='small'&&m.paramsN>=20&&m.paramsN<100)||
+      (activeCategory==='medium'&&m.paramsN>=100)||(activeCategory==='distilled'&&m.sizeTag==='distilled');
+    const tagOk=activeTag==='all'||m.orgTag===activeTag||(activeTag==='ONNX'&&(m.tags.includes('ONNX')||m.tags.includes('browser')||m.tags.includes('Transformer.js')));
+    return catOk&&tagOk;
+  });
+  grid.innerHTML=filtered.map(m=>`
+    <div class="model-card${selectedModel===m.id?' selected':''}" onclick="openDetail('${m.id}')">
+      <div class="card-header">
+        <div class="card-icon" style="background:${m.iconBg}">${m.icon}</div>
+        <div class="card-meta">
+          <div class="card-name" title="${m.name}">${m.name}</div>
+          <div class="card-org">${m.org}</div>
+        </div>
+        <span class="chip" style="background:${m.badgeBg};color:${m.badgeColor};font-size:10px;padding:2px 8px">${m.badge}</span>
+      </div>
+      <div class="card-desc">${m.desc}</div>
+      <div class="card-stats">
+        <div class="stat"><div class="stat-val">${m.params}</div><div class="stat-key">params</div></div>
+        ${m.metrics.wer_clean?`<div class="stat"><div class="stat-val">${m.metrics.wer_clean}</div><div class="stat-key">WER clean</div></div>`:''}
+        ${m.metrics.map_20k?`<div class="stat"><div class="stat-val">${m.metrics.map_20k}</div><div class="stat-key">mAP-20K</div></div>`:''}
+        ${m.metrics.mos?`<div class="stat"><div class="stat-val">${m.metrics.mos}</div><div class="stat-key">MOS</div></div>`:''}
+        ${m.metrics.size_mb?`<div class="stat"><div class="stat-val">${m.metrics.size_mb}</div><div class="stat-key">size</div></div>`:''}
+        ${m.metrics.rtf?`<div class="stat"><div class="stat-val">${m.metrics.rtf}</div><div class="stat-key">RTF</div></div>`:''}
+        ${m.metrics.languages?`<div class="stat"><div class="stat-val">${m.metrics.languages}</div><div class="stat-key">languages</div></div>`:''}
+        ${m.metrics.classes?`<div class="stat"><div class="stat-val">${m.metrics.classes}</div><div class="stat-key">classes</div></div>`:''}
+      </div>
+      <div class="card-tags">${m.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+function filterCategory(el,cat){
+  activeCategory=cat;
+  document.querySelectorAll('.sidebar-item').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  renderGrid();
+}
+function filterTag(el,tag){
+  activeTag=tag;
+  document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  renderGrid();
+}
+
+function openDetail(id){
+  selectedModel=id;
+  const m=MODELS.find(x=>x.id===id);
+  if(!m)return;
+  renderGrid();
+  document.getElementById('detail-panel').classList.add('open');
+  const isPy=`from transformers import pipeline\n\npipe = pipeline(\n    "${m.apiTask}",\n    model="${m.hfId}"\n)\n\nresult = pipe("audio.wav")\nprint(result)`;
+  document.getElementById('detail-content').innerHTML=`
+    <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;margin-top:0.25rem">
+      <div style="width:44px;height:44px;border-radius:10px;background:${m.iconBg};display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">${m.icon}</div>
+      <div><div style="font-size:16px;font-weight:600;color:var(--text)">${m.name}</div><div style="font-size:12px;color:var(--text3)">${m.org}</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:1rem">${m.desc}</p>
+    <hr class="divider">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin-bottom:0.6rem">Details</div>
+    <div class="info-row"><span class="info-key">HF model ID</span><span class="info-val"><code>${m.hfId}</code></span></div>
+    <div class="info-row"><span class="info-key">License</span><span class="info-val">${m.license}</span></div>
+    <div class="info-row"><span class="info-key">Task</span><span class="info-val">${m.apiTask}</span></div>
+    <div class="info-row"><span class="info-key">Parameters</span><span class="info-val">${m.params}</span></div>
+    ${m.metrics.size_mb?`<div class="info-row"><span class="info-key">Disk size</span><span class="info-val">${m.metrics.size_mb}</span></div>`:''}
+    ${m.metrics.rtf?`<div class="info-row"><span class="info-key">RTF</span><span class="info-val">${m.metrics.rtf}</span></div>`:''}
+    ${m.metrics.mos?`<div class="info-row"><span class="info-key">MOS</span><span class="info-val">${m.metrics.mos}</span></div>`:''}
+    <hr class="divider">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin-bottom:0.6rem">Python usage</div>
+    <div style="background:var(--surface3);border:1px solid var(--border);border-radius:6px;padding:0.75rem;font-size:11px;font-family:var(--mono);color:var(--text2);line-height:1.8;white-space:pre-wrap">${isPy}</div>
+    <hr class="divider">
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);margin-bottom:0.6rem">Sample output</div>
+    <div style="background:var(--surface3);border:1px solid var(--border);border-radius:6px;padding:0.75rem;font-size:11px;font-family:var(--mono);color:var(--text2);line-height:1.8">${
+      m.sampleOutput.type==='transcript'?`[{"text":"${m.sampleOutput.text}"}]`:
+      m.sampleOutput.type==='continuous'?`{"result":"${m.sampleOutput.text}"}`:
+      m.sampleOutput.type==='audio'?`# Audio waveform bytes returned\n# Play with:\nsound = AudioSegment.from_file(io.BytesIO(result))\nsound.export("output.wav", format="wav")`:
+      `[\n${m.sampleOutput.labels.map(l=>`  {"label":"${l.split(' (')[0]}","score":${l.match(/\(([\d.]+)\)/)[1]}}`).join(',\n')}\n]`
+    }</div>
+    <div style="margin-top:1.25rem"><a href="https://huggingface.co/${m.hfId}" target="_blank" style="font-size:13px">View on HuggingFace ↗</a></div>`;
+}
+function closeDetail(){
+  document.getElementById('detail-panel').classList.remove('open');
+  selectedModel=null;renderGrid();
+}
+
+// ─── PAGE NAVIGATION ─────────────────────────────────────────────────────────
+function showPage(name,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('visible'));
+  document.getElementById('page-'+name).classList.add('visible');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+}
+
+// ─── BENCHMARKS ──────────────────────────────────────────────────────────────
+function showBenchTab(el,id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  ['asr-bench','tts-bench','cls-bench','speed-bench'].forEach(x=>document.getElementById(x).style.display='none');
+  document.getElementById(id).style.display='block';
+}
+function renderBenchmarks(){
+  document.getElementById('asr-table').innerHTML=`<thead><tr><th>Model</th><th>Params</th><th>WER clean ↓</th><th>WER other ↓</th></tr></thead><tbody>`+
+    BENCH_ASR.map(r=>`<tr><td>${r.name}</td><td style="color:var(--text3);font-family:var(--mono);font-size:11px">${r.params}</td>
+    <td style="font-family:var(--mono)">${r.wer_clean}%<span class="score-bar" style="width:${r.bar*60}px;background:var(--green)"></span></td>
+    <td style="font-family:var(--mono)">${r.wer_other}%</td></tr>`).join('')+'</tbody>';
+
+  document.getElementById('tts-table').innerHTML=`<thead><tr><th>Model</th><th>Params</th><th>Size</th><th>MOS ↑</th><th>Notes</th></tr></thead><tbody>`+
+    TTS_MODELS.map(r=>`<tr><td>${r.name}</td><td style="color:var(--text3);font-family:var(--mono);font-size:11px">${r.params}</td>
+    <td style="font-family:var(--mono)">${r.size}</td><td style="font-family:var(--mono);color:var(--green)">${r.mos}</td>
+    <td style="color:var(--text3);font-size:11px">${r.notes}</td></tr>`).join('')+'</tbody>';
+
+  document.getElementById('cls-table').innerHTML=`<thead><tr><th>Model</th><th>Params</th><th>mAP AS-20K ↑</th><th>mAP AS-2M ↑</th></tr></thead><tbody>`+
+    BENCH_CLS.map(r=>`<tr><td>${r.name}</td><td style="color:var(--text3);font-family:var(--mono);font-size:11px">${r.params}</td>
+    <td style="font-family:var(--mono)">${r.map20k}<span class="score-bar" style="width:${r.bar*60}px;background:var(--purple)"></span></td>
+    <td style="font-family:var(--mono)">${r.map2m}</td></tr>`).join('')+'</tbody>';
+
+  document.getElementById('speed-table').innerHTML=`<thead><tr><th>Model</th><th>Params</th><th>Disk</th><th>RTF</th><th>Notes</th></tr></thead><tbody>`+
+    BENCH_SPEED.map(r=>`<tr><td>${r.name}</td><td style="color:var(--text3);font-family:var(--mono);font-size:11px">${r.params}</td>
+    <td style="font-family:var(--mono)">${r.size}</td><td style="font-family:var(--mono);color:var(--green)">${r.rtf}</td>
+    <td style="color:var(--text3);font-size:11px">${r.notes}</td></tr>`).join('')+'</tbody>';
+}
+
+// ─── ARCHITECTURE CARDS ───────────────────────────────────────────────────────
+function renderArchCards(){
+  document.getElementById('arch-cards').innerHTML=ARCH_CARDS.map(c=>`
+    <div class="lab-card">
+      <div class="lab-title" style="color:${c.color}">${c.icon} ${c.title}</div>
+      <p style="font-size:12px;color:var(--text2);margin-bottom:1rem;line-height:1.6">${c.desc}</p>
+      ${c.rows.map(r=>`<div class="arch-row">${r.map((x,i)=>i%2===0?`<div class="arch-box">${x}</div>`:`<div class="arch-arrow">${x}</div>`).join('')}</div>`).join('')}
+      <hr class="divider">
+      ${c.meta.map(([k,v])=>`<div class="info-row"><span class="info-key">${k}</span><span class="info-val">${v}</span></div>`).join('')}
+    </div>`).join('');
+}
+
+// ─── STT — REAL TRANSFORMERS.JS ──────────────────────────────────────────────
+async function loadSTT(){
+  if(sttLoading||sttPipeline)return;
+  sttLoading=true;
+  setSttStatus('loading','Importing Transformers.js…');
+  document.getElementById('stt-progress-wrap').style.display='block';
+  document.getElementById('stt-progress').style.width='5%';
+
+  try{
+    const {pipeline, env} = await import('https://esm.sh/@huggingface/transformers@3.4.0');
+    env.allowLocalModels=false;
+    setSttStatus('loading','Downloading Whisper Tiny ONNX (~40MB)…');
+
+    sttPipeline=await pipeline('automatic-speech-recognition','Xenova/whisper-tiny',{
+      progress_callback:(p)=>{
+        if(p.status==='progress'&&p.total){
+          const pct=Math.round((p.loaded/p.total)*100);
+          document.getElementById('stt-progress').style.width=Math.max(pct,5)+'%';
+          setSttStatus('loading',`Downloading… ${pct}%`);
+        }
+        if(p.status==='done') setSttStatus('loading','Initialising…');
+      }
+    });
+    document.getElementById('stt-progress').style.width='100%';
+    setSttStatus('ready','Whisper Tiny ready');
+    document.getElementById('record-btn').disabled=false;
+    if(audioLoaded){
+      const btn=document.getElementById('transcribe-btn');
+      btn.style.background='var(--green)';
+      btn.style.color='#000';
+      btn.style.cursor='pointer';
+      btn.textContent='▶ Transcribe';
+    }
+    setTimeout(()=>document.getElementById('stt-progress-wrap').style.display='none',800);
+  }catch(e){
+    setSttStatus('idle','Load failed: '+e.message);
+    document.getElementById('stt-progress-wrap').style.display='none';
+    console.error(e);
+  }
+  sttLoading=false;
+}
+
+function setSttStatus(state,text){
+  const b=document.getElementById('stt-status-badge');
+  const t=document.getElementById('stt-status-text');
+  b.className='status-badge badge-'+state;
+  if(state==='loading') b.innerHTML='<span class="spinner"></span> Loading';
+  else if(state==='ready') b.innerHTML='● Ready';
+  else b.innerHTML='● Idle';
+  t.textContent=text;
+}
+
+async function transcribeAudio(blob){
+  if(!sttPipeline){
+    document.getElementById('transcript-output').textContent='Load the model first';
+    return;
+  }
+  const out=document.getElementById('transcript-output');
+  const meta=document.getElementById('stt-meta');
+  out.textContent='Decoding audio…';
+  meta.textContent='';
+  setSttStatus('loading','Running inference…');
+  try{
+    const TARGET_SR=16000;
+    const arrBuf=await blob.arrayBuffer();
+
+    // 1. Decode at native sample rate
+    const decodeCtx=new AudioContext();
+    const decoded=await decodeCtx.decodeAudioData(arrBuf);
+    await decodeCtx.close();
+
+    // 2. Resample to 16kHz using OfflineAudioContext
+    let pcm;
+    if(decoded.sampleRate===TARGET_SR){
+      pcm=decoded.getChannelData(0);
+    } else {
+      const numFrames=Math.round(decoded.length*(TARGET_SR/decoded.sampleRate));
+      const offCtx=new OfflineAudioContext(1,numFrames,TARGET_SR);
+      const src=offCtx.createBufferSource();
+      src.buffer=decoded;
+      src.connect(offCtx.destination);
+      src.start(0);
+      const resampled=await offCtx.startRendering();
+      pcm=resampled.getChannelData(0);
+    }
+
+    out.textContent='Transcribing…';
+    const t0=performance.now();
+    const result=await sttPipeline(pcm,{language:'english',task:'transcribe',sampling_rate:TARGET_SR});
+    const dt=((performance.now()-t0)/1000).toFixed(2);
+    out.textContent=result.text||'(no speech detected)';
+    const dur=(pcm.length/TARGET_SR).toFixed(1);
+    meta.textContent=`Inference: ${dt}s · ${dur}s audio · Xenova/whisper-tiny · resampled to 16kHz`;
+    setSttStatus('ready','Whisper Tiny ready');
+  }catch(e){
+    out.textContent='Error: '+e.message;
+    setSttStatus('ready','Whisper Tiny ready');
+    console.error(e);
+  }
+}
+
+// ─── RECORDING ───────────────────────────────────────────────────────────────
+async function toggleRecording(){
+  const btn=document.getElementById('record-btn');
+  const label=document.getElementById('record-label');
+  if(mediaRecorder&&mediaRecorder.state==='recording'){
+    mediaRecorder.stop();
+    btn.classList.remove('recording');
+    label.textContent='Record microphone';
+    return;
+  }
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    setupAnalyser(stream);
+    mediaRecorder=new MediaRecorder(stream);
+    audioChunks=[];
+    mediaRecorder.ondataavailable=e=>audioChunks.push(e.data);
+    mediaRecorder.onstop=async()=>{
+      audioBlob=new Blob(audioChunks,{type:'audio/wav'});
+      const url=URL.createObjectURL(audioBlob);
+      document.getElementById('audio-player').src=url;
+      document.getElementById('audio-controls').style.display='block';
+      document.getElementById('audio-status').textContent=`Recorded audio (${(audioChunks.reduce((a,b)=>a+b.size,0)/1024).toFixed(1)}KB)`;
+      audioLoaded=true;
+      stream.getTracks().forEach(t=>t.stop());
+      if(animFrame){cancelAnimationFrame(animFrame);drawIdleWaveform();}
+      const btn=document.getElementById('transcribe-btn');
+      btn.style.background='var(--green)';
+      btn.style.color='#000';
+      btn.style.cursor='pointer';
+      btn.textContent='▶ Transcribe';
+    };
+    mediaRecorder.start();
+    btn.classList.add('recording');
+    label.textContent='Stop recording';
+    drawWaveform();
+  }catch(e){
+    document.getElementById('audio-status').textContent='Microphone access denied';
+  }
+}
+
+function setupAnalyser(stream){
+  try{
+    const ctx=new AudioContext();
+    const src=ctx.createMediaStreamSource(stream);
+    analyser=ctx.createAnalyser();
+    analyser.fftSize=256;
+    src.connect(analyser);
+  }catch(e){}
+}
+function drawWaveform(){
+  const canvas=document.getElementById('waveform-canvas');
+  const ctx2=canvas.getContext('2d');
+  const W=canvas.parentElement.clientWidth||400;
+  const H=60;
+  canvas.width=W;canvas.height=H;
+  function frame(){
+    animFrame=requestAnimationFrame(frame);
+    ctx2.clearRect(0,0,W,H);
+    if(analyser){
+      const data=new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteTimeDomainData(data);
+      ctx2.strokeStyle='rgba(61,139,255,0.8)';ctx2.lineWidth=1.5;ctx2.beginPath();
+      data.forEach((v,i)=>{const x=(i/data.length)*W,y=((v/128)-1)*(H/2)+H/2;i===0?ctx2.moveTo(x,y):ctx2.lineTo(x,y);});
+      ctx2.stroke();
+    }
+  }
+  frame();
+}
+function drawIdleWaveform(){
+  const canvas=document.getElementById('waveform-canvas');
+  const ctx2=canvas.getContext('2d');
+  const W=canvas.parentElement.clientWidth||400;
+  canvas.width=W;canvas.height=60;
+  ctx2.clearRect(0,0,W,60);
+  ctx2.strokeStyle='rgba(61,139,255,0.2)';ctx2.lineWidth=1;
+  ctx2.beginPath();ctx2.moveTo(0,30);ctx2.lineTo(W,30);ctx2.stroke();
+}
+function handleFile(file){
+  if(!file)return;
+  audioBlob=file;
+  document.getElementById('audio-player').src=URL.createObjectURL(file);
+  document.getElementById('audio-controls').style.display='block';
+  document.getElementById('audio-status').textContent=`Loaded: ${file.name} (${(file.size/1024).toFixed(1)}KB)`;
+  document.getElementById('upload-zone').textContent=`✓ ${file.name}`;
+  audioLoaded=true;
+  drawIdleWaveform();
+  const btn=document.getElementById('transcribe-btn');
+  btn.style.background='var(--green)';
+  btn.style.color='#000';
+  btn.style.cursor='pointer';
+  btn.textContent='▶ Transcribe';
+}
+function handleDrop(e){
+  e.preventDefault();
+  document.getElementById('upload-zone').classList.remove('drag');
+  const file=e.dataTransfer.files[0];
+  if(file&&file.type.startsWith('audio/')) handleFile(file);
+}
+
+// ─── TTS — WEB SPEECH API ────────────────────────────────────────────────────
+function loadVoices(){
+  const sel=document.getElementById('tts-voice-select');
+  const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
+  if(!voices.length){
+    setTimeout(loadVoices,200);return;
+  }
+  sel.innerHTML=voices.map((v,i)=>`<option value="${i}">${v.name} (${v.lang})</option>`).join('');
+  ttsVoice=voices[0];
+}
+function updateTTSVoice(){
+  const idx=parseInt(document.getElementById('tts-voice-select').value);
+  const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));
+  ttsVoice=voices[idx]||null;
+}
+function speakText(){
+  const text=document.getElementById('tts-input').value.trim();
+  if(!text||!speechSynthesis)return;
+  speechSynthesis.cancel();
+  const utt=new SpeechSynthesisUtterance(text);
+  if(ttsVoice)utt.voice=ttsVoice;
+  utt.rate=ttsRate;utt.pitch=ttsPitch;
+  utt.onstart=()=>{
+    document.getElementById('tts-status').textContent='▶ Speaking…';
+    document.getElementById('stop-btn').style.display='block';
+    document.getElementById('speak-btn').disabled=true;
+  };
+  utt.onend=utt.onerror=()=>{
+    document.getElementById('tts-status').textContent='';
+    document.getElementById('stop-btn').style.display='none';
+    document.getElementById('speak-btn').disabled=false;
+  };
+  speechSynthesis.speak(utt);
+}
+function stopSpeak(){
+  speechSynthesis.cancel();
+}
+
+// ─── SNIPPET ─────────────────────────────────────────────────────────────────
+function populateSnippetSelect(){
+  const sel=document.getElementById('snippet-model-select');
+  sel.innerHTML='<option value="">Choose a model…</option>'+
+    MODELS.map(m=>`<option value="${m.id}">${m.name} (${m.params})</option>`).join('');
+}
+function updateSnippet(){
+  const id=document.getElementById('snippet-model-select').value;
+  if(!id){document.getElementById('api-snippet').textContent='Select a model above';return;}
+  const m=MODELS.find(x=>x.id===id);
+  let code;
+  if(m.task==='tts'){
+    code=`from transformers import pipeline\nimport scipy.io.wavfile as wav\n\npipe = pipeline("text-to-speech",\n    model="${m.hfId}")\n\nresult = pipe("Hello, this is a test.")\nwav.write("output.wav",\n    result["sampling_rate"],\n    result["audio"])`;
+  } else {
+    code=`from transformers import pipeline\n\npipe = pipeline(\n    "${m.apiTask}",\n    model="${m.hfId}"\n)\n\nresult = pipe("audio.wav")\nprint(result)`;
+  }
+  document.getElementById('api-snippet').textContent=code;
+}
+
+// ─── TTS REF LIST ─────────────────────────────────────────────────────────────
+function renderTTSRef(){
+  document.getElementById('tts-ref-list').innerHTML=TTS_MODELS.map(m=>`
+    <div style="display:flex;align-items:center;gap:0.5rem;padding:0.4rem 0;border-bottom:1px solid var(--border)">
+      <div style="flex:1;font-size:12px;color:var(--text)">${m.name}</div>
+      <span style="font-size:11px;font-family:var(--mono);color:var(--text3)">${m.params}</span>
+      <span class="chip chip-purple" style="font-size:10px">${m.mos} MOS</span>
+      <a href="https://huggingface.co/${m.hfId}" target="_blank" style="font-size:11px;color:var(--accent)">↗</a>
+    </div>`).join('');
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+drawIdleWaveform();
+renderGrid();
+renderBenchmarks();
+renderArchCards();
+populateSnippetSelect();
+renderTTSRef();
+if('speechSynthesis' in window){
+  speechSynthesis.onvoiceschanged=loadVoices;
+  loadVoices();
+}
+</script>
+</body>
+</html>
