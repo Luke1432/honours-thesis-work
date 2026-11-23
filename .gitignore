@@ -2,3 +2,6 @@ audio
 'Audio Neural Network Research Lab.zip'
 archive.zip
 
+Phase2b/data/
+Phase2b/output/activations.npy
+Phase2b/output/_chunks/
