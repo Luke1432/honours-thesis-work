@@ -29,8 +29,14 @@ Compared against (same folds):
 Also: confusion matrix at the best layer, and accuracy on the clips whose
 emotion listeners recognised from the voice alone.
 
-Output: Phase2b/output/probe_results.json, probe_layers.png, confusion.png
-Usage:  python Phase2b/probe.py [--n-perm 30] [--suffix _limit60]
+With --egemaps, two more comparisons (needs output/egemaps.csv from acoustic_egemaps.py):
+  eGeMAPS   the standard 88-feature speech-emotion set: a much stronger acoustic baseline
+  Whisper minus eGeMAPS
+            the probe after removing everything eGeMAPS linearly predicts
+Results then go to files tagged _egemaps, so earlier results are never overwritten.
+
+Output: Phase2b/output/probe_results{suffix}{tag}.json, probe_layers{...}.png, confusion{...}.png
+Usage:  python Phase2b/probe.py [--n-perm 30] [--suffix _partial] [--egemaps]
 """
 
 import argparse
@@ -97,7 +103,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-perm", type=int, default=30, help="shuffled-label runs per layer")
     ap.add_argument("--suffix", default="", help="e.g. _limit60 to probe a test run")
+    ap.add_argument("--egemaps", action="store_true", help="add the eGeMAPS baseline (output/egemaps.csv)")
+    ap.add_argument("--tag", default=None, help="added to output file names (default: _egemaps with --egemaps, else none)")
     args = ap.parse_args()
+    tag = args.tag if args.tag is not None else ("_egemaps" if args.egemaps else "")
+    name = f"{args.suffix}{tag}"
 
     df = pd.read_csv(OUT / f"clips{args.suffix}.csv")
     A = np.load(OUT / f"activations{args.suffix}.npy")
@@ -107,8 +117,15 @@ def main():
     folds = list(GroupKFold(n_splits=5).split(A, y_emo, groups))
     ac_cols = [c for c in df.columns if c.startswith("ac_")]
     Z = df[ac_cols].to_numpy(dtype=float)
+    E, eg_cols = None, []
+    if args.egemaps:
+        eg = pd.read_csv(OUT / "egemaps.csv")
+        eg_cols = [c for c in eg.columns if c.startswith("eg_")]
+        E = df[["file"]].merge(eg, on="file", how="left")[eg_cols].to_numpy(dtype=float)
+        assert len(E) == len(df)
     rng = np.random.default_rng(SEED)
-    print(f"{len(df)} clips, {df['actor'].nunique()} actors, 5 actor-held-out folds, {len(ac_cols)} acoustic features")
+    print(f"{len(df)} clips, {df['actor'].nunique()} actors, 5 actor-held-out folds, {len(ac_cols)} acoustic features"
+          + (f", {len(eg_cols)} eGeMAPS features" if args.egemaps else ""))
 
     # --- baselines
     def acoustic_X():
@@ -121,17 +138,24 @@ def main():
     text, _, _ = run_cv(T, y_emo, y_val, folds)
     print(f"text baseline:     emotion {text['emotion_bal_acc']:.3f}  valence r {text['valence_r']:+.3f}")
 
+    egemaps, eg_pred_emo = None, None
+    if args.egemaps:
+        egemaps, eg_pred_emo, _ = run_cv(SimpleImputer(strategy="median").fit_transform(E), y_emo, y_val, folds)
+        print(f"eGeMAPS baseline:  emotion {egemaps['emotion_bal_acc']:.3f}  valence r {egemaps['valence_r']:+.3f}")
+
     # --- Whisper, per layer, with a shuffle test
     def layer_runs(label, residual):
+        """residual: None, True (= the 13 simple features, as before) or a feature matrix to remove."""
+        R = Z if residual is True else residual
         out, preds = [], {}
         for L in range(A.shape[1]):
             X = A[:, L, :]
-            s, pe, pv = run_cv(X, y_emo, y_val, folds, residual_on=Z if residual else None)
+            s, pe, pv = run_cv(X, y_emo, y_val, folds, residual_on=R)
             preds[L] = (pe, pv)
             null_acc, null_r = [], []
             for _ in range(args.n_perm):
                 p = rng.permutation(len(y_emo))
-                ns, _, _ = run_cv(X, y_emo[p], y_val[p], folds, residual_on=Z if residual else None)
+                ns, _, _ = run_cv(X, y_emo[p], y_val[p], folds, residual_on=R)
                 null_acc.append(ns["emotion_bal_acc"]); null_r.append(ns["valence_r"])
             if args.n_perm:
                 s["shuffled_acc_95"] = round(float(np.quantile(null_acc, 0.95)), 4)
@@ -145,8 +169,9 @@ def main():
                   + (f"  | shuffled 95%: acc {s['shuffled_acc_95']:.3f}, r {s['shuffled_r_95']:+.3f}" if args.n_perm else ""))
         return out, preds
 
-    layers, preds = layer_runs("whisper", residual=False)
+    layers, preds = layer_runs("whisper", residual=None)
     layers_res, _ = layer_runs("whisper minus acoustic", residual=True)
+    layers_res_eg = layer_runs("whisper minus eGeMAPS", residual=E)[0] if args.egemaps else None
 
     best = max(layers, key=lambda d: d["emotion_bal_acc"])["layer"]
     pe = preds[best][0]
@@ -160,6 +185,7 @@ def main():
             "clips": int(m.sum()), "share": round(float(m.mean()), 4),
             "whisper_best_layer_bal_acc": round(float(balanced_accuracy_score(y_emo[m], pe[m])), 4),
             "acoustic_bal_acc": round(float(balanced_accuracy_score(y_emo[m], ac_pred_emo[m])), 4),
+            **({"egemaps_bal_acc": round(float(balanced_accuracy_score(y_emo[m], eg_pred_emo[m])), 4)} if args.egemaps else {}),
             "note": "pooled held-out predictions restricted to clips where audio-only raters' majority vote matched the acted emotion",
         }
 
@@ -175,7 +201,10 @@ def main():
         "voice_recognised_subset": recognised,
         "method": "StandardScaler + RidgeClassifierCV / RidgeCV (alphas 1e-1..1e5); GroupKFold(5) by actor; metrics averaged over folds",
     }
-    (OUT / f"probe_results{args.suffix}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    if args.egemaps:
+        result.update({"egemaps_baseline": egemaps, "egemaps_n_features": len(eg_cols),
+                       "layers_egemaps_removed": layers_res_eg})
+    (OUT / f"probe_results{name}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
 
     import matplotlib
     matplotlib.use("Agg")
@@ -190,8 +219,13 @@ def main():
                             color="#e1e0d9", label="Shuffled labels (95% of runs below)")
         ax.errorbar(Ls, [d[key] for d in layers], yerr=[d[key + "_sd"] for d in layers] if key + "_sd" in layers[0] else None,
                     marker="o", color="#2a78d6", lw=2, capsize=3, label="Whisper probe")
-        ax.plot(Ls, [d[key] for d in layers_res], marker="s", color="#1baf7a", lw=2, label="Whisper, acoustic removed")
-        ax.axhline(acoustic[key], color="#eb6834", lw=2, ls="--", label="Acoustic baseline")
+        ax.plot(Ls, [d[key] for d in layers_res], marker="s", color="#1baf7a", lw=2,
+                label="Whisper, 13 simple features removed" if args.egemaps else "Whisper, acoustic removed")
+        if args.egemaps:
+            ax.plot(Ls, [d[key] for d in layers_res_eg], marker="^", color="#8a4fd3", lw=2, label="Whisper, eGeMAPS removed")
+            ax.axhline(egemaps[key], color="#c0392b", lw=2, ls="-.", label="eGeMAPS baseline (88 features)")
+        ax.axhline(acoustic[key], color="#eb6834", lw=2, ls="--",
+                   label="13 simple features baseline" if args.egemaps else "Acoustic baseline")
         ax.axhline(text[key], color="#eda100", lw=2, ls=":", label="Text baseline")
         ax.axhline(chance, color="#898781", lw=0.8)
         ax.set_title(title, fontsize=10)
@@ -202,7 +236,7 @@ def main():
     axes[1].set_ylim(-0.1, 1)
     axes[0].legend(frameon=False, fontsize=8, loc="upper left")
     fig.tight_layout()
-    fig.savefig(OUT / f"probe_layers{args.suffix}.png")
+    fig.savefig(OUT / f"probe_layers{name}.png")
 
     fig, ax = plt.subplots(figsize=(5, 4.4), dpi=200)
     cmn = cm / cm.sum(axis=1, keepdims=True)
@@ -215,8 +249,8 @@ def main():
     ax.set_xlabel("Predicted"); ax.set_ylabel("Acted emotion")
     ax.set_title(f"Whisper layer {best}, held-out actors", fontsize=10)
     fig.tight_layout()
-    fig.savefig(OUT / f"confusion{args.suffix}.png")
-    print(f"best layer {best}; saved probe_results{args.suffix}.json, probe_layers{args.suffix}.png, confusion{args.suffix}.png")
+    fig.savefig(OUT / f"confusion{name}.png")
+    print(f"best layer {best}; saved probe_results{name}.json, probe_layers{name}.png, confusion{name}.png")
 
 
 if __name__ == "__main__":

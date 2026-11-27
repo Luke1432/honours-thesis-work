@@ -30,6 +30,7 @@ Usage (from the Thesis folder):
   python Phase2b/download_cremad.py
   python Phase2b/pipeline.py               # all 7,442 clips, resumable
   python Phase2b/pipeline.py --limit 60    # quick test on 60 clips
+  python Phase2b/pipeline.py --partial     # use only the chunks a stopped run saved
 """
 
 import argparse
@@ -200,6 +201,8 @@ def main():
     ap.add_argument("--model", default="openai/whisper-base")
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--chunk", type=int, default=400, help="clips per saved chunk (lets a long run resume)")
+    ap.add_argument("--partial", action="store_true",
+                    help="process nothing new: assemble only the chunks already saved, into *_partial files")
     args = ap.parse_args()
 
     torch.set_num_threads(max(1, torch.get_num_threads()))
@@ -218,7 +221,7 @@ def main():
 
     for c0 in range(0, len(df), args.chunk):
         path = chunk_dir / f"{c0:05d}.npz"
-        if path.exists():
+        if path.exists() or args.partial:
             continue
         part = df.iloc[c0:c0 + args.chunk]
         acts, feats, keep = [], [], []
@@ -240,10 +243,21 @@ def main():
         el = time.time() - t0
         print(f"  {done}/{len(df)} clips  ({el / 60:.1f} min elapsed)")
 
-    acts, feats, keep = [], [], []
+    acts, feats, keep, parts = [], [], [], []
     for c0 in range(0, len(df), args.chunk):
-        z = np.load(chunk_dir / f"{c0:05d}.npz")
+        path = chunk_dir / f"{c0:05d}.npz"
+        if not path.exists():  # only possible with --partial
+            continue
+        z = np.load(path)
         acts.append(z["acts"]); keep.extend(z["keep"].tolist()); feats.extend(json.loads(str(z["feats"])))
+        parts.append(df.iloc[c0:c0 + args.chunk])
+    if not parts:
+        raise SystemExit(f"No saved chunks in {chunk_dir}")
+    n_total = len(df)
+    df = pd.concat(parts).reset_index(drop=True)
+    if args.partial:
+        print(f"--partial: {len(df)} of {n_total} clips from {len(parts)} saved chunks, "
+              f"{df['actor'].nunique()} actors ({df['actor'].min()} to {df['actor'].max()})")
     keep = np.array(keep)
     skipped = df.loc[~keep, "file"].tolist()
     df = df.loc[keep].reset_index(drop=True)
@@ -254,7 +268,7 @@ def main():
     scores = text_scores(list(SENTENCES.values()))
     df.insert(df.columns.get_loc("sentence_text") + 1, "text_score", df["sentence_text"].map(scores).round(4))
 
-    suffix = "" if not args.limit else f"_limit{args.limit}"
+    suffix = (f"_limit{args.limit}" if args.limit else "") + ("_partial" if args.partial else "")
     df.to_csv(OUT / f"clips{suffix}.csv", index=False, encoding="utf-8")
     np.save(OUT / f"activations{suffix}.npy", A)
     (OUT / f"meta{suffix}.json").write_text(json.dumps({

@@ -1,0 +1,549 @@
+clip,speaker,word,start,end,prefix,score,p_neg,p_neu,p_pos
+Speaker26_000.wav,Speaker0026,Section,0.0,0.86,Section,0.0858,0.1082,0.6978,0.194
+Speaker26_000.wav,Speaker0026,0,0.86,1.24,Section 0,-0.0489,0.1277,0.7935,0.0788
+Speaker26_000.wav,Speaker0026,of,1.24,1.66,Section 0 of,0.0008,0.0557,0.8878,0.0565
+Speaker26_000.wav,Speaker0026,Isop's,1.66,2.18,Section 0 of Isop's,0.0331,0.0433,0.8802,0.0764
+Speaker26_000.wav,Speaker0026,"Fables,",2.18,2.92,"Section 0 of Isop's Fables,",-0.0182,0.0633,0.8916,0.0451
+Speaker26_000.wav,Speaker0026,a,2.92,2.98,"Section 0 of Isop's Fables, a",-0.0624,0.1054,0.8516,0.043
+Speaker26_000.wav,Speaker0026,new,2.98,3.12,"Section 0 of Isop's Fables, a new",0.0433,0.043,0.8706,0.0863
+Speaker26_000.wav,Speaker0026,revised,3.12,3.6,"Section 0 of Isop's Fables, a new revised",0.0236,0.0353,0.9058,0.0589
+Speaker26_000.wav,Speaker0026,version,3.6,4.06,"Section 0 of Isop's Fables, a new revised version",0.0414,0.0232,0.9123,0.0645
+Speaker26_000.wav,Speaker0026,by,4.06,4.42,"Section 0 of Isop's Fables, a new revised version by",0.0364,0.016,0.9317,0.0523
+Speaker26_000.wav,Speaker0026,Isop.,4.42,5.46,"Section 0 of Isop's Fables, a new revised version by Isop.",0.0753,0.008,0.9087,0.0833
+Speaker26_000.wav,Speaker0026,This,5.58,5.68,This,0.2442,0.1359,0.4841,0.3801
+Speaker26_000.wav,Speaker0026,labor,5.68,5.98,This labor,-0.2759,0.3757,0.5244,0.0998
+Speaker26_000.wav,Speaker0026,box,5.98,6.2,This labor box,-0.4039,0.462,0.4799,0.0581
+Speaker26_000.wav,Speaker0026,recording,6.2,6.64,This labor box recording,-0.0646,0.1651,0.7344,0.1005
+Speaker26_000.wav,Speaker0026,is,6.64,6.86,This labor box recording is,-0.4976,0.568,0.3616,0.0704
+Speaker26_000.wav,Speaker0026,in,6.86,7.0,This labor box recording is in,0.0231,0.0661,0.8447,0.0892
+Speaker26_000.wav,Speaker0026,the,7.0,7.12,This labor box recording is in the,-0.1156,0.2156,0.6844,0.1
+Speaker26_000.wav,Speaker0026,public,7.12,7.36,This labor box recording is in the public,-0.0762,0.1197,0.8368,0.0435
+Speaker26_000.wav,Speaker0026,domain.,7.36,8.56,This labor box recording is in the public domain.,-0.0006,0.0427,0.9151,0.0422
+Speaker26_000.wav,Speaker0026,"Preface,",9.7,10.62,"Preface,",0.1402,0.0453,0.7692,0.1855
+Speaker26_000.wav,Speaker0026,the,10.62,10.82,"Preface, the",0.047,0.0349,0.8831,0.0819
+Speaker26_000.wav,Speaker0026,"following,",10.82,11.4,"Preface, the following,",0.0566,0.0162,0.911,0.0728
+Speaker26_000.wav,Speaker0026,are,11.4,11.5,"Preface, the following, are",0.0657,0.0159,0.9024,0.0816
+Speaker26_000.wav,Speaker0026,some,11.5,11.76,"Preface, the following, are some",0.0478,0.0218,0.9086,0.0696
+Speaker26_000.wav,Speaker0026,of,11.76,11.92,"Preface, the following, are some of",0.0436,0.0174,0.9215,0.0611
+Speaker26_000.wav,Speaker0026,Isop's,11.92,12.58,"Preface, the following, are some of Isop's",0.062,0.0187,0.9005,0.0808
+Speaker26_000.wav,Speaker0026,best,12.58,13.06,"Preface, the following, are some of Isop's best",0.9345,0.0058,0.0538,0.9404
+Speaker26_000.wav,Speaker0026,-loved,13.06,13.74,"Preface, the following, are some of Isop's best -loved",0.9699,0.0044,0.0213,0.9743
+Speaker26_000.wav,Speaker0026,Fables.,13.74,15.32,"Preface, the following, are some of Isop's best -loved Fables.",0.9613,0.0043,0.03,0.9657
+Speaker26_000.wav,Speaker0026,The,16.36,16.7,The,0.2591,0.1282,0.4844,0.3874
+Speaker26_000.wav,Speaker0026,Goose,16.7,17.28,The Goose,0.1876,0.0649,0.6825,0.2526
+Speaker26_000.wav,Speaker0026,with,17.28,17.72,The Goose with,0.0891,0.0306,0.8496,0.1197
+Speaker26_000.wav,Speaker0026,the,17.72,17.98,The Goose with the,0.0849,0.0439,0.8273,0.1288
+Speaker26_000.wav,Speaker0026,Golden,17.98,18.44,The Goose with the Golden,0.3058,0.016,0.6622,0.3218
+Speaker26_000.wav,Speaker0026,Eggs,18.44,18.78,The Goose with the Golden Eggs,0.306,0.0135,0.667,0.3195
+Speaker26_000.wav,Speaker0026,A,18.78,20.34,The Goose with the Golden Eggs A,0.1667,0.0078,0.8177,0.1745
+Speaker26_000.wav,Speaker0026,certain,20.34,20.62,The Goose with the Golden Eggs A certain,0.1278,0.0118,0.8486,0.1396
+Speaker26_000.wav,Speaker0026,man,20.62,20.94,The Goose with the Golden Eggs A certain man,0.109,0.0247,0.8415,0.1337
+Speaker26_000.wav,Speaker0026,had,20.94,21.22,The Goose with the Golden Eggs A certain man had,0.0748,0.0263,0.8727,0.1011
+Speaker26_000.wav,Speaker0026,the,21.22,21.32,The Goose with the Golden Eggs A certain man had the,0.0908,0.0173,0.8747,0.1081
+Speaker26_000.wav,Speaker0026,good,21.32,21.46,The Goose with the Golden Eggs A certain man had the good,0.4438,0.0218,0.5127,0.4656
+Speaker26_000.wav,Speaker0026,fortune,21.46,21.88,The Goose with the Golden Eggs A certain man had the good fortune,0.8395,0.0055,0.1494,0.8451
+Speaker26_000.wav,Speaker0026,to,22.06,22.18,The Goose with the Golden Eggs A certain man had the good fortune to,0.6825,0.0083,0.3009,0.6908
+Speaker26_000.wav,Speaker0026,possess,22.18,22.44,The Goose with the Golden Eggs A certain man had the good fortune to possess,0.7209,0.0083,0.2624,0.7293
+Speaker26_000.wav,Speaker0026,a,22.44,22.78,The Goose with the Golden Eggs A certain man had the good fortune to possess a,0.5252,0.0081,0.4585,0.5334
+Speaker26_000.wav,Speaker0026,goose,22.78,22.98,The Goose with the Golden Eggs A certain man had the good fortune to possess a goose,0.5701,0.0077,0.4144,0.5778
+Speaker26_000.wav,Speaker0026,that,22.98,23.28,The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that,0.5742,0.0104,0.4051,0.5845
+Speaker26_000.wav,Speaker0026,laid,23.28,23.52,The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid,0.5878,0.0071,0.398,0.5949
+Speaker26_000.wav,Speaker0026,him,23.52,23.88,The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him,0.6209,0.0074,0.3643,0.6283
+Speaker26_000.wav,Speaker0026,a,23.88,24.22,The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him a,0.6015,0.0064,0.3856,0.608
+Speaker26_000.wav,Speaker0026,golden,24.22,24.74,The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him a golden,0.6082,0.0064,0.3789,0.6146
+Speaker26_000.wav,Speaker0026,egg,24.74,25.14,The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him a golden egg,0.6751,0.0053,0.3143,0.6804
+Speaker26_000.wav,Speaker0026,every,25.14,25.74,The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him a golden egg every,0.5571,0.0068,0.4294,0.5639
+Speaker26_000.wav,Speaker0026,"day,",25.74,26.62,"The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him a golden egg every day,",0.6673,0.006,0.3206,0.6733
+Speaker26_000.wav,Speaker0026,but,26.62,26.96,"The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him a golden egg every day, but",0.4866,0.0115,0.4904,0.4981
+Speaker26_000.wav,Speaker0026,dissatisfied,26.96,27.78,"The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him a golden egg every day, but dissatisfied",0.1586,0.0909,0.6595,0.2496
+Speaker26_000.wav,Speaker0026,with,27.96,28.16,"The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him a golden egg every day, but dissatisfied with",0.0268,0.1478,0.6775,0.1746
+Speaker26_000.wav,Speaker0026,so,28.16,28.5,"The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him a golden egg every day, but dissatisfied with so",0.0102,0.1532,0.6834,0.1634
+Speaker26_000.wav,Speaker0026,slow,28.5,28.94,"The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him a golden egg every day, but dissatisfied with so slow",0.236,0.0616,0.6407,0.2976
+Speaker26_000.wav,Speaker0026,and,28.94,29.16,"The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him a golden egg every day, but dissatisfied with so slow and",0.1151,0.095,0.6949,0.2101
+Speaker26_000.wav,Speaker0026,income.,29.16,29.98,"The Goose with the Golden Eggs A certain man had the good fortune to possess a goose that laid him a golden egg every day, but dissatisfied with so slow and income.",0.1399,0.1067,0.6467,0.2466
+Speaker26_000.wav,Speaker0026,and,30.0,30.34,and,0.1245,0.1522,0.5711,0.2767
+Speaker26_000.wav,Speaker0026,thinking,30.34,30.66,and thinking,0.0143,0.1646,0.6564,0.179
+Speaker26_000.wav,Speaker0026,to,30.66,30.92,and thinking to,0.0041,0.1252,0.7455,0.1293
+Speaker26_000.wav,Speaker0026,seize,30.92,31.14,and thinking to seize,0.1578,0.0639,0.7145,0.2216
+Speaker26_000.wav,Speaker0026,the,31.14,31.48,and thinking to seize the,0.1192,0.0729,0.735,0.1921
+Speaker26_000.wav,Speaker0026,whole,31.48,31.8,and thinking to seize the whole,0.0405,0.115,0.7296,0.1554
+Speaker26_000.wav,Speaker0026,treasure,31.8,32.3,and thinking to seize the whole treasure,0.2498,0.0786,0.593,0.3284
+Speaker26_000.wav,Speaker0026,at,32.3,32.54,and thinking to seize the whole treasure at,-0.0139,0.1524,0.7091,0.1385
+Speaker26_000.wav,Speaker0026,"once,",32.54,33.44,"and thinking to seize the whole treasure at once,",0.2754,0.068,0.5886,0.3434
+Speaker26_000.wav,Speaker0026,he,33.44,33.56,"and thinking to seize the whole treasure at once, he",0.2536,0.0529,0.6405,0.3065
+Speaker26_000.wav,Speaker0026,killed,33.56,33.9,"and thinking to seize the whole treasure at once, he killed",-0.684,0.7087,0.2667,0.0247
+Speaker26_000.wav,Speaker0026,a,33.9,34.1,"and thinking to seize the whole treasure at once, he killed a",-0.6034,0.6316,0.3403,0.0281
+Speaker26_000.wav,Speaker0026,goose,34.1,34.26,"and thinking to seize the whole treasure at once, he killed a goose",-0.5857,0.6205,0.3446,0.0349
+Speaker26_000.wav,Speaker0026,and,34.26,34.74,"and thinking to seize the whole treasure at once, he killed a goose and",-0.5587,0.5903,0.3781,0.0316
+Speaker26_000.wav,Speaker0026,cutting,34.74,35.08,"and thinking to seize the whole treasure at once, he killed a goose and cutting",-0.5717,0.6062,0.3593,0.0345
+Speaker26_000.wav,Speaker0026,her,35.08,35.24,"and thinking to seize the whole treasure at once, he killed a goose and cutting her",-0.6646,0.6895,0.2856,0.0249
+Speaker26_000.wav,Speaker0026,"open,",35.24,36.08,"and thinking to seize the whole treasure at once, he killed a goose and cutting her open,",-0.7047,0.7259,0.2529,0.0212
+Speaker26_000.wav,Speaker0026,found,36.24,36.36,"and thinking to seize the whole treasure at once, he killed a goose and cutting her open, found",-0.6688,0.6919,0.2849,0.0231
+Speaker26_000.wav,Speaker0026,her,36.36,36.62,"and thinking to seize the whole treasure at once, he killed a goose and cutting her open, found her",-0.519,0.5618,0.3954,0.0428
+Speaker26_000.wav,Speaker0026,just,36.62,36.98,"and thinking to seize the whole treasure at once, he killed a goose and cutting her open, found her just",-0.5608,0.5984,0.364,0.0376
+Speaker26_000.wav,Speaker0026,what,36.98,37.32,"and thinking to seize the whole treasure at once, he killed a goose and cutting her open, found her just what",-0.5638,0.6036,0.3566,0.0398
+Speaker26_000.wav,Speaker0026,any,37.32,37.66,"and thinking to seize the whole treasure at once, he killed a goose and cutting her open, found her just what any",-0.4721,0.523,0.4261,0.0509
+Speaker26_000.wav,Speaker0026,other,37.66,38.06,"and thinking to seize the whole treasure at once, he killed a goose and cutting her open, found her just what any other",-0.4673,0.5246,0.418,0.0574
+Speaker26_000.wav,Speaker0026,goose,38.06,38.32,"and thinking to seize the whole treasure at once, he killed a goose and cutting her open, found her just what any other goose",-0.5563,0.5944,0.3674,0.0382
+Speaker26_000.wav,Speaker0026,would,38.32,38.62,"and thinking to seize the whole treasure at once, he killed a goose and cutting her open, found her just what any other goose would",-0.5599,0.5996,0.3606,0.0397
+Speaker26_000.wav,Speaker0026,be.,38.62,40.04,"and thinking to seize the whole treasure at once, he killed a goose and cutting her open, found her just what any other goose would be.",-0.5335,0.5705,0.3924,0.0371
+Speaker26_000.wav,Speaker0026,Much,40.04,40.58,Much,0.357,0.102,0.439,0.459
+Speaker26_000.wav,Speaker0026,once,40.58,40.94,Much once,0.3016,0.0879,0.5226,0.3895
+Speaker26_000.wav,Speaker0026,more,40.94,41.3,Much once more,0.6972,0.0178,0.2672,0.715
+Speaker26_000.wav,Speaker0026,and,41.3,41.84,Much once more and,0.6439,0.0103,0.3356,0.6542
+Speaker26_000.wav,Speaker0026,loses,41.84,42.32,Much once more and loses,-0.6234,0.6654,0.2926,0.042
+Speaker26_000.wav,Speaker0026,all.,42.32,44.84,Much once more and loses all.,-0.4463,0.5206,0.4051,0.0743
+Speaker26_000.wav,Speaker0026,The,45.18,45.28,The,0.2591,0.1282,0.4844,0.3874
+Speaker26_000.wav,Speaker0026,town,45.28,45.68,The town,0.1031,0.0676,0.7616,0.1707
+Speaker26_000.wav,Speaker0026,-mouse,45.68,45.96,The town -mouse,0.1296,0.0293,0.8119,0.1589
+Speaker26_000.wav,Speaker0026,and,45.96,46.52,The town -mouse and,0.0911,0.0259,0.8572,0.1169
+Speaker26_000.wav,Speaker0026,the,46.52,46.74,The town -mouse and the,0.0626,0.0172,0.903,0.0798
+Speaker26_000.wav,Speaker0026,country,46.74,47.06,The town -mouse and the country,0.0411,0.0234,0.9122,0.0644
+Speaker26_000.wav,Speaker0026,-mouse,47.06,47.42,The town -mouse and the country -mouse,0.0404,0.0266,0.9064,0.067
+Speaker26_000.wav,Speaker0026,A,47.42,48.58,The town -mouse and the country -mouse A,0.0516,0.0178,0.9129,0.0694
+Speaker26_000.wav,Speaker0026,country,48.58,48.94,The town -mouse and the country -mouse A country,0.0508,0.0218,0.9055,0.0726
+Speaker26_000.wav,Speaker0026,-mouse,48.94,49.28,The town -mouse and the country -mouse A country -mouse,0.0567,0.0191,0.905,0.0758
+Speaker26_000.wav,Speaker0026,invited,49.28,49.98,The town -mouse and the country -mouse A country -mouse invited,0.0802,0.0144,0.891,0.0946
+Speaker26_000.wav,Speaker0026,a,49.98,50.2,The town -mouse and the country -mouse A country -mouse invited a,0.0638,0.015,0.9062,0.0788
+Speaker26_000.wav,Speaker0026,town,50.2,50.46,The town -mouse and the country -mouse A country -mouse invited a town,0.0578,0.0166,0.9091,0.0743
+Speaker26_000.wav,Speaker0026,-mouse,50.46,50.8,The town -mouse and the country -mouse A country -mouse invited a town -mouse,0.0533,0.0174,0.9119,0.0707
+Speaker26_000.wav,Speaker0026,and,51.16,51.36,The town -mouse and the country -mouse A country -mouse invited a town -mouse and,0.05,0.0167,0.9166,0.0667
+Speaker26_000.wav,Speaker0026,intimate,51.36,51.76,The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate,0.0686,0.018,0.8954,0.0866
+Speaker26_000.wav,Speaker0026,friend,51.76,52.24,The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend,0.0726,0.0163,0.8948,0.0889
+Speaker26_000.wav,Speaker0026,to,52.24,52.9,The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend to,0.0744,0.0128,0.9,0.0872
+Speaker26_000.wav,Speaker0026,pay,52.9,53.06,The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend to pay,0.0658,0.0192,0.8958,0.085
+Speaker26_000.wav,Speaker0026,him,53.06,53.24,The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend to pay him,0.0414,0.0274,0.9038,0.0688
+Speaker26_000.wav,Speaker0026,a,53.24,53.34,The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend to pay him a,0.0627,0.0176,0.902,0.0804
+Speaker26_000.wav,Speaker0026,visit,53.34,53.6,The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend to pay him a visit,0.0965,0.0097,0.8841,0.1062
+Speaker26_000.wav,Speaker0026,and,53.6,53.96,The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend to pay him a visit and,0.0905,0.0099,0.8897,0.1004
+Speaker26_000.wav,Speaker0026,portake,53.96,54.32,The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend to pay him a visit and portake,0.0865,0.0114,0.8908,0.0979
+Speaker26_000.wav,Speaker0026,of,54.32,54.52,The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend to pay him a visit and portake of,0.0825,0.013,0.8916,0.0954
+Speaker26_000.wav,Speaker0026,his,54.52,54.7,The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend to pay him a visit and portake of his,0.1013,0.0109,0.8768,0.1123
+Speaker26_000.wav,Speaker0026,country,54.7,55.0,The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend to pay him a visit and portake of his country,0.0953,0.0122,0.8804,0.1074
+Speaker26_000.wav,Speaker0026,"fair,",55.0,55.94,"The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend to pay him a visit and portake of his country fair,",0.1198,0.0102,0.8599,0.1299
+Speaker26_000.wav,Speaker0026,there.,55.36,55.96,"The town -mouse and the country -mouse A country -mouse invited a town -mouse and intimate friend to pay him a visit and portake of his country fair, there.",0.1201,0.0082,0.8634,0.1283
+Speaker26_000.wav,Speaker0026,As,55.96,56.34,As,0.2883,0.1068,0.4981,0.3951
+Speaker26_000.wav,Speaker0026,they,56.34,56.56,As they,0.0086,0.1474,0.6965,0.1561
+Speaker26_000.wav,Speaker0026,were,56.56,56.72,As they were,0.0634,0.122,0.6926,0.1854
+Speaker26_000.wav,Speaker0026,on,56.72,56.96,As they were on,0.131,0.0204,0.8281,0.1515
+Speaker26_000.wav,Speaker0026,the,56.96,57.1,As they were on the,0.0864,0.0458,0.8221,0.1322
+Speaker26_000.wav,Speaker0026,bareploughed,57.1,57.86,As they were on the bareploughed,0.058,0.0582,0.8256,0.1162
+Speaker26_000.wav,Speaker0026,"lands,",57.86,58.78,"As they were on the bareploughed lands,",-0.0767,0.1496,0.7775,0.0729
+Speaker26_000.wav,Speaker0026,eating,58.78,59.0,"As they were on the bareploughed lands, eating",-0.0237,0.1063,0.8111,0.0826
+Speaker26_000.wav,Speaker0026,their,59.0,59.3,"As they were on the bareploughed lands, eating their",-0.1679,0.2255,0.7168,0.0577
+Speaker26_000.wav,Speaker0026,wheat,59.3,59.54,"As they were on the bareploughed lands, eating their wheat",-0.1279,0.1936,0.7407,0.0657
+Speaker26_000.wav,Speaker0026,stalks.,59.54,59.98,"As they were on the bareploughed lands, eating their wheat stalks.",-0.1196,0.1699,0.7799,0.0503
+Speaker27_000.wav,Speaker0027,4.,0.0,1.2,4.,0.248,0.0533,0.6455,0.3013
+Speaker27_000.wav,Speaker0027,Preface,1.2,1.56,Preface,0.1451,0.0645,0.7258,0.2097
+Speaker27_000.wav,Speaker0027,of,1.56,2.02,Preface of,0.0925,0.0486,0.8102,0.1412
+Speaker27_000.wav,Speaker0027,Aircraft,2.02,2.42,Preface of Aircraft,0.0267,0.0698,0.8336,0.0965
+Speaker27_000.wav,Speaker0027,and,2.42,2.88,Preface of Aircraft and,0.0213,0.0562,0.8663,0.0775
+Speaker27_000.wav,Speaker0027,Submarines,2.88,3.6,Preface of Aircraft and Submarines,0.0101,0.0524,0.8851,0.0625
+Speaker27_000.wav,Speaker0027,The,4.36,4.58,Preface of Aircraft and Submarines The,0.001,0.0455,0.9079,0.0465
+Speaker27_000.wav,Speaker0027,story,4.58,4.9,Preface of Aircraft and Submarines The story,0.0202,0.0263,0.9272,0.0465
+Speaker27_000.wav,Speaker0027,of,4.9,5.1,Preface of Aircraft and Submarines The story of,0.0239,0.0245,0.9271,0.0484
+Speaker27_000.wav,Speaker0027,the,5.1,5.24,Preface of Aircraft and Submarines The story of the,0.0272,0.0273,0.9182,0.0545
+Speaker27_000.wav,Speaker0027,"invention,",5.24,6.02,"Preface of Aircraft and Submarines The story of the invention,",0.0406,0.0274,0.9045,0.068
+Speaker27_000.wav,Speaker0027,"development,",6.02,6.74,"Preface of Aircraft and Submarines The story of the invention, development,",0.0463,0.0269,0.8999,0.0732
+Speaker27_000.wav,Speaker0027,and,6.74,6.86,"Preface of Aircraft and Submarines The story of the invention, development, and",0.0496,0.0204,0.9096,0.07
+Speaker27_000.wav,Speaker0027,present,6.86,7.18,"Preface of Aircraft and Submarines The story of the invention, development, and present",0.064,0.0173,0.9014,0.0813
+Speaker27_000.wav,Speaker0027,-day,7.18,7.38,"Preface of Aircraft and Submarines The story of the invention, development, and present -day",0.086,0.0138,0.8865,0.0998
+Speaker27_000.wav,Speaker0027,uses,7.38,7.72,"Preface of Aircraft and Submarines The story of the invention, development, and present -day uses",0.0672,0.0177,0.8974,0.0849
+Speaker27_000.wav,Speaker0027,of,7.72,8.04,"Preface of Aircraft and Submarines The story of the invention, development, and present -day uses of",0.0478,0.0207,0.9108,0.0685
+Speaker27_000.wav,Speaker0027,wars',8.04,8.52,"Preface of Aircraft and Submarines The story of the invention, development, and present -day uses of wars'",0.0004,0.0462,0.9071,0.0467
+Speaker27_000.wav,Speaker0027,newest,8.52,8.66,"Preface of Aircraft and Submarines The story of the invention, development, and present -day uses of wars' newest",0.0147,0.0386,0.9081,0.0533
+Speaker27_000.wav,Speaker0027,weapons.,8.66,9.54,"Preface of Aircraft and Submarines The story of the invention, development, and present -day uses of wars' newest weapons.",0.0481,0.0144,0.923,0.0626
+Speaker27_000.wav,Speaker0027,This,10.22,10.3,This,0.2442,0.1359,0.4841,0.3801
+Speaker27_000.wav,Speaker0027,is,10.3,10.48,This is,0.2437,0.1104,0.5355,0.3541
+Speaker27_000.wav,Speaker0027,the,10.48,10.6,This is the,0.1727,0.0854,0.6565,0.2581
+Speaker27_000.wav,Speaker0027,Librevox,10.6,11.14,This is the Librevox,-0.0242,0.1038,0.8166,0.0796
+Speaker27_000.wav,Speaker0027,Recording.,11.14,12.22,This is the Librevox Recording.,0.0417,0.0146,0.9292,0.0562
+Speaker27_000.wav,Speaker0027,All,12.32,12.36,All,0.2855,0.1096,0.4953,0.3951
+Speaker27_000.wav,Speaker0027,Librevox,12.36,12.9,All Librevox,0.0907,0.046,0.8174,0.1367
+Speaker27_000.wav,Speaker0027,recordings,12.9,13.36,All Librevox recordings,0.0899,0.0346,0.841,0.1244
+Speaker27_000.wav,Speaker0027,are,13.36,13.62,All Librevox recordings are,0.0555,0.0669,0.8106,0.1225
+Speaker27_000.wav,Speaker0027,in,13.62,13.76,All Librevox recordings are in,0.1322,0.0158,0.8361,0.1481
+Speaker27_000.wav,Speaker0027,the,13.76,13.88,All Librevox recordings are in the,0.0442,0.0347,0.8864,0.0789
+Speaker27_000.wav,Speaker0027,public,13.88,14.12,All Librevox recordings are in the public,0.0315,0.0435,0.8815,0.075
+Speaker27_000.wav,Speaker0027,domain.,14.12,15.4,All Librevox recordings are in the public domain.,0.0633,0.0183,0.9001,0.0816
+Speaker27_000.wav,Speaker0027,For,15.4,15.52,For,0.2964,0.1167,0.4703,0.4131
+Speaker27_000.wav,Speaker0027,more,15.52,15.68,For more,0.3175,0.0369,0.6087,0.3544
+Speaker27_000.wav,Speaker0027,information,15.68,16.34,For more information,0.0814,0.0402,0.8383,0.1216
+Speaker27_000.wav,Speaker0027,or,16.34,16.74,For more information or,0.0192,0.0305,0.9198,0.0497
+Speaker27_000.wav,Speaker0027,to,16.74,16.88,For more information or to,0.0392,0.0261,0.9087,0.0653
+Speaker27_000.wav,Speaker0027,"volunteer,",16.88,17.94,"For more information or to volunteer,",0.0827,0.0179,0.8815,0.1006
+Speaker27_000.wav,Speaker0027,please,17.94,18.12,"For more information or to volunteer, please",0.1391,0.0196,0.8217,0.1587
+Speaker27_000.wav,Speaker0027,visit,18.12,18.56,"For more information or to volunteer, please visit",0.15,0.0123,0.8254,0.1623
+Speaker27_000.wav,Speaker0027,Librevox,18.56,19.46,"For more information or to volunteer, please visit Librevox",0.1184,0.012,0.8576,0.1304
+Speaker27_000.wav,Speaker0027,.org.,19.46,21.66,"For more information or to volunteer, please visit Librevox .org.",0.1078,0.0109,0.8703,0.1187
+Speaker27_000.wav,Speaker0027,Recording,21.66,22.12,Recording,0.1487,0.0508,0.7497,0.1995
+Speaker27_000.wav,Speaker0027,by,22.12,22.56,Recording by,0.0673,0.0242,0.8844,0.0915
+Speaker27_000.wav,Speaker0027,William,22.56,22.88,Recording by William,0.0863,0.0075,0.8987,0.0938
+Speaker27_000.wav,Speaker0027,Tomco,22.88,23.44,Recording by William Tomco,0.1067,0.0108,0.8716,0.1176
+Speaker27_000.wav,Speaker0027,Aircraft,24.52,24.9,Recording by William Tomco Aircraft,0.0807,0.0188,0.8817,0.0995
+Speaker27_000.wav,Speaker0027,and,24.9,25.18,Recording by William Tomco Aircraft and,0.0614,0.013,0.9126,0.0744
+Speaker27_000.wav,Speaker0027,Submarines,25.18,25.84,Recording by William Tomco Aircraft and Submarines,0.0708,0.0118,0.9056,0.0826
+Speaker27_000.wav,Speaker0027,by,25.84,26.18,Recording by William Tomco Aircraft and Submarines by,0.0659,0.0099,0.9142,0.0759
+Speaker27_000.wav,Speaker0027,Willis,26.18,26.66,Recording by William Tomco Aircraft and Submarines by Willis,0.0676,0.0089,0.9146,0.0765
+Speaker27_000.wav,Speaker0027,J.,26.66,27.34,Recording by William Tomco Aircraft and Submarines by Willis J.,0.0563,0.0083,0.9271,0.0646
+Speaker27_000.wav,Speaker0027,Abbott,27.34,27.7,Abbott,0.0346,0.0933,0.7788,0.1279
+Speaker27_000.wav,Speaker0027,Preface,28.52,28.9,Abbott Preface,0.056,0.0248,0.8943,0.0809
+Speaker27_000.wav,Speaker0027,Done!,29.4,29.98,Abbott Preface Done!,0.422,0.0062,0.5657,0.4281
+Speaker27_000.wav,Speaker0027,But,30.0,30.0,But,0.1188,0.148,0.5853,0.2668
+Speaker27_000.wav,Speaker0027,since,30.0,30.34,But since,0.1048,0.0808,0.7335,0.1856
+Speaker27_000.wav,Speaker0027,gunpowder,30.34,31.14,But since gunpowder,0.0338,0.0588,0.8487,0.0926
+Speaker27_000.wav,Speaker0027,was,31.14,31.34,But since gunpowder was,-0.0261,0.0867,0.8527,0.0606
+Speaker27_000.wav,Speaker0027,first,31.34,31.52,But since gunpowder was first,0.0018,0.0573,0.8835,0.0591
+Speaker27_000.wav,Speaker0027,employed,31.52,31.96,But since gunpowder was first employed,-0.0442,0.0847,0.8747,0.0405
+Speaker27_000.wav,Speaker0027,in,31.96,32.24,But since gunpowder was first employed in,-0.0438,0.0793,0.8851,0.0355
+Speaker27_000.wav,Speaker0027,"warfare,",32.24,33.24,"But since gunpowder was first employed in warfare,",-0.0445,0.0817,0.881,0.0373
+Speaker27_000.wav,Speaker0027,has,33.24,33.38,"But since gunpowder was first employed in warfare, has",-0.0807,0.1212,0.8382,0.0405
+Speaker27_000.wav,Speaker0027,so,33.38,33.78,"But since gunpowder was first employed in warfare, has so",-0.0657,0.107,0.8517,0.0413
+Speaker27_000.wav,Speaker0027,revolutionary,33.78,34.38,"But since gunpowder was first employed in warfare, has so revolutionary",0.0576,0.0664,0.8097,0.1239
+Speaker27_000.wav,Speaker0027,a,34.38,34.82,"But since gunpowder was first employed in warfare, has so revolutionary a",-0.0222,0.0916,0.8389,0.0694
+Speaker27_000.wav,Speaker0027,contribution,34.82,35.26,"But since gunpowder was first employed in warfare, has so revolutionary a contribution",0.0069,0.0805,0.8322,0.0873
+Speaker27_000.wav,Speaker0027,to,35.5,35.6,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to",0.0133,0.0608,0.8651,0.0741
+Speaker27_000.wav,Speaker0027,the,35.6,35.74,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the",0.0105,0.0693,0.851,0.0797
+Speaker27_000.wav,Speaker0027,science,35.74,36.0,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science",0.0871,0.0527,0.8076,0.1397
+Speaker27_000.wav,Speaker0027,of,36.0,36.24,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of",0.0728,0.044,0.8393,0.1167
+Speaker27_000.wav,Speaker0027,slaughtering,36.24,36.68,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of slaughtering",-0.2951,0.3341,0.6269,0.039
+Speaker27_000.wav,Speaker0027,men,36.68,37.06,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of slaughtering men",-0.5228,0.5474,0.428,0.0246
+Speaker27_000.wav,Speaker0027,been,37.06,37.58,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of slaughtering men been",-0.447,0.4698,0.5075,0.0228
+Speaker27_000.wav,Speaker0027,made,37.58,37.86,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of slaughtering men been made",-0.467,0.4921,0.4827,0.0252
+Speaker27_000.wav,Speaker0027,as,37.86,38.2,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of slaughtering men been made as",-0.4545,0.4774,0.4997,0.0229
+Speaker27_000.wav,Speaker0027,by,38.2,38.36,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of slaughtering men been made as by",-0.4305,0.4543,0.5218,0.0239
+Speaker27_000.wav,Speaker0027,the,38.36,38.52,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of slaughtering men been made as by the",-0.4114,0.4372,0.5369,0.0259
+Speaker27_000.wav,Speaker0027,perfection,38.52,38.86,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of slaughtering men been made as by the perfection",-0.4472,0.4803,0.4865,0.0332
+Speaker27_000.wav,Speaker0027,of,38.86,39.12,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of slaughtering men been made as by the perfection of",-0.4256,0.4585,0.5087,0.0328
+Speaker27_000.wav,Speaker0027,aircraft,39.12,39.42,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of slaughtering men been made as by the perfection of aircraft",-0.3962,0.4367,0.5227,0.0406
+Speaker27_000.wav,Speaker0027,and,39.42,39.78,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of slaughtering men been made as by the perfection of aircraft and",-0.344,0.3859,0.5722,0.0419
+Speaker27_000.wav,Speaker0027,submarines.,39.78,41.06,"But since gunpowder was first employed in warfare, has so revolutionary a contribution to the science of slaughtering men been made as by the perfection of aircraft and submarines.",-0.3499,0.4017,0.5464,0.0518
+Speaker27_000.wav,Speaker0027,The,41.06,41.42,The,0.2591,0.1282,0.4844,0.3874
+Speaker27_000.wav,Speaker0027,former,41.42,41.7,The former,0.06,0.0643,0.8114,0.1243
+Speaker27_000.wav,Speaker0027,have,41.7,41.98,The former have,0.0467,0.0276,0.8981,0.0743
+Speaker27_000.wav,Speaker0027,had,41.98,42.14,The former have had,0.0213,0.0355,0.9078,0.0568
+Speaker27_000.wav,Speaker0027,their,42.14,42.3,The former have had their,0.0169,0.0338,0.9155,0.0507
+Speaker27_000.wav,Speaker0027,first,42.3,42.54,The former have had their first,0.0615,0.0106,0.9173,0.0721
+Speaker27_000.wav,Speaker0027,employment,42.54,43.04,The former have had their first employment,0.0738,0.0137,0.8987,0.0876
+Speaker27_000.wav,Speaker0027,in,43.04,43.28,The former have had their first employment in,0.0405,0.0135,0.9325,0.054
+Speaker27_000.wav,Speaker0027,this,43.28,43.48,The former have had their first employment in this,0.0287,0.0283,0.9146,0.0571
+Speaker27_000.wav,Speaker0027,world,43.48,43.74,The former have had their first employment in this world,0.0529,0.0428,0.8614,0.0957
+Speaker27_000.wav,Speaker0027,wide,43.74,44.06,The former have had their first employment in this world wide,0.1081,0.0173,0.8573,0.1254
+Speaker27_000.wav,Speaker0027,war,44.06,44.32,The former have had their first employment in this world wide war,-0.421,0.4499,0.5211,0.0289
+Speaker27_000.wav,Speaker0027,of,44.32,44.54,The former have had their first employment in this world wide war of,-0.1631,0.204,0.7551,0.0409
+Speaker27_000.wav,Speaker0027,the,44.54,44.66,The former have had their first employment in this world wide war of the,-0.1548,0.1896,0.7755,0.0349
+Speaker27_000.wav,Speaker0027,nations.,44.66,45.52,The former have had their first employment in this world wide war of the nations.,-0.2411,0.2701,0.7009,0.029
+Speaker27_000.wav,Speaker0027,The,45.84,45.88,The,0.2591,0.1282,0.4844,0.3874
+Speaker27_000.wav,Speaker0027,"latter,",45.88,46.4,"The latter,",0.0663,0.0688,0.7961,0.1351
+Speaker27_000.wav,Speaker0027,though,46.4,46.58,"The latter, though",0.0142,0.081,0.8237,0.0952
+Speaker27_000.wav,Speaker0027,in,46.58,46.76,"The latter, though in",0.0308,0.0387,0.8917,0.0696
+Speaker27_000.wav,Speaker0027,the,46.76,46.9,"The latter, though in the",0.0328,0.0573,0.8526,0.0901
+Speaker27_000.wav,Speaker0027,experimental,46.9,47.34,"The latter, though in the experimental",0.0512,0.0582,0.8323,0.1095
+Speaker27_000.wav,Speaker0027,"stage,",47.34,48.24,"The latter, though in the experimental stage,",0.0471,0.0222,0.9085,0.0693
+Speaker27_000.wav,Speaker0027,as,48.24,48.38,"The latter, though in the experimental stage, as",0.0318,0.0211,0.9259,0.0529
+Speaker27_000.wav,Speaker0027,far,48.38,48.54,"The latter, though in the experimental stage, as far",0.0511,0.0165,0.9159,0.0676
+Speaker27_000.wav,Speaker0027,back,48.54,48.8,"The latter, though in the experimental stage, as far back",0.0484,0.019,0.9137,0.0674
+Speaker27_000.wav,Speaker0027,as,48.8,49.12,"The latter, though in the experimental stage, as far back as",0.0502,0.0123,0.9253,0.0624
+Speaker27_000.wav,Speaker0027,the,49.12,49.28,"The latter, though in the experimental stage, as far back as the",0.0535,0.0144,0.9177,0.0679
+Speaker27_000.wav,Speaker0027,American,49.28,49.6,"The latter, though in the experimental stage, as far back as the American",0.0436,0.0197,0.9171,0.0632
+Speaker27_000.wav,Speaker0027,"Revolution,",49.6,50.78,"The latter, though in the experimental stage, as far back as the American Revolution,",0.0352,0.0242,0.9164,0.0594
+Speaker27_000.wav,Speaker0027,have,50.88,50.94,"The latter, though in the experimental stage, as far back as the American Revolution, have",0.0455,0.0226,0.9093,0.0681
+Speaker27_000.wav,Speaker0027,in,50.94,51.16,"The latter, though in the experimental stage, as far back as the American Revolution, have in",0.0452,0.0211,0.9126,0.0663
+Speaker27_000.wav,Speaker0027,this,51.16,51.38,"The latter, though in the experimental stage, as far back as the American Revolution, have in this",0.0447,0.0243,0.9068,0.0689
+Speaker27_000.wav,Speaker0027,bitter,51.38,51.68,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter",0.0182,0.0489,0.884,0.0671
+Speaker27_000.wav,Speaker0027,contest,51.68,52.38,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest",-0.0123,0.0875,0.8373,0.0752
+Speaker27_000.wav,Speaker0027,been,52.38,52.8,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been",-0.0517,0.106,0.8396,0.0543
+Speaker27_000.wav,Speaker0027,for,52.8,53.0,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for",-0.0735,0.1326,0.8083,0.0591
+Speaker27_000.wav,Speaker0027,the,53.0,53.12,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the",-0.0483,0.1179,0.8125,0.0696
+Speaker27_000.wav,Speaker0027,first,53.12,53.32,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first",-0.0392,0.1014,0.8364,0.0622
+Speaker27_000.wav,Speaker0027,time,53.32,53.6,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time",-0.0522,0.1129,0.8265,0.0606
+Speaker27_000.wav,Speaker0027,brought,53.6,53.86,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought",-0.0891,0.141,0.8072,0.0518
+Speaker27_000.wav,Speaker0027,to,53.86,54.14,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to",-0.1438,0.1849,0.7741,0.041
+Speaker27_000.wav,Speaker0027,so,54.14,54.38,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so",-0.1635,0.2068,0.75,0.0433
+Speaker27_000.wav,Speaker0027,practical,54.38,54.78,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical",-0.0949,0.1768,0.7412,0.0819
+Speaker27_000.wav,Speaker0027,a,54.78,55.06,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a",-0.1006,0.1676,0.7655,0.0669
+Speaker27_000.wav,Speaker0027,stage,55.06,55.24,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage",-0.1473,0.2135,0.7202,0.0663
+Speaker27_000.wav,Speaker0027,of,55.24,55.46,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of",-0.1578,0.2145,0.7287,0.0568
+Speaker27_000.wav,Speaker0027,"development,",55.46,56.52,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of development,",-0.0404,0.1304,0.7796,0.09
+Speaker27_000.wav,Speaker0027,to,56.68,56.82,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of development, to",-0.0518,0.1283,0.7952,0.0765
+Speaker27_000.wav,Speaker0027,exert,56.82,57.14,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of development, to exert",-0.0423,0.1284,0.7856,0.086
+Speaker27_000.wav,Speaker0027,a,57.14,57.4,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of development, to exert a",-0.0194,0.1033,0.8127,0.084
+Speaker27_000.wav,Speaker0027,really,57.4,57.68,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of development, to exert a really",-0.0156,0.1118,0.7919,0.0962
+Speaker27_000.wav,Speaker0027,appreciable,57.68,58.36,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of development, to exert a really appreciable",0.1832,0.0769,0.663,0.2601
+Speaker27_000.wav,Speaker0027,influence,58.36,58.9,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of development, to exert a really appreciable influence",0.3461,0.0412,0.5716,0.3872
+Speaker27_000.wav,Speaker0027,and,58.9,59.26,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of development, to exert a really appreciable influence and",0.3246,0.0267,0.6219,0.3514
+Speaker27_000.wav,Speaker0027,the,59.26,59.38,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of development, to exert a really appreciable influence and the",0.3643,0.0263,0.583,0.3906
+Speaker27_000.wav,Speaker0027,outcome,59.38,59.68,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of development, to exert a really appreciable influence and the outcome",0.2805,0.0458,0.6279,0.3263
+Speaker27_000.wav,Speaker0027,of,59.68,59.9,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of development, to exert a really appreciable influence and the outcome of",0.2374,0.0377,0.6872,0.2751
+Speaker27_000.wav,Speaker0027,this.,59.9,59.98,"The latter, though in the experimental stage, as far back as the American Revolution, have in this bitter contest been for the first time brought to so practical a stage of development, to exert a really appreciable influence and the outcome of this.",0.1977,0.0467,0.7088,0.2445
+Speaker28_000.wav,Speaker0028,CHAPTER,0.0,0.92,CHAPTER,0.2389,0.1192,0.5226,0.3581
+Speaker28_000.wav,Speaker0028,I,0.92,1.16,CHAPTER I,0.1753,0.0928,0.639,0.2682
+Speaker28_000.wav,Speaker0028,A,1.16,1.54,CHAPTER I A,0.1125,0.0971,0.6933,0.2096
+Speaker28_000.wav,Speaker0028,VALUEXANT,1.54,2.04,CHAPTER I A VALUEXANT,0.4918,0.0488,0.4106,0.5406
+Speaker28_000.wav,Speaker0028,OF,2.04,2.2,CHAPTER I A VALUEXANT OF,0.4863,0.0403,0.4331,0.5266
+Speaker28_000.wav,Speaker0028,THE,2.2,2.32,CHAPTER I A VALUEXANT OF THE,0.2293,0.047,0.6766,0.2764
+Speaker28_000.wav,Speaker0028,GREAT,2.32,2.88,CHAPTER I A VALUEXANT OF THE GREAT,0.8432,0.0101,0.1365,0.8533
+Speaker28_000.wav,Speaker0028,This,3.74,4.16,CHAPTER I A VALUEXANT OF THE GREAT This,0.86,0.0087,0.1226,0.8687
+Speaker28_000.wav,Speaker0028,is,4.16,4.36,CHAPTER I A VALUEXANT OF THE GREAT This is,0.9479,0.0049,0.0423,0.9528
+Speaker28_000.wav,Speaker0028,a,4.36,4.42,CHAPTER I A VALUEXANT OF THE GREAT This is a,0.9056,0.0051,0.0842,0.9107
+Speaker28_000.wav,Speaker0028,Librevox,4.42,4.84,CHAPTER I A VALUEXANT OF THE GREAT This is a Librevox,0.7767,0.0076,0.2081,0.7843
+Speaker28_000.wav,Speaker0028,"recording,",4.84,5.6,"CHAPTER I A VALUEXANT OF THE GREAT This is a Librevox recording,",0.6675,0.0055,0.3215,0.673
+Speaker28_000.wav,Speaker0028,or,5.6,5.7,"CHAPTER I A VALUEXANT OF THE GREAT This is a Librevox recording, or",0.3243,0.0099,0.6559,0.3342
+Speaker28_000.wav,Speaker0028,Librevox,5.7,6.14,"CHAPTER I A VALUEXANT OF THE GREAT This is a Librevox recording, or Librevox",0.5569,0.0077,0.4277,0.5646
+Speaker28_000.wav,Speaker0028,recordings,6.14,6.66,"CHAPTER I A VALUEXANT OF THE GREAT This is a Librevox recording, or Librevox recordings",0.5333,0.0073,0.452,0.5406
+Speaker28_000.wav,Speaker0028,from,6.66,6.9,"CHAPTER I A VALUEXANT OF THE GREAT This is a Librevox recording, or Librevox recordings from",0.4189,0.0074,0.5663,0.4263
+Speaker28_000.wav,Speaker0028,the,6.9,7.04,"CHAPTER I A VALUEXANT OF THE GREAT This is a Librevox recording, or Librevox recordings from the",0.3434,0.0071,0.6424,0.3505
+Speaker28_000.wav,Speaker0028,public,7.04,7.34,"CHAPTER I A VALUEXANT OF THE GREAT This is a Librevox recording, or Librevox recordings from the public",0.3914,0.0066,0.5954,0.398
+Speaker28_000.wav,Speaker0028,domain.,7.34,8.68,"CHAPTER I A VALUEXANT OF THE GREAT This is a Librevox recording, or Librevox recordings from the public domain.",0.4279,0.0052,0.5616,0.4332
+Speaker28_000.wav,Speaker0028,For,8.96,8.96,For,0.2964,0.1167,0.4703,0.4131
+Speaker28_000.wav,Speaker0028,more,8.96,9.1,For more,0.3175,0.0369,0.6087,0.3544
+Speaker28_000.wav,Speaker0028,information,9.1,9.64,For more information,0.0814,0.0402,0.8383,0.1216
+Speaker28_000.wav,Speaker0028,or,9.64,9.8,For more information or,0.0192,0.0305,0.9198,0.0497
+Speaker28_000.wav,Speaker0028,to,9.8,9.88,For more information or to,0.0392,0.0261,0.9087,0.0653
+Speaker28_000.wav,Speaker0028,"volunteer,",9.88,11.16,"For more information or to volunteer,",0.0827,0.0179,0.8815,0.1006
+Speaker28_000.wav,Speaker0028,please,11.16,11.42,"For more information or to volunteer, please",0.1391,0.0196,0.8217,0.1587
+Speaker28_000.wav,Speaker0028,visit,11.42,11.76,"For more information or to volunteer, please visit",0.15,0.0123,0.8254,0.1623
+Speaker28_000.wav,Speaker0028,Librevox,11.76,12.44,"For more information or to volunteer, please visit Librevox",0.1184,0.012,0.8576,0.1304
+Speaker28_000.wav,Speaker0028,.org,12.44,13.24,"For more information or to volunteer, please visit Librevox .org",0.1193,0.0128,0.8551,0.1321
+Speaker28_000.wav,Speaker0028,Recording,14.08,14.42,"For more information or to volunteer, please visit Librevox .org Recording",0.1052,0.0162,0.8624,0.1214
+Speaker28_000.wav,Speaker0028,by,14.42,14.68,"For more information or to volunteer, please visit Librevox .org Recording by",0.0923,0.0136,0.8806,0.1058
+Speaker28_000.wav,Speaker0028,Lisi,14.68,15.02,"For more information or to volunteer, please visit Librevox .org Recording by Lisi",0.1208,0.0081,0.8631,0.1289
+Speaker28_000.wav,Speaker0028,Driver.,15.02,16.64,"For more information or to volunteer, please visit Librevox .org Recording by Lisi Driver.",0.097,0.0072,0.8885,0.1043
+Speaker28_000.wav,Speaker0028,Alexander,16.98,17.0,Alexander,0.1579,0.0618,0.7185,0.2197
+Speaker28_000.wav,Speaker0028,the,17.0,17.36,Alexander the,0.1029,0.0509,0.7954,0.1537
+Speaker28_000.wav,Speaker0028,Great,17.36,17.58,Alexander the Great,0.4528,0.0334,0.4803,0.4863
+Speaker28_000.wav,Speaker0028,by,17.58,17.88,Alexander the Great by,0.1829,0.0287,0.7597,0.2116
+Speaker28_000.wav,Speaker0028,Jacob,17.88,18.22,Alexander the Great by Jacob,0.0952,0.0175,0.8699,0.1127
+Speaker28_000.wav,Speaker0028,Abbott,18.22,18.78,Alexander the Great by Jacob Abbott,0.0879,0.0139,0.8843,0.1018
+Speaker28_000.wav,Speaker0028,CHAPTER,20.24,20.78,Alexander the Great by Jacob Abbott CHAPTER,0.0795,0.0101,0.9004,0.0896
+Speaker28_000.wav,Speaker0028,I,20.78,21.16,Alexander the Great by Jacob Abbott CHAPTER I,0.0631,0.0103,0.9163,0.0734
+Speaker28_000.wav,Speaker0028,–,21.16,21.76,Alexander the Great by Jacob Abbott CHAPTER I –,0.0504,0.009,0.9316,0.0594
+Speaker28_000.wav,Speaker0028,His,21.76,21.92,Alexander the Great by Jacob Abbott CHAPTER I – His,0.064,0.0062,0.9235,0.0702
+Speaker28_000.wav,Speaker0028,Childhood,21.92,22.5,Alexander the Great by Jacob Abbott CHAPTER I – His Childhood,0.071,0.0063,0.9164,0.0773
+Speaker28_000.wav,Speaker0028,and,22.5,22.68,Alexander the Great by Jacob Abbott CHAPTER I – His Childhood and,0.0423,0.007,0.9436,0.0494
+Speaker28_000.wav,Speaker0028,Youth,22.68,22.86,Alexander the Great by Jacob Abbott CHAPTER I – His Childhood and Youth,0.056,0.0061,0.9319,0.062
+Speaker28_000.wav,Speaker0028,Alexander,24.6,24.98,Alexander the Great by Jacob Abbott CHAPTER I – His Childhood and Youth Alexander,0.0624,0.0059,0.9257,0.0683
+Speaker28_000.wav,Speaker0028,the,24.98,25.32,Alexander the Great by Jacob Abbott CHAPTER I – His Childhood and Youth Alexander the,0.0727,0.0054,0.9165,0.0781
+Speaker28_000.wav,Speaker0028,Great,25.32,25.48,Alexander the Great by Jacob Abbott CHAPTER I – His Childhood and Youth Alexander the Great,0.0577,0.005,0.9323,0.0627
+Speaker28_000.wav,Speaker0028,died,25.48,25.82,Alexander the Great by Jacob Abbott CHAPTER I – His Childhood and Youth Alexander the Great died,-0.3558,0.3695,0.6169,0.0136
+Speaker28_000.wav,Speaker0028,when,25.82,26.08,Alexander the Great by Jacob Abbott CHAPTER I – His Childhood and Youth Alexander the Great died when,-0.1197,0.1354,0.849,0.0157
+Speaker28_000.wav,Speaker0028,he,26.08,26.2,Alexander the Great by Jacob Abbott CHAPTER I – His Childhood and Youth Alexander the Great died when he,-0.3869,0.4,0.5869,0.0131
+Speaker28_000.wav,Speaker0028,was,26.2,26.32,Alexander the Great by Jacob Abbott CHAPTER I – His Childhood and Youth Alexander the Great died when he was,-0.4219,0.4354,0.5512,0.0134
+Speaker28_000.wav,Speaker0028,quite,26.32,26.54,Alexander the Great by Jacob Abbott CHAPTER I – His Childhood and Youth Alexander the Great died when he was quite,-0.4663,0.4806,0.5052,0.0143
+Speaker28_000.wav,Speaker0028,young.,26.54,27.6,Alexander the Great by Jacob Abbott CHAPTER I – His Childhood and Youth Alexander the Great died when he was quite young.,-0.3985,0.4119,0.5746,0.0134
+Speaker28_000.wav,Speaker0028,He,27.76,27.76,He,0.3423,0.0815,0.4948,0.4238
+Speaker28_000.wav,Speaker0028,was,27.76,27.94,He was,0.296,0.0628,0.5784,0.3588
+Speaker28_000.wav,Speaker0028,but,27.94,28.1,He was but,0.0176,0.1055,0.7714,0.1231
+Speaker28_000.wav,Speaker0028,32,28.1,28.54,He was but 32,-0.001,0.0941,0.8128,0.0931
+Speaker28_000.wav,Speaker0028,years,28.54,28.96,He was but 32 years,0.0283,0.0815,0.8087,0.1098
+Speaker28_000.wav,Speaker0028,of,28.96,29.16,He was but 32 years of,0.0261,0.0799,0.8142,0.1059
+Speaker28_000.wav,Speaker0028,age,29.16,29.32,He was but 32 years of age,-0.0142,0.1053,0.8035,0.0911
+Speaker28_000.wav,Speaker0028,when,29.32,29.54,He was but 32 years of age when,-0.0258,0.097,0.8318,0.0712
+Speaker28_000.wav,Speaker0028,he,29.54,29.66,He was but 32 years of age when he,-0.017,0.0917,0.8335,0.0747
+Speaker28_000.wav,Speaker0028,ended.,29.66,29.98,He was but 32 years of age when he ended.,-0.1531,0.1878,0.7775,0.0347
+Speaker28_000.wav,Speaker0028,his,30.0,30.16,his,0.1705,0.1142,0.601,0.2847
+Speaker28_000.wav,Speaker0028,"career,",30.16,31.22,"his career,",0.0503,0.0849,0.7799,0.1352
+Speaker28_000.wav,Speaker0028,and,31.22,31.34,"his career, and",0.0511,0.0604,0.8282,0.1114
+Speaker28_000.wav,Speaker0028,he,31.34,31.46,"his career, and he",0.12,0.0316,0.8168,0.1516
+Speaker28_000.wav,Speaker0028,was,31.46,31.58,"his career, and he was",0.2565,0.0279,0.6877,0.2844
+Speaker28_000.wav,Speaker0028,about,31.58,31.84,"his career, and he was about",0.0711,0.0309,0.8672,0.1019
+Speaker28_000.wav,Speaker0028,twenty,31.84,32.18,"his career, and he was about twenty",0.0706,0.0432,0.843,0.1138
+Speaker28_000.wav,Speaker0028,when,32.18,32.44,"his career, and he was about twenty when",0.0481,0.0345,0.8828,0.0827
+Speaker28_000.wav,Speaker0028,he,32.44,32.54,"his career, and he was about twenty when he",0.0476,0.0353,0.8819,0.0828
+Speaker28_000.wav,Speaker0028,commenced,32.54,32.96,"his career, and he was about twenty when he commenced",0.0508,0.0255,0.8981,0.0764
+Speaker28_000.wav,Speaker0028,it.,32.96,34.06,"his career, and he was about twenty when he commenced it.",0.0276,0.0328,0.9069,0.0604
+Speaker28_000.wav,Speaker0028,It,34.06,34.28,It,0.3032,0.124,0.4488,0.4272
+Speaker28_000.wav,Speaker0028,was,34.28,34.42,It was,0.3881,0.0878,0.4363,0.4759
+Speaker28_000.wav,Speaker0028,only,34.42,34.64,It was only,0.1142,0.1099,0.666,0.2241
+Speaker28_000.wav,Speaker0028,for,34.64,34.88,It was only for,-0.0091,0.1398,0.7295,0.1307
+Speaker28_000.wav,Speaker0028,a,34.88,34.98,It was only for a,-0.0061,0.1496,0.7069,0.1435
+Speaker28_000.wav,Speaker0028,period,34.98,35.38,It was only for a period,-0.0027,0.1103,0.7822,0.1075
+Speaker28_000.wav,Speaker0028,of,35.38,35.54,It was only for a period of,0.0252,0.0707,0.8334,0.0959
+Speaker28_000.wav,Speaker0028,twelve,35.64,35.76,It was only for a period of twelve,0.0432,0.0545,0.8479,0.0977
+Speaker28_000.wav,Speaker0028,years,35.76,36.16,It was only for a period of twelve years,0.0261,0.0666,0.8407,0.0927
+Speaker28_000.wav,Speaker0028,that,36.16,36.38,It was only for a period of twelve years that,0.0215,0.0587,0.861,0.0802
+Speaker28_000.wav,Speaker0028,he,36.38,36.48,It was only for a period of twelve years that he,0.0345,0.0451,0.8753,0.0796
+Speaker28_000.wav,Speaker0028,actually,36.48,36.9,It was only for a period of twelve years that he actually,0.056,0.0381,0.8679,0.0941
+Speaker28_000.wav,Speaker0028,engaged,36.9,37.36,It was only for a period of twelve years that he actually engaged,0.0279,0.0369,0.8982,0.0649
+Speaker28_000.wav,Speaker0028,in,37.36,37.48,It was only for a period of twelve years that he actually engaged in,0.0285,0.0446,0.8824,0.0731
+Speaker28_000.wav,Speaker0028,performing,37.48,37.82,It was only for a period of twelve years that he actually engaged in performing,0.0567,0.0259,0.8915,0.0826
+Speaker28_000.wav,Speaker0028,the,37.82,38.1,It was only for a period of twelve years that he actually engaged in performing the,0.0316,0.0229,0.9226,0.0545
+Speaker28_000.wav,Speaker0028,work,38.1,38.28,It was only for a period of twelve years that he actually engaged in performing the work,0.0584,0.0247,0.8922,0.0831
+Speaker28_000.wav,Speaker0028,of,38.28,38.46,It was only for a period of twelve years that he actually engaged in performing the work of,0.062,0.0212,0.8956,0.0832
+Speaker28_000.wav,Speaker0028,his,38.46,38.6,It was only for a period of twelve years that he actually engaged in performing the work of his,0.1149,0.0172,0.8507,0.1321
+Speaker28_000.wav,Speaker0028,life.,38.6,40.04,It was only for a period of twelve years that he actually engaged in performing the work of his life.,0.1939,0.0236,0.7589,0.2175
+Speaker28_000.wav,Speaker0028,Napoleon,40.04,40.42,Napoleon,0.3279,0.0481,0.5759,0.376
+Speaker28_000.wav,Speaker0028,was,40.42,40.82,Napoleon was,0.2227,0.0471,0.6831,0.2698
+Speaker28_000.wav,Speaker0028,nearly,40.82,41.0,Napoleon was nearly,0.2889,0.0469,0.6173,0.3358
+Speaker28_000.wav,Speaker0028,three,41.28,41.34,Napoleon was nearly three,0.2578,0.0313,0.6797,0.289
+Speaker28_000.wav,Speaker0028,times,41.34,41.7,Napoleon was nearly three times,0.2436,0.0269,0.7026,0.2705
+Speaker28_000.wav,Speaker0028,as,41.7,41.9,Napoleon was nearly three times as,0.2722,0.0571,0.6137,0.3293
+Speaker28_000.wav,Speaker0028,long,41.9,41.98,Napoleon was nearly three times as long,0.2201,0.0805,0.6189,0.3006
+Speaker28_000.wav,Speaker0028,on,41.98,42.14,Napoleon was nearly three times as long on,0.2298,0.0573,0.6556,0.2871
+Speaker28_000.wav,Speaker0028,the,42.14,42.24,Napoleon was nearly three times as long on the,0.2325,0.0428,0.6818,0.2754
+Speaker28_000.wav,Speaker0028,great,42.24,42.48,Napoleon was nearly three times as long on the great,0.3307,0.0312,0.607,0.3618
+Speaker28_000.wav,Speaker0028,field,42.48,42.78,Napoleon was nearly three times as long on the great field,0.4879,0.0202,0.4718,0.5081
+Speaker28_000.wav,Speaker0028,of,42.78,42.98,Napoleon was nearly three times as long on the great field of,0.4047,0.0217,0.5518,0.4265
+Speaker28_000.wav,Speaker0028,human,42.98,43.2,Napoleon was nearly three times as long on the great field of human,0.4201,0.0273,0.5253,0.4474
+Speaker28_000.wav,Speaker0028,action.,43.2,45.54,Napoleon was nearly three times as long on the great field of human action.,0.3951,0.0207,0.5635,0.4158
+Speaker28_000.wav,Speaker0028,Notwithstanding,45.76,46.5,Notwithstanding,0.0622,0.1199,0.6981,0.182
+Speaker28_000.wav,Speaker0028,the,46.5,46.72,Notwithstanding the,-0.0685,0.1297,0.809,0.0612
+Speaker28_000.wav,Speaker0028,briefness,46.72,47.16,Notwithstanding the briefness,-0.057,0.1567,0.7436,0.0997
+Speaker28_000.wav,Speaker0028,of,47.16,47.34,Notwithstanding the briefness of,0.024,0.0714,0.8333,0.0954
+Speaker28_000.wav,Speaker0028,Alexander's,47.34,47.94,Notwithstanding the briefness of Alexander's,0.0453,0.0471,0.8606,0.0924
+Speaker28_000.wav,Speaker0028,"career,",47.94,48.98,"Notwithstanding the briefness of Alexander's career,",0.0288,0.045,0.8812,0.0738
+Speaker28_000.wav,Speaker0028,he,48.98,49.12,"Notwithstanding the briefness of Alexander's career, he",0.0595,0.0439,0.8526,0.1035
+Speaker28_000.wav,Speaker0028,ran,49.12,49.32,"Notwithstanding the briefness of Alexander's career, he ran",0.1364,0.0307,0.8021,0.1672
+Speaker28_000.wav,Speaker0028,through,49.32,49.8,"Notwithstanding the briefness of Alexander's career, he ran through",0.0819,0.0483,0.8215,0.1302
+Speaker28_000.wav,Speaker0028,during,49.8,50.3,"Notwithstanding the briefness of Alexander's career, he ran through during",0.063,0.0278,0.8813,0.0909
+Speaker28_000.wav,Speaker0028,that,50.3,50.52,"Notwithstanding the briefness of Alexander's career, he ran through during that",0.063,0.0398,0.8573,0.1029
+Speaker28_000.wav,Speaker0028,short,50.52,50.8,"Notwithstanding the briefness of Alexander's career, he ran through during that short",0.0818,0.0484,0.8213,0.1302
+Speaker28_000.wav,Speaker0028,period,50.8,51.34,"Notwithstanding the briefness of Alexander's career, he ran through during that short period",0.0956,0.0391,0.8262,0.1347
+Speaker28_000.wav,Speaker0028,at,51.88,52.0,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at",0.0822,0.0221,0.8735,0.1043
+Speaker28_000.wav,Speaker0028,very,52.0,52.32,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very",0.075,0.0385,0.8481,0.1134
+Speaker28_000.wav,Speaker0028,brilliant,52.32,52.72,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant",0.8061,0.016,0.1619,0.8221
+Speaker28_000.wav,Speaker0028,series,52.72,53.14,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series",0.893,0.0094,0.0881,0.9024
+Speaker28_000.wav,Speaker0028,of,53.14,53.34,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of",0.8805,0.0082,0.1031,0.8887
+Speaker28_000.wav,Speaker0028,"exploits,",53.34,54.64,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits,",0.8774,0.0077,0.1072,0.8851
+Speaker28_000.wav,Speaker0028,which,54.64,54.98,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which",0.8153,0.0096,0.1655,0.8249
+Speaker28_000.wav,Speaker0028,was,54.98,55.1,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was",0.8847,0.0081,0.0992,0.8927
+Speaker28_000.wav,Speaker0028,so,55.1,55.34,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so",0.9091,0.0077,0.0755,0.9168
+Speaker28_000.wav,Speaker0028,"bold,",55.34,56.1,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold,",0.8847,0.0067,0.102,0.8914
+Speaker28_000.wav,Speaker0028,so,56.1,56.24,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so",0.8628,0.0076,0.1219,0.8705
+Speaker28_000.wav,Speaker0028,"romantic,",56.24,57.38,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic,",0.9207,0.0067,0.066,0.9273
+Speaker28_000.wav,Speaker0028,and,57.38,57.64,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic, and",0.909,0.0073,0.0764,0.9163
+Speaker28_000.wav,Speaker0028,which,57.64,57.84,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic, and which",0.8741,0.009,0.1079,0.8831
+Speaker28_000.wav,Speaker0028,led,57.84,58.0,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic, and which led",0.867,0.0085,0.1159,0.8755
+Speaker28_000.wav,Speaker0028,him,58.0,58.18,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic, and which led him",0.8619,0.0078,0.1224,0.8697
+Speaker28_000.wav,Speaker0028,into,58.18,58.36,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic, and which led him into",0.839,0.008,0.145,0.847
+Speaker28_000.wav,Speaker0028,such,58.36,58.64,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic, and which led him into such",0.8228,0.0092,0.1588,0.832
+Speaker28_000.wav,Speaker0028,adventures,58.64,59.16,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic, and which led him into such adventures",0.8341,0.0076,0.1507,0.8417
+Speaker28_000.wav,Speaker0028,and,59.16,59.42,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic, and which led him into such adventures and",0.8282,0.0068,0.1583,0.8349
+Speaker28_000.wav,Speaker0028,scenes,59.42,59.68,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic, and which led him into such adventures and scenes",0.8608,0.0069,0.1253,0.8678
+Speaker28_000.wav,Speaker0028,of,59.68,59.92,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic, and which led him into such adventures and scenes of",0.8491,0.0068,0.1373,0.8559
+Speaker28_000.wav,Speaker0028,the,59.92,59.98,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic, and which led him into such adventures and scenes of the",0.8517,0.0064,0.1354,0.8582
+Speaker28_000.wav,Speaker0028,-,59.98,59.98,"Notwithstanding the briefness of Alexander's career, he ran through during that short period at very brilliant series of exploits, which was so bold, so romantic, and which led him into such adventures and scenes of the -",0.8448,0.0063,0.1426,0.8511
+Speaker29_000.wav,Speaker0029,Chapters,0.0,1.68,Chapters,0.2211,0.0518,0.6752,0.2729
+Speaker29_000.wav,Speaker0029,one,1.68,2.14,Chapters one,0.1127,0.0249,0.8376,0.1375
+Speaker29_000.wav,Speaker0029,through,2.14,2.48,Chapters one through,0.1065,0.0118,0.87,0.1182
+Speaker29_000.wav,Speaker0029,four,2.48,2.9,Chapters one through four,0.1176,0.0136,0.8552,0.1312
+Speaker29_000.wav,Speaker0029,of,2.9,3.62,Chapters one through four of,0.0726,0.0094,0.9085,0.082
+Speaker29_000.wav,Speaker0029,an,3.62,3.82,Chapters one through four of an,0.0634,0.015,0.9065,0.0785
+Speaker29_000.wav,Speaker0029,American,3.82,4.32,Chapters one through four of an American,0.0598,0.0255,0.8892,0.0853
+Speaker29_000.wav,Speaker0029,Robinson,4.32,5.0,Chapters one through four of an American Robinson,0.0456,0.028,0.8983,0.0737
+Speaker29_000.wav,Speaker0029,Caruso.,5.0,7.08,Chapters one through four of an American Robinson Caruso.,0.0365,0.0111,0.9413,0.0476
+Speaker29_000.wav,Speaker0029,This,7.12,7.46,This,0.2442,0.1359,0.4841,0.3801
+Speaker29_000.wav,Speaker0029,is,7.46,7.72,This is,0.2437,0.1104,0.5355,0.3541
+Speaker29_000.wav,Speaker0029,a,7.72,7.86,This is a,0.0892,0.1207,0.6694,0.2099
+Speaker29_000.wav,Speaker0029,Libravox,7.86,8.58,This is a Libravox,-0.0051,0.0753,0.8544,0.0703
+Speaker29_000.wav,Speaker0029,recording.,8.58,9.34,This is a Libravox recording.,0.0455,0.0173,0.9199,0.0628
+Speaker29_000.wav,Speaker0029,All,9.34,9.54,All,0.2855,0.1096,0.4953,0.3951
+Speaker29_000.wav,Speaker0029,Libravox,9.54,10.22,All Libravox,0.094,0.0506,0.8049,0.1445
+Speaker29_000.wav,Speaker0029,recordings,10.22,10.66,All Libravox recordings,0.0949,0.0317,0.8417,0.1266
+Speaker29_000.wav,Speaker0029,are,10.66,10.92,All Libravox recordings are,0.0944,0.0482,0.8092,0.1426
+Speaker29_000.wav,Speaker0029,in,10.92,11.02,All Libravox recordings are in,0.1353,0.0139,0.837,0.1492
+Speaker29_000.wav,Speaker0029,the,11.02,11.1,All Libravox recordings are in the,0.0489,0.0304,0.8903,0.0793
+Speaker29_000.wav,Speaker0029,public,11.1,11.38,All Libravox recordings are in the public,0.0451,0.0307,0.8935,0.0758
+Speaker29_000.wav,Speaker0029,domain.,11.38,12.34,All Libravox recordings are in the public domain.,0.0724,0.0143,0.899,0.0867
+Speaker29_000.wav,Speaker0029,For,12.6,12.7,For,0.2964,0.1167,0.4703,0.4131
+Speaker29_000.wav,Speaker0029,more,12.7,12.9,For more,0.3175,0.0369,0.6087,0.3544
+Speaker29_000.wav,Speaker0029,information,12.9,13.52,For more information,0.0814,0.0402,0.8383,0.1216
+Speaker29_000.wav,Speaker0029,or,13.52,13.76,For more information or,0.0192,0.0305,0.9198,0.0497
+Speaker29_000.wav,Speaker0029,to,13.76,13.84,For more information or to,0.0392,0.0261,0.9087,0.0653
+Speaker29_000.wav,Speaker0029,"volunteer,",13.84,14.82,"For more information or to volunteer,",0.0827,0.0179,0.8815,0.1006
+Speaker29_000.wav,Speaker0029,please,14.82,15.06,"For more information or to volunteer, please",0.1391,0.0196,0.8217,0.1587
+Speaker29_000.wav,Speaker0029,visit,15.06,15.54,"For more information or to volunteer, please visit",0.15,0.0123,0.8254,0.1623
+Speaker29_000.wav,Speaker0029,Libravox,15.54,16.42,"For more information or to volunteer, please visit Libravox",0.1125,0.0132,0.8611,0.1257
+Speaker29_000.wav,Speaker0029,.org.,16.42,17.3,"For more information or to volunteer, please visit Libravox .org.",0.0983,0.012,0.8776,0.1104
+Speaker29_000.wav,Speaker0029,This,17.84,18.04,This,0.2442,0.1359,0.4841,0.3801
+Speaker29_000.wav,Speaker0029,reading,18.04,18.36,This reading,0.2037,0.0394,0.7176,0.2431
+Speaker29_000.wav,Speaker0029,by,18.36,18.64,This reading by,0.0824,0.0182,0.8812,0.1006
+Speaker29_000.wav,Speaker0029,Allison,18.64,19.08,This reading by Allison,0.1508,0.0193,0.8106,0.1701
+Speaker29_000.wav,Speaker0029,Hester,19.08,19.62,This reading by Allison Hester,0.1646,0.0084,0.8185,0.173
+Speaker29_000.wav,Speaker0029,of,19.62,20.02,This reading by Allison Hester of,0.1488,0.0089,0.8334,0.1577
+Speaker29_000.wav,Speaker0029,"Athens,",20.02,20.5,"This reading by Allison Hester of Athens,",0.1063,0.0081,0.8774,0.1144
+Speaker29_000.wav,Speaker0029,Georgia.,20.5,21.64,"This reading by Allison Hester of Athens, Georgia.",0.0676,0.0063,0.9199,0.0738
+Speaker29_000.wav,Speaker0029,An,23.0,23.72,An,0.1353,0.1551,0.5545,0.2904
+Speaker29_000.wav,Speaker0029,American,23.72,24.22,An American,0.0576,0.0935,0.7554,0.1511
+Speaker29_000.wav,Speaker0029,Robinson,24.22,24.84,An American Robinson,0.0731,0.0522,0.8226,0.1252
+Speaker29_000.wav,Speaker0029,Caruso,24.84,25.46,An American Robinson Caruso,0.0643,0.0272,0.8813,0.0915
+Speaker29_000.wav,Speaker0029,by,25.46,26.12,An American Robinson Caruso by,0.0413,0.0227,0.9133,0.064
+Speaker29_000.wav,Speaker0029,Samuel,26.12,26.62,An American Robinson Caruso by Samuel,0.0533,0.016,0.9147,0.0693
+Speaker29_000.wav,Speaker0029,B.,26.62,27.48,An American Robinson Caruso by Samuel B.,0.049,0.0142,0.9225,0.0632
+Speaker29_000.wav,Speaker0029,"Allyson,",27.48,28.9,"Allyson,",0.1628,0.0226,0.792,0.1854
+Speaker29_000.wav,Speaker0029,Prefatory,28.9,29.4,"Allyson, Prefatory",0.15,0.0211,0.8079,0.171
+Speaker29_000.wav,Speaker0029,Note.,29.4,29.98,"Allyson, Prefatory Note.",0.0517,0.0207,0.9068,0.0724
+Speaker29_000.wav,Speaker0029,An,30.0,31.92,An,0.1353,0.1551,0.5545,0.2904
+Speaker29_000.wav,Speaker0029,American,31.92,32.42,An American,0.0576,0.0935,0.7554,0.1511
+Speaker29_000.wav,Speaker0029,Robinson,32.42,33.02,An American Robinson,0.0731,0.0522,0.8226,0.1252
+Speaker29_000.wav,Speaker0029,Caruso,33.02,33.64,An American Robinson Caruso,0.0643,0.0272,0.8813,0.0915
+Speaker29_000.wav,Speaker0029,is,33.64,34.1,An American Robinson Caruso is,0.0839,0.0373,0.8414,0.1212
+Speaker29_000.wav,Speaker0029,the,34.1,34.26,An American Robinson Caruso is the,0.1349,0.0229,0.8193,0.1578
+Speaker29_000.wav,Speaker0029,outcome,34.26,34.7,An American Robinson Caruso is the outcome,0.0412,0.0572,0.8443,0.0984
+Speaker29_000.wav,Speaker0029,of,34.7,35.1,An American Robinson Caruso is the outcome of,0.0063,0.0466,0.9005,0.0529
+Speaker29_000.wav,Speaker0029,many,35.1,35.48,An American Robinson Caruso is the outcome of many,-0.0076,0.1161,0.7755,0.1084
+Speaker29_000.wav,Speaker0029,years,35.48,35.92,An American Robinson Caruso is the outcome of many years,0.0791,0.0756,0.7697,0.1547
+Speaker29_000.wav,Speaker0029,of,35.92,36.14,An American Robinson Caruso is the outcome of many years of,0.0153,0.0756,0.8335,0.0909
+Speaker29_000.wav,Speaker0029,experience,36.14,36.8,An American Robinson Caruso is the outcome of many years of experience,0.1826,0.0241,0.7693,0.2066
+Speaker29_000.wav,Speaker0029,with,36.8,37.26,An American Robinson Caruso is the outcome of many years of experience with,0.1157,0.0227,0.8389,0.1384
+Speaker29_000.wav,Speaker0029,the,37.26,37.58,An American Robinson Caruso is the outcome of many years of experience with the,0.1054,0.0188,0.8571,0.1242
+Speaker29_000.wav,Speaker0029,story,37.58,37.88,An American Robinson Caruso is the outcome of many years of experience with the story,0.1441,0.0212,0.8134,0.1653
+Speaker29_000.wav,Speaker0029,in,38.12,38.28,An American Robinson Caruso is the outcome of many years of experience with the story in,0.1014,0.0152,0.8681,0.1167
+Speaker29_000.wav,Speaker0029,the,38.28,38.42,An American Robinson Caruso is the outcome of many years of experience with the story in the,0.0997,0.0156,0.8691,0.1153
+Speaker29_000.wav,Speaker0029,early,38.42,38.7,An American Robinson Caruso is the outcome of many years of experience with the story in the early,0.12,0.0171,0.8458,0.1371
+Speaker29_000.wav,Speaker0029,grades,38.7,39.06,An American Robinson Caruso is the outcome of many years of experience with the story in the early grades,0.1338,0.0163,0.8336,0.1501
+Speaker29_000.wav,Speaker0029,of,39.06,39.34,An American Robinson Caruso is the outcome of many years of experience with the story in the early grades of,0.1159,0.0129,0.8582,0.1288
+Speaker29_000.wav,Speaker0029,elementary,39.34,39.68,An American Robinson Caruso is the outcome of many years of experience with the story in the early grades of elementary,0.1182,0.0144,0.8529,0.1327
+Speaker29_000.wav,Speaker0029,schools.,39.68,41.06,An American Robinson Caruso is the outcome of many years of experience with the story in the early grades of elementary schools.,0.096,0.0137,0.8767,0.1097
+Speaker29_000.wav,Speaker0029,It,41.16,41.28,It,0.3032,0.124,0.4488,0.4272
+Speaker29_000.wav,Speaker0029,was,41.28,41.46,It was,0.3881,0.0878,0.4363,0.4759
+Speaker29_000.wav,Speaker0029,written,41.46,41.78,It was written,0.1353,0.0891,0.6865,0.2244
+Speaker29_000.wav,Speaker0029,to,41.78,42.0,It was written to,0.044,0.0588,0.8385,0.1028
+Speaker29_000.wav,Speaker0029,be,42.0,42.12,It was written to be,-0.0371,0.1583,0.7206,0.1211
+Speaker29_000.wav,Speaker0029,used,42.12,42.56,It was written to be used,-0.1317,0.1822,0.7672,0.0506
+Speaker29_000.wav,Speaker0029,as,42.56,42.78,It was written to be used as,-0.1281,0.1628,0.8025,0.0347
+Speaker29_000.wav,Speaker0029,a,42.78,42.9,It was written to be used as a,-0.1929,0.2276,0.7377,0.0347
+Speaker29_000.wav,Speaker0029,content,42.9,43.42,It was written to be used as a content,-0.2048,0.2469,0.7109,0.0422
+Speaker29_000.wav,Speaker0029,in,43.42,43.88,It was written to be used as a content in,-0.1255,0.1653,0.7949,0.0398
+Speaker29_000.wav,Speaker0029,giving,43.88,44.12,It was written to be used as a content in giving,-0.0925,0.1495,0.7936,0.057
+Speaker29_000.wav,Speaker0029,a,44.12,44.32,It was written to be used as a content in giving a,-0.0821,0.1265,0.8291,0.0444
+Speaker29_000.wav,Speaker0029,knowledge,44.32,44.72,It was written to be used as a content in giving a knowledge,-0.0444,0.1067,0.8311,0.0623
+Speaker29_000.wav,Speaker0029,of,44.72,45.02,It was written to be used as a content in giving a knowledge of,-0.038,0.0902,0.8577,0.0521
+Speaker29_000.wav,Speaker0029,the,45.02,45.18,It was written to be used as a content in giving a knowledge of the,-0.0051,0.0601,0.8849,0.055
+Speaker29_000.wav,Speaker0029,beginning,45.18,45.54,It was written to be used as a content in giving a knowledge of the beginning,0.032,0.0426,0.8828,0.0746
+Speaker29_000.wav,Speaker0029,and,45.54,46.3,It was written to be used as a content in giving a knowledge of the beginning and,0.0409,0.0304,0.8983,0.0713
+Speaker29_000.wav,Speaker0029,a,46.3,46.46,It was written to be used as a content in giving a knowledge of the beginning and a,0.0447,0.0303,0.8946,0.075
+Speaker29_000.wav,Speaker0029,development,46.46,46.96,It was written to be used as a content in giving a knowledge of the beginning and a development,0.065,0.0245,0.886,0.0895
+Speaker29_000.wav,Speaker0029,of,46.98,47.22,It was written to be used as a content in giving a knowledge of the beginning and a development of,0.0522,0.0244,0.899,0.0766
+Speaker29_000.wav,Speaker0029,human,47.22,47.46,It was written to be used as a content in giving a knowledge of the beginning and a development of human,0.056,0.0291,0.8858,0.0851
+Speaker29_000.wav,Speaker0029,progress.,47.46,49.02,It was written to be used as a content in giving a knowledge of the beginning and a development of human progress.,0.0854,0.0148,0.885,0.1002
+Speaker29_000.wav,Speaker0029,The,49.04,49.28,The,0.2591,0.1282,0.4844,0.3874
+Speaker29_000.wav,Speaker0029,aim,49.28,49.6,The aim,0.1059,0.1197,0.6548,0.2256
+Speaker29_000.wav,Speaker0029,is,49.6,49.92,The aim is,0.1726,0.0642,0.699,0.2368
+Speaker29_000.wav,Speaker0029,not,49.92,50.26,The aim is not,-0.1646,0.2437,0.6773,0.079
+Speaker29_000.wav,Speaker0029,just,50.26,50.72,The aim is not just,-0.0816,0.1844,0.7129,0.1027
+Speaker29_000.wav,Speaker0029,to,50.72,50.9,The aim is not just to,0.0416,0.0903,0.7777,0.1319
+Speaker29_000.wav,Speaker0029,furnish,50.9,51.3,The aim is not just to furnish,0.0528,0.0859,0.7754,0.1387
+Speaker29_000.wav,Speaker0029,an,51.3,51.5,The aim is not just to furnish an,0.0272,0.0808,0.8113,0.1079
+Speaker29_000.wav,Speaker0029,interesting,51.5,52.0,The aim is not just to furnish an interesting,0.083,0.1023,0.7124,0.1853
+Speaker29_000.wav,Speaker0029,"narrative,",52.0,53.16,"The aim is not just to furnish an interesting narrative,",0.3199,0.0438,0.5924,0.3638
+Speaker29_000.wav,Speaker0029,but,53.16,53.3,"The aim is not just to furnish an interesting narrative, but",0.4085,0.0321,0.5274,0.4405
+Speaker29_000.wav,Speaker0029,one,53.3,53.5,"The aim is not just to furnish an interesting narrative, but one",0.4419,0.0297,0.4987,0.4716
+Speaker29_000.wav,Speaker0029,that,53.5,53.68,"The aim is not just to furnish an interesting narrative, but one that",0.4702,0.0264,0.477,0.4966
+Speaker29_000.wav,Speaker0029,is,53.68,53.82,"The aim is not just to furnish an interesting narrative, but one that is",0.4403,0.0315,0.4967,0.4718
+Speaker29_000.wav,Speaker0029,true,53.82,54.1,"The aim is not just to furnish an interesting narrative, but one that is true",0.4898,0.023,0.4642,0.5128
+Speaker29_000.wav,Speaker0029,to,54.1,54.38,"The aim is not just to furnish an interesting narrative, but one that is true to",0.5669,0.0174,0.3983,0.5843
+Speaker29_000.wav,Speaker0029,the,54.38,54.48,"The aim is not just to furnish an interesting narrative, but one that is true to the",0.5316,0.018,0.4324,0.5496
+Speaker29_000.wav,Speaker0029,course,54.48,54.72,"The aim is not just to furnish an interesting narrative, but one that is true to the course",0.5014,0.0166,0.4655,0.518
+Speaker29_000.wav,Speaker0029,of,54.8,54.96,"The aim is not just to furnish an interesting narrative, but one that is true to the course of",0.462,0.0161,0.5058,0.4781
+Speaker29_000.wav,Speaker0029,human,54.96,55.24,"The aim is not just to furnish an interesting narrative, but one that is true to the course of human",0.4241,0.0205,0.535,0.4445
+Speaker29_000.wav,Speaker0029,development,55.24,55.96,"The aim is not just to furnish an interesting narrative, but one that is true to the course of human development",0.5009,0.0145,0.4701,0.5154
+Speaker29_000.wav,Speaker0029,and,55.96,56.48,"The aim is not just to furnish an interesting narrative, but one that is true to the course of human development and",0.4765,0.0137,0.4962,0.4901
+Speaker29_000.wav,Speaker0029,the,56.48,56.6,"The aim is not just to furnish an interesting narrative, but one that is true to the course of human development and the",0.4843,0.0148,0.4862,0.4991
+Speaker29_000.wav,Speaker0029,scientific,56.6,57.28,"The aim is not just to furnish an interesting narrative, but one that is true to the course of human development and the scientific",0.4871,0.0146,0.4838,0.5016
+Speaker29_000.wav,Speaker0029,and,57.28,57.76,"The aim is not just to furnish an interesting narrative, but one that is true to the course of human development and the scientific and",0.4886,0.0149,0.4816,0.5035
+Speaker29_000.wav,Speaker0029,geographical,57.76,58.2,"The aim is not just to furnish an interesting narrative, but one that is true to the course of human development and the scientific and geographical",0.4578,0.0161,0.5099,0.474
+Speaker29_000.wav,Speaker0029,facts,58.2,58.92,"The aim is not just to furnish an interesting narrative, but one that is true to the course of human development and the scientific and geographical facts",0.3998,0.0155,0.5693,0.4153
+Speaker29_000.wav,Speaker0029,of,58.92,59.42,"The aim is not just to furnish an interesting narrative, but one that is true to the course of human development and the scientific and geographical facts of",0.3913,0.0144,0.58,0.4057
+Speaker29_000.wav,Speaker0029,the,59.42,59.58,"The aim is not just to furnish an interesting narrative, but one that is true to the course of human development and the scientific and geographical facts of the",0.3946,0.0143,0.5767,0.4089
+Speaker29_000.wav,Speaker0029,island.,59.58,59.9,"The aim is not just to furnish an interesting narrative, but one that is true to the course of human development and the scientific and geographical facts of the island.",0.4005,0.0108,0.5779,0.4113

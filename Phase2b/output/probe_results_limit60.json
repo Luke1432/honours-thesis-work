@@ -1,0 +1,298 @@
+{
+  "n_clips": 60,
+  "n_actors": 42,
+  "n_permutations": 2,
+  "chance_emotion_bal_acc": 0.1667,
+  "layers": [
+    {
+      "emotion_bal_acc": 0.24,
+      "emotion_bal_acc_sd": 0.1041,
+      "valence_r": 0.165,
+      "valence_r_sd": 0.3261,
+      "valence_R2": -0.2087,
+      "shuffled_acc_95": 0.173,
+      "shuffled_r_95": -0.0006,
+      "p_emotion": 0.3333,
+      "p_valence": 0.3333,
+      "layer": 0
+    },
+    {
+      "emotion_bal_acc": 0.3344,
+      "emotion_bal_acc_sd": 0.1512,
+      "valence_r": 0.1976,
+      "valence_r_sd": 0.2672,
+      "valence_R2": -0.4423,
+      "shuffled_acc_95": 0.1799,
+      "shuffled_r_95": 0.2079,
+      "p_emotion": 0.3333,
+      "p_valence": 0.6667,
+      "layer": 1
+    },
+    {
+      "emotion_bal_acc": 0.3414,
+      "emotion_bal_acc_sd": 0.0938,
+      "valence_r": 0.374,
+      "valence_r_sd": 0.1801,
+      "valence_R2": -0.0052,
+      "shuffled_acc_95": 0.173,
+      "shuffled_r_95": 0.2821,
+      "p_emotion": 0.3333,
+      "p_valence": 0.3333,
+      "layer": 2
+    },
+    {
+      "emotion_bal_acc": 0.3117,
+      "emotion_bal_acc_sd": 0.1108,
+      "valence_r": 0.2948,
+      "valence_r_sd": 0.2035,
+      "valence_R2": -0.011,
+      "shuffled_acc_95": 0.2075,
+      "shuffled_r_95": 0.0351,
+      "p_emotion": 0.3333,
+      "p_valence": 0.3333,
+      "layer": 3
+    },
+    {
+      "emotion_bal_acc": 0.2436,
+      "emotion_bal_acc_sd": 0.0459,
+      "valence_r": 0.1331,
+      "valence_r_sd": 0.2692,
+      "valence_R2": -0.1025,
+      "shuffled_acc_95": 0.1964,
+      "shuffled_r_95": -0.006,
+      "p_emotion": 0.3333,
+      "p_valence": 0.3333,
+      "layer": 4
+    },
+    {
+      "emotion_bal_acc": 0.2719,
+      "emotion_bal_acc_sd": 0.0534,
+      "valence_r": 0.0166,
+      "valence_r_sd": 0.2641,
+      "valence_R2": -0.1515,
+      "shuffled_acc_95": 0.1861,
+      "shuffled_r_95": 0.098,
+      "p_emotion": 0.3333,
+      "p_valence": 0.6667,
+      "layer": 5
+    },
+    {
+      "emotion_bal_acc": 0.2053,
+      "emotion_bal_acc_sd": 0.0405,
+      "valence_r": 0.2216,
+      "valence_r_sd": 0.2228,
+      "valence_R2": -0.1486,
+      "shuffled_acc_95": 0.1883,
+      "shuffled_r_95": NaN,
+      "p_emotion": 0.3333,
+      "p_valence": 0.3333,
+      "layer": 6
+    }
+  ],
+  "layers_acoustic_removed": [
+    {
+      "emotion_bal_acc": 0.19,
+      "emotion_bal_acc_sd": 0.0327,
+      "valence_r": 0.1044,
+      "valence_r_sd": 0.1988,
+      "valence_R2": -0.1297,
+      "shuffled_acc_95": 0.1931,
+      "shuffled_r_95": 0.0744,
+      "p_emotion": 1.0,
+      "p_valence": 0.3333,
+      "layer": 0
+    },
+    {
+      "emotion_bal_acc": 0.19,
+      "emotion_bal_acc_sd": 0.0327,
+      "valence_r": -0.0335,
+      "valence_r_sd": 0.1369,
+      "valence_R2": -0.1315,
+      "shuffled_acc_95": 0.1895,
+      "shuffled_r_95": -0.1164,
+      "p_emotion": 0.6667,
+      "p_valence": 0.3333,
+      "layer": 1
+    },
+    {
+      "emotion_bal_acc": 0.19,
+      "emotion_bal_acc_sd": 0.0327,
+      "valence_r": 0.2572,
+      "valence_r_sd": 0.3088,
+      "valence_R2": -0.1083,
+      "shuffled_acc_95": 0.1799,
+      "shuffled_r_95": -0.0356,
+      "p_emotion": 0.3333,
+      "p_valence": 0.3333,
+      "layer": 2
+    },
+    {
+      "emotion_bal_acc": 0.19,
+      "emotion_bal_acc_sd": 0.0327,
+      "valence_r": 0.1912,
+      "valence_r_sd": 0.1686,
+      "valence_R2": -0.1225,
+      "shuffled_acc_95": 0.1859,
+      "shuffled_r_95": 0.0342,
+      "p_emotion": 0.3333,
+      "p_valence": 0.3333,
+      "layer": 3
+    },
+    {
+      "emotion_bal_acc": 0.19,
+      "emotion_bal_acc_sd": 0.0327,
+      "valence_r": -0.0023,
+      "valence_r_sd": 0.2159,
+      "valence_R2": -0.1321,
+      "shuffled_acc_95": 0.2199,
+      "shuffled_r_95": 0.2351,
+      "p_emotion": 0.6667,
+      "p_valence": 0.6667,
+      "layer": 4
+    },
+    {
+      "emotion_bal_acc": 0.19,
+      "emotion_bal_acc_sd": 0.0327,
+      "valence_r": -0.1129,
+      "valence_r_sd": 0.2898,
+      "valence_R2": -0.134,
+      "shuffled_acc_95": 0.1919,
+      "shuffled_r_95": 0.0405,
+      "p_emotion": 0.6667,
+      "p_valence": 0.6667,
+      "layer": 5
+    },
+    {
+      "emotion_bal_acc": 0.19,
+      "emotion_bal_acc_sd": 0.0327,
+      "valence_r": 0.0748,
+      "valence_r_sd": 0.0702,
+      "valence_R2": -0.1297,
+      "shuffled_acc_95": 0.1941,
+      "shuffled_r_95": 0.2867,
+      "p_emotion": 0.6667,
+      "p_valence": 1.0,
+      "layer": 6
+    }
+  ],
+  "acoustic_baseline": {
+    "emotion_bal_acc": 0.3417,
+    "emotion_bal_acc_sd": 0.2003,
+    "valence_r": 0.2666,
+    "valence_r_sd": 0.1711,
+    "valence_R2": -0.02
+  },
+  "acoustic_features": [
+    "ac_duration",
+    "ac_speech_s",
+    "ac_db_mean",
+    "ac_db_std",
+    "ac_db_max",
+    "ac_pitch_mean",
+    "ac_pitch_p10",
+    "ac_pitch_p90",
+    "ac_pitch_std",
+    "ac_voiced_frac",
+    "ac_centroid_mean",
+    "ac_centroid_std",
+    "ac_zcr_mean"
+  ],
+  "text_baseline": {
+    "emotion_bal_acc": 0.19,
+    "emotion_bal_acc_sd": 0.0327,
+    "valence_r": 0.0525,
+    "valence_r_sd": 0.3797,
+    "valence_R2": -0.201
+  },
+  "text_score_by_sentence": {
+    "DFA": 0.427,
+    "IEO": 0.092,
+    "IOM": 0.15,
+    "ITH": 0.104,
+    "ITS": 0.066,
+    "IWL": 0.138,
+    "IWW": -0.056,
+    "MTI": -0.264,
+    "TAI": 0.003,
+    "TIE": -0.442,
+    "TSI": 0.029,
+    "WSI": 0.071
+  },
+  "best_layer": 2,
+  "best_layer_recall_per_emotion": {
+    "anger": 0.4286,
+    "disgust": 0.5556,
+    "fear": 0.5455,
+    "happy": 0.2,
+    "neutral": 0.0,
+    "sad": 0.0
+  },
+  "best_layer_confusion": {
+    "labels": [
+      "anger",
+      "disgust",
+      "fear",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "rows_true_cols_pred": [
+      [
+        3,
+        1,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        2,
+        10,
+        3,
+        1,
+        1,
+        1
+      ],
+      [
+        0,
+        3,
+        6,
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        1,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        6,
+        2,
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "voice_recognised_subset": {
+    "clips": 18,
+    "share": 0.3,
+    "whisper_best_layer_bal_acc": 0.3194,
+    "acoustic_bal_acc": 0.3611,
+    "note": "pooled held-out predictions restricted to clips where audio-only raters' majority vote matched the acted emotion"
+  },
+  "method": "StandardScaler + RidgeClassifierCV / RidgeCV (alphas 1e-1..1e5); GroupKFold(5) by actor; metrics averaged over folds"
+}

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Can a Speech Model Hear Emotion? Phase 2b Report</title>
+<style>
+@page { size: Letter; margin: 22mm 20mm 22mm 20mm; }
+:root { --ink: #16181d; --ink2: #4c5260; --rule: #d9dce3; --accent: #2a78d6; --soft: #f3f5f8; }
+* { box-sizing: border-box; }
+body { font-family: Georgia, "Times New Roman", serif; color: var(--ink); font-size: 10.6pt; line-height: 1.5; margin: 0; }
+h1, h2, h3, .sans { font-family: "Segoe UI", Arial, sans-serif; }
+h1 { font-size: 24pt; line-height: 1.15; margin: 0 0 8pt; font-weight: 600; }
+h2 { font-size: 15pt; margin: 22pt 0 6pt; padding-top: 6pt; border-top: 1px solid var(--rule); font-weight: 600; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14pt 0 4pt; font-weight: 600; break-after: avoid; }
+p { margin: 0 0 7pt; text-align: left; }
+ul, ol { margin: 0 0 8pt 0; padding-left: 18pt; }
+li { margin-bottom: 3pt; }
+.title-page { height: 230mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+.title-page .eyebrow { font-family: "Segoe UI", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; font-size: 9pt; color: var(--accent); margin-bottom: 14pt; }
+.title-page .sub { font-size: 13pt; color: var(--ink2); max-width: 140mm; }
+.title-page .meta { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; color: var(--ink2); line-height: 1.7; }
+.summary { background: var(--soft); border-left: 3px solid var(--accent); padding: 10pt 14pt; margin: 8pt 0 12pt; }
+.summary p:last-child, .note p:last-child { margin-bottom: 0; }
+.note { border: 1px solid var(--rule); padding: 8pt 12pt; margin: 8pt 0 10pt; font-size: 9.8pt; }
+.note b.sans { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; color: var(--ink2); }
+figure { margin: 10pt 0 12pt; break-inside: avoid; }
+figure img { width: 100%; display: block; }
+figure img.narrow { width: 62%; margin: 0 auto; }
+figcaption { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.6pt; color: var(--ink2); margin-top: 4pt; line-height: 1.4; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 12pt; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.8pt; break-inside: avoid; }
+th, td { text-align: left; padding: 4pt 8pt 4pt 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--ink2); font-weight: 600; border-bottom: 1.5px solid var(--ink2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 10pt; }
+tr.hl td { background: var(--soft); font-weight: 600; }
+code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9pt; }
+.formula { font-family: Consolas, "Courier New", monospace; font-size: 9.6pt; background: var(--soft); padding: 6pt 10pt; margin: 4pt 0 9pt; }
+.pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; margin: 8pt 0 12pt; font-family: "Segoe UI", Arial, sans-serif; break-inside: avoid; }
+.pipeline div { border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: 6pt 8pt; font-size: 8.6pt; line-height: 1.35; }
+.pipeline b { display: block; font-size: 9.4pt; margin-bottom: 2pt; }
+dl.gloss dt { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; font-size: 9.6pt; margin-top: 6pt; }
+dl.gloss dd { margin: 1pt 0 0 0; }
+.pb { break-before: page; }
+.toc { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.8; }
+.small { font-size: 9pt; color: var(--ink2); }
+</style>
+</head>
+<body>
+
+<section class="title-page">
+  <div>
+    <div class="eyebrow">Honours thesis · Phase 2b · report</div>
+    <h1>Can a speech model hear emotion in the voice?</h1>
+    <p class="sub">Testing whether the internal activations of OpenAI's Whisper carry the emotion of a speaker's voice, using acted emotional speech in which the words never change.</p>
+  </div>
+  <div class="toc">
+    1&nbsp;&nbsp;Summary<br>
+    2&nbsp;&nbsp;What was done, in order<br>
+    3&nbsp;&nbsp;Background for a new reader<br>
+    4&nbsp;&nbsp;Why a new dataset<br>
+    5&nbsp;&nbsp;How the four-step plan was adapted<br>
+    6&nbsp;&nbsp;Method in detail<br>
+    7&nbsp;&nbsp;Results<br>
+    8&nbsp;&nbsp;What this does and does not show<br>
+    9&nbsp;&nbsp;Next steps and questions for Dr. Pu<br>
+    A&nbsp;&nbsp;Glossary · B&nbsp;&nbsp;Files and how to reproduce · C&nbsp;&nbsp;Settings
+  </div>
+  <div class="meta">
+    Lukas Fenkam<br>
+    Supervisor: Dr. Ken Pu, Ontario Tech University<br>
+    %%DATE%%<br>
+    %%RUN_STATUS_SHORT%%
+  </div>
+</section>
+
+<h2 style="border-top:0;margin-top:0">1&nbsp;&nbsp;Summary</h2>
+<div class="summary">
+<p><b>The question.</b> Dr. Pu's hypothesis is that a speech-to-text model, while it turns audio into words, builds internal signals that carry the <i>sentiment</i> or emotion of the speech. If so, a very simple model (a "linear probe") should be able to read that emotion straight out of the model's internal numbers.</p>
+<p><b>Why Phase 2b.</b> Phase 2 tested this on audiobook narration and was inconclusive: the readers' voices carried almost no emotion, and the labels came from the words, not the voice. Phase 2b uses <b>CREMA-D</b>, a dataset in which 91 actors say the same 12 sentences in 6 emotions. Because the words never change with the emotion, anything a probe finds has to come from <i>how</i> a sentence is said.</p>
+<p><b>What was done.</b> %%SUMMARY_DONE%%</p>
+<p><b>What it found.</b> %%SUMMARY_FOUND%%</p>
+<p><b>What it means.</b> %%SUMMARY_MEANS%%</p>
+</div>
+
+<h2>2&nbsp;&nbsp;What was done, in order</h2>
+<p>All of this happened on November 23, 2026, after the Phase 2 report was finished. The Phase 2 code, results and report are unchanged; Phase 2b lives in its own folder.</p>
+%%LOG_TABLE%%
+
+<h2>3&nbsp;&nbsp;Background for a new reader</h2>
+<p>This section explains the ideas the rest of the report relies on. The Phase 2 report covers them in more depth.</p>
+<h3>3.1&nbsp;&nbsp;Sound, spectrograms and Whisper</h3>
+<p>A recording is a <b>waveform</b>: thousands of air-pressure measurements per second. A <b>spectrogram</b> turns it into a picture: time runs left to right, pitch (frequency) bottom to top, and brightness shows how much energy there is (figure 1 below has three).</p>
+<p><b>Whisper</b> is a speech-to-text model released by OpenAI in 2022, trained on 680,000 hours of speech. The version used here, Whisper-base, has 74 million adjustable numbers (parameters). Its <b>encoder</b> reads a spectrogram and turns every 20 milliseconds of audio into a list of 512 numbers, in 6 successive stages called <b>layers</b>. Counting the encoder's input, there are 7 points (layer 0 to 6) where those numbers, called <b>activations</b>, can be read. Its <b>decoder</b> then turns them into text. Nobody designs what the 512 numbers mean: the model learns whatever helps it transcribe. The question is whether emotion is among the things it picks up along the way, even though it was never trained to recognise emotion.</p>
+<h3>3.2&nbsp;&nbsp;Linear probes</h3>
+<p>A <b>linear probe</b> is the simplest possible model that reads a property out of activations: it multiplies each of the 512 numbers by a weight and adds them up. It is kept simple on purpose. A powerful model could learn to recognise emotion from almost anything; if a <i>weighted sum</i> can do it, the information must already be laid out plainly inside Whisper.</p>
+<h3>3.3&nbsp;&nbsp;Why controls matter</h3>
+<p>A probe can succeed for the wrong reason. In Phase 2 it did: the probe appeared to find sentiment, but it was reading where each word sat in time, which Whisper's activations encode very strongly. So every result here is shown next to <b>controls</b>: what chance looks like, what the text alone can do, and, most importantly, what simple measurements of the voice can do without Whisper at all.</p>
+
+<h2>4&nbsp;&nbsp;Why a new dataset</h2>
+<h3>4.1&nbsp;&nbsp;What went wrong in Phase 2</h3>
+<p>Phase 2 used one-minute clips of audiobook narration (LibriVox) from 4 speakers. Two problems made the test inconclusive. First, the narrators read calmly, so there was little emotion in the voice to find. Second, the sentiment labels came from a text classifier reading the transcript: a sentence about killing a goose scored negative even though it was read in an even voice. A probe on audio could at best learn what the <i>words</i> meant. The Phase 2 probe reached a correlation of only 0.23 with the labels, and that signal disappeared once word position was removed.</p>
+<h3>4.2&nbsp;&nbsp;CREMA-D</h3>
+<p><b>CREMA-D</b> (Crowd-sourced Emotional Multimodal Actors Dataset; Cao et al., 2014) contains 7,442 short clips from 91 actors (48 male, 43 female, aged 20 to 74, of varied ethnic backgrounds). Each actor says each of 12 everyday sentences, such as "Don't forget a jacket" and "It's eleven o'clock", in 6 emotions: <b>anger, disgust, fear, happiness, neutral and sadness</b>. One sentence was also recorded at low, medium and high intensity. Clips last 1 to 5 seconds. The dataset is free under the Open Database License.</p>
+<p>The key property: <b>every sentence is spoken in every emotion</b>, so the words carry no information about the emotion. The only way to tell an angry "Don't forget a jacket" from a sad one is the voice.</p>
+<figure>
+  <img src="../output/report/fig_same_sentence.png" alt="Spectrograms of one actor saying the same sentence in anger, neutral and sad">
+  <figcaption>Figure 1. Actor 1001 saying "Don't forget a jacket" angrily, neutrally and sadly. The words are identical; the voice is not. The angry version has more energy, especially at higher frequencies, and stronger, sharper onsets; the sad version is quieter and less crisp.</figcaption>
+</figure>
+<p>CREMA-D also records what listeners heard. Crowd raters labelled each clip from the audio alone, without seeing the actor; their majority vote is used in section 7.4.</p>
+<figure>
+  <img src="../output/report/fig_voice_by_emotion.png" alt="Loudness, pitch and clip length by emotion">
+  <figcaption>Figure 2. Three simple voice measurements for the %%N_CLIPS%% clips used, by emotion. Anger is clearly louder and higher; sadness is quietest and low; happiness and fear are high-pitched. The overlap between emotions is large, though, so these measurements alone cannot tell the emotions apart reliably. That is why they make a good baseline for Whisper to beat.</figcaption>
+</figure>
+
+<h2>5&nbsp;&nbsp;How the four-step plan was adapted</h2>
+<p>Dr. Pu's plan (November 10) has four steps. Phase 2b keeps the structure and changes what fits the new data:</p>
+<div class="pipeline">
+  <div><b>Step 1: the words</b>Not needed: the 12 sentences are known from the file name, so nothing is transcribed.</div>
+  <div><b>Step 2: the label</b>The emotion the actor was asked to express (6 classes), plus a valence score from it. The Phase 2 text scorer is kept as a check.</div>
+  <div><b>Step 3: activations</b>Whisper-base's encoder, averaged over the whole clip (not per word), at all 7 layers.</div>
+  <div><b>Step 4: the probe</b>A linear probe per layer, tested on actors it never heard, against chance, text and two acoustic baselines.</div>
+</div>
+<p><b>Valence.</b> The plan's label is a sentiment score from −1 (negative) to +1 (positive). The closest equivalent here is the emotion's <b>valence</b>, its pleasantness: happiness = +1, neutral = 0, and anger, disgust, fear and sadness = −1.</p>
+%%CHANGES_TABLE%%
+
+<h2>6&nbsp;&nbsp;Method in detail</h2>
+<h3>6.1&nbsp;&nbsp;Activations</h3>
+<p>Each clip is converted to 16,000 samples per second and passed through Whisper-base's encoder. Whisper always works on 30 seconds of audio, so it pads a 2.5-second clip with 27.5 seconds of silence. Only the frames covering the real audio (about 125 for a 2.5-second clip) are averaged, giving one list of 512 numbers per layer per clip: 7 × 512 numbers per clip.</p>
+<h3>6.2&nbsp;&nbsp;Two acoustic baselines</h3>
+<p>If Whisper merely noticed that angry speech is loud, a probe on its activations would succeed without Whisper knowing anything interesting. So the probe is compared with models that see <i>only</i> measurements of the voice:</p>
+<ul>
+  <li><b>13 simple features</b>, computed by my own code: clip length and length of speech; average, spread and peak loudness; typical, low, high and spread of pitch; the share of voiced sound; spectral brightness (its average and spread); and the zero-crossing rate, a rough measure of noisiness.</li>
+  <li><b>eGeMAPS, 88 features</b> (Eyben et al., 2016): the standard hand-designed feature set in speech-emotion research, computed with openSMILE, the reference software. Besides pitch and loudness it covers voice quality (jitter, shimmer, harmonics-to-noise ratio), the resonances of the vocal tract (formants), spectral shape and rhythm. This is a much stronger baseline, added after the first results to check that Whisper was not just beating a weak opponent.</li>
+</ul>
+<p>Each acoustic baseline is also used a second way. Everything it can explain in Whisper's activations, by a straight-line fit, is subtracted, and the probe is run on what is left ("Whisper minus acoustic"). If the probe still works, Whisper holds emotion information that the acoustic features do not contain, at least not in a straight-line form.</p>
+<h3>6.3&nbsp;&nbsp;The probe and how it is tested</h3>
+<ul>
+  <li><b>The probe.</b> For emotion, a ridge classifier: six weighted sums, one per emotion, and the largest wins. For valence, ridge regression. "Ridge" means a penalty keeps the weights small so the probe cannot memorise; its strength is chosen automatically from 13 values. Inputs are rescaled to a common scale first.</li>
+  <li><b>Unseen actors.</b> The actors are split into 5 groups. The probe is trained on 4 groups and tested on the 5th, five times over, so every prediction is about an actor the probe never heard. This stops it from recognising voices instead of emotions.</li>
+  <li><b>Balanced accuracy</b> (emotion): the share of clips classified correctly, averaged over the 6 emotions so that no emotion counts more than another. Guessing gives 1/6 = 0.17.</li>
+  <li><b>Correlation r</b> (valence): how closely predicted and true valence rise and fall together, from −1 to +1; 0 means no relationship.</li>
+  <li>Every number is computed within each of the 5 test groups and then averaged; ± gives the spread (standard deviation) across the groups.</li>
+</ul>
+<h3>6.4&nbsp;&nbsp;Controls</h3>
+<ul>
+  <li><b>Shuffled labels</b> (%%N_PERM%% times per layer): the emotions are randomly reassigned to clips and the whole test is rerun. This shows how well a probe can do by luck.</li>
+  <li><b>Text only</b>: a model that knows which sentence was said and its Phase 2 text-sentiment score, and nothing about the voice. It should sit at chance.</li>
+  <li><b>The two acoustic baselines</b> and "Whisper minus acoustic", above.</li>
+</ul>
+
+<h2>7&nbsp;&nbsp;Results</h2>
+%%RESULTS_DATA%%
+<h3>7.1&nbsp;&nbsp;Whisper against the controls</h3>
+%%RESULTS_MAIN_TABLE%%
+<figure>
+  <img src="../output/%%LAYERS_FIG%%" alt="Probe accuracy and valence correlation by layer with baselines">
+  <figcaption>Figure 3. Left: balanced accuracy for the 6 emotions at each encoder layer (chance = 0.17, thin grey line). Right: correlation between predicted and true valence. Error bars show the spread across the 5 groups of unseen actors. Horizontal lines are baselines that do not use Whisper. The grey area at the bottom is where 95% of shuffled-label runs fall: anything inside it is indistinguishable from chance.</figcaption>
+</figure>
+%%RESULTS_MAIN_TEXT%%
+<h3>7.2&nbsp;&nbsp;Layer by layer</h3>
+%%RESULTS_LAYER_TABLE%%
+%%RESULTS_LAYER_TEXT%%
+<h3>7.3&nbsp;&nbsp;Which emotions are confused</h3>
+<figure>
+  <img class="narrow" src="../output/%%CONF_FIG%%" alt="Confusion matrix at the best layer">
+  <figcaption>Figure 4. For each acted emotion (rows), the share of its clips the best-layer probe assigned to each emotion (columns). The diagonal is the share correct. Unseen actors only.</figcaption>
+</figure>
+%%RESULTS_CONF_TEXT%%
+<h3>7.4&nbsp;&nbsp;Clips that listeners recognised</h3>
+%%RESULTS_VOICE_TEXT%%
+
+<h2>8&nbsp;&nbsp;What this does and does not show</h2>
+%%MEANING%%
+
+<h2>9&nbsp;&nbsp;Next steps and questions for Dr. Pu</h2>
+<h3>Questions</h3>
+<ol>
+  <li><b>Is CREMA-D the right dataset?</b> It isolates the voice cleanly but is acted, short and limited to 12 sentences. Alternatives: RAVDESS (24 actors, same design), IEMOCAP (acted conversations, licence required), or CMU-MOSEI (natural opinion videos with human sentiment ratings from −3 to +3, which fits the original plan's sentiment score most closely).</li>
+  <li><b>Emotion or sentiment?</b> The hypothesis is about sentiment. Here the label is the emotion in the voice, with valence as the closest stand-in. Is that the intended question, or should the next step return to sentiment carried by the words (for example CMU-MOSEI) and ask whether the voice adds anything?</li>
+  <li><b>Encoder or decoder?</b> Only the encoder was probed. The decoder also sees the words it writes.</li>
+  <li><b>Bigger models.</b> Whisper-base is the second-smallest Whisper. Does the effect grow with model size?</li>
+  <li><b>Compute.</b> Whisper-base over all 7,442 clips takes about 2 hours on this laptop's CPU, and the first full run was stopped by low memory. Larger models need the V100 machine or Colab.</li>
+</ol>
+<h3>Plan</h3>
+<ol>
+  %%PLAN_ITEMS%%
+</ol>
+
+<h2 class="pb">Appendix A&nbsp;&nbsp;Glossary</h2>
+<dl class="gloss">
+  <dt>Activation</dt><dd>The numbers a neural network produces inside itself at some layer. Here, 512 numbers per 20 ms of audio, averaged over a clip.</dd>
+  <dt>Balanced accuracy</dt><dd>The share of clips classified correctly, computed separately for each emotion and then averaged. Chance with 6 emotions is 1/6 = 0.17.</dd>
+  <dt>Confusion matrix</dt><dd>A table of which true classes were predicted as which. The diagonal holds the correct predictions.</dd>
+  <dt>Correlation (r)</dt><dd>How closely two lists of numbers rise and fall together, from −1 to +1.</dd>
+  <dt>CREMA-D</dt><dd>Crowd-sourced Emotional Multimodal Actors Dataset: 7,442 clips, 91 actors, 12 sentences, 6 emotions.</dd>
+  <dt>eGeMAPS</dt><dd>Extended Geneva Minimalistic Acoustic Parameter Set: 88 standard voice measurements for emotion research.</dd>
+  <dt>Encoder / decoder</dt><dd>The two halves of Whisper. The encoder turns sound into activations; the decoder turns activations into text.</dd>
+  <dt>Formants</dt><dd>The resonant frequencies of the throat and mouth, which shape vowels.</dd>
+  <dt>GroupKFold</dt><dd>Splitting the data into groups (here, of actors) so that no actor appears in both training and testing.</dd>
+  <dt>Jitter, shimmer</dt><dd>Small cycle-to-cycle irregularities in the pitch (jitter) and loudness (shimmer) of the voice.</dd>
+  <dt>Layer</dt><dd>One stage of transformation inside the model. Whisper-base's encoder has 6, plus its input (layer 0).</dd>
+  <dt>Linear probe</dt><dd>A weighted sum of a model's activations, trained to predict some property.</dd>
+  <dt>Ridge regression / classifier</dt><dd>A linear model with a penalty on large weights, which stops it memorising.</dd>
+  <dt>Spectrogram</dt><dd>A picture of sound: time across, frequency up, brightness for energy.</dd>
+  <dt>Valence</dt><dd>How pleasant an emotion is. Here: happy +1, neutral 0, anger, disgust, fear and sadness −1.</dd>
+  <dt>Whisper</dt><dd>OpenAI's speech-to-text model (2022). Whisper-base has 74 million parameters.</dd>
+</dl>
+
+<h2>Appendix B&nbsp;&nbsp;Files and how to reproduce</h2>
+<p>All code is in the <span class="mono">Phase2b</span> folder of the thesis repository. The dataset and the large activation files are not in the repository; the first command downloads the data. From the <span class="mono">Thesis</span> folder:</p>
+<table>
+  <thead><tr><th>Command</th><th>What it does</th><th>Writes</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">python Phase2b/download_cremad.py</td><td>Downloads the 7,442 clips, listener ratings and actor details (about 600 MB)</td><td class="mono">data/cremad/</td></tr>
+    <tr><td class="mono">python Phase2b/pipeline.py --batch 8</td><td>Labels, 13 simple features and Whisper activations for every clip (about 2 h on CPU; resumes if stopped)</td><td class="mono">output/clips.csv, activations.npy</td></tr>
+    <tr><td class="mono">python Phase2b/pipeline.py --partial</td><td>The same from whatever a stopped run saved</td><td class="mono">output/clips_partial.csv, activations_partial.npy</td></tr>
+    <tr><td class="mono">python Phase2b/acoustic_egemaps.py</td><td>The 88 eGeMAPS features for every clip</td><td class="mono">output/egemaps.csv</td></tr>
+    <tr><td class="mono">python Phase2b/probe.py --egemaps [--suffix _partial]</td><td>Step 4 with all controls</td><td class="mono">output/probe_results*_egemaps.json, probe_layers*_egemaps.png, confusion*_egemaps.png</td></tr>
+    <tr><td class="mono">python Phase2b/report_figures.py</td><td>Figures 1 and 2</td><td class="mono">output/report/*.png</td></tr>
+    <tr><td class="mono">python Phase2b/report/build_report.py</td><td>This PDF (uses the full run if it exists, otherwise the partial one)</td><td class="mono">Phase2b/Phase2b_Report.pdf</td></tr>
+  </tbody>
+</table>
+<p class="small">Earlier results stay on disk under their own names: the first probe run without eGeMAPS is in <span class="mono">output/probe_results_partial.json</span>, and the 60-clip test run in <span class="mono">output/*_limit60.*</span>. Software: Python 3.13, PyTorch %%TORCH%% (CPU), transformers %%TRANSFORMERS%%, scikit-learn %%SKLEARN%%, openSMILE %%OPENSMILE%%. Model: openai/whisper-base.</p>
+
+<h2>Appendix C&nbsp;&nbsp;Settings</h2>
+<table>
+  <tbody>
+    <tr><td>Audio</td><td>16 kHz mono (resampled from 16 kHz WAV where needed); clips outside 0.5–10 s skipped as broken</td></tr>
+    <tr><td>Activations</td><td>Whisper-base encoder, layers 0 to 6, 512 dimensions; mean over the 20 ms frames covering the real audio (padding excluded)</td></tr>
+    <tr><td>Labels</td><td>Acted emotion from the file name; valence happy +1, neutral 0, others −1; listener vote from processedResults/summaryTable.csv (audio-only ratings)</td></tr>
+    <tr><td>13 simple features</td><td>40 ms frames, 10 ms hop; pitch by windowed autocorrelation with window correction, 75–400 Hz, voiced if peak &gt; 0.5; speech = frames within 35 dB of the loudest</td></tr>
+    <tr><td>eGeMAPS</td><td>openSMILE eGeMAPSv02, functionals, 88 features per clip; missing values filled with the training median</td></tr>
+    <tr><td>Probe</td><td>Standardise, then RidgeClassifierCV (emotion) or RidgeCV (valence), 13 penalties from 0.1 to 100,000; GroupKFold(5) by actor; metrics averaged over folds</td></tr>
+    <tr><td>Acoustic removal</td><td>Least-squares fit of the activations on the acoustic features plus a constant, fitted on the training folds only, subtracted from training and test activations</td></tr>
+    <tr><td>Shuffle test</td><td>%%N_PERM%% shuffles per layer, random seed 0</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

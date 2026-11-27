@@ -1,0 +1,19 @@
+{
+  "stt_model": "openai/whisper-base",
+  "sentiment_model": "cardiffnlp/twitter-roberta-base-sentiment-latest (stand-in for LLM)",
+  "score": "P(pos) - P(neg) of the sentence so far",
+  "activation": "mean of Whisper encoder frames over the word's span, every layer",
+  "activations_shape": [
+    548,
+    7,
+    512
+  ],
+  "frame_seconds": 0.02,
+  "window_seconds": 30.0,
+  "clips": [
+    "C:\\Users\\Administrator\\Documents\\2026-2027\\Fall\\Thesis\\Phase1\\audio\\50_speakers_audio_data\\Speaker0026\\Speaker26_000.wav",
+    "C:\\Users\\Administrator\\Documents\\2026-2027\\Fall\\Thesis\\Phase1\\audio\\50_speakers_audio_data\\Speaker0027\\Speaker27_000.wav",
+    "C:\\Users\\Administrator\\Documents\\2026-2027\\Fall\\Thesis\\Phase1\\audio\\50_speakers_audio_data\\Speaker0028\\Speaker28_000.wav",
+    "C:\\Users\\Administrator\\Documents\\2026-2027\\Fall\\Thesis\\Phase1\\audio\\50_speakers_audio_data\\Speaker0029\\Speaker29_000.wav"
+  ]
+}

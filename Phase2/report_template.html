@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentiment Probe Prototype</title>
+<style>
+/* Layout: one reading column; summary first, then four figures, each under a heading that says what it shows. */
+:root {
+  --page: #f9f9f7; --surface: #fcfcfb; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: #e1e0d9;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --neutral: #c3c2b7;
+  --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: #2c2c2a;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500;
+    --neutral: #4a4a47;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 36px; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0; line-height: 1.15; }
+h2 { font-size: 1.1rem; font-weight: 600; margin: 0; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+header { display: grid; gap: 10px; }
+.lede { font-size: 1.15rem; max-width: 62ch; }
+.lede b { font-variant-numeric: tabular-nums; }
+.note { color: var(--ink-2); font-size: 13px; max-width: 72ch; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 16px; display: grid; gap: 4px; }
+.tile .v { font-family: var(--serif); font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile .l { color: var(--ink-2); font-size: 13px; }
+section { display: grid; gap: 10px; min-width: 0; }
+.chart { position: relative; min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+figure { margin: 0; min-width: 0; display: grid; gap: 4px; }
+figcaption { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--muted); font-size: 11px; font-family: var(--font); }
+.tip { position: absolute; z-index: 5; pointer-events: none; max-width: 300px; background: var(--surface); border: 1px solid var(--axis); box-shadow: 0 4px 16px rgba(0,0,0,.15); border-radius: 6px; padding: 8px 10px; font-size: 12px; display: grid; gap: 2px; }
+.tip[hidden] { display: none; }
+.tip .w { font-weight: 600; color: var(--ink); font-size: 13px; }
+.tip .m { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tip .p { color: var(--ink-2); font-style: italic; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 13px; color: var(--ink-2); }
+select, .seg button { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 4px 8px; }
+.seg { display: inline-flex; }
+.seg button { cursor: pointer; color: var(--ink-2); }
+.seg button:first-child { border-radius: 6px 0 0 6px; }
+.seg button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.seg button[aria-pressed="true"] { color: var(--ink); font-weight: 600; background: var(--grid); }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--s1); outline-offset: 1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.legend i.sq { border-radius: 2px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.pre { color: var(--ink-2); min-width: 240px; }
+tr.grp td { font-weight: 600; padding-top: 14px; }
+details summary { cursor: pointer; color: var(--ink-2); font-size: 13px; }
+details p { margin-top: 8px; font-size: 13px; color: var(--ink-2); max-width: 72ch; }
+footer { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Honours thesis · Phase 2 · steps 1 to 3</div>
+    <h1>Sentiment Probe Prototype</h1>
+    <p class="lede" id="lede">Loading…</p>
+  </header>
+
+  <div class="tiles">
+    <div class="tile"><span class="v" id="t-words">—</span><span class="l">Words transcribed (step 1)</span></div>
+    <div class="tile"><span class="v" id="t-mean">—</span><span class="l">Mean sentiment score, −1 to +1 (step 2)</span></div>
+    <div class="tile"><span class="v" id="t-strong">—</span><span class="l">Words scoring beyond ±0.5</span></div>
+    <div class="tile"><span class="v" id="t-dims">—</span><span class="l">Activations kept per word (step 3)</span></div>
+  </div>
+
+  <p class="note">Prototype run on one-minute LibriVox clips, one per speaker, with Whisper-base. Scores come from a stand-in sentiment classifier (RoBERTa) reading the sentence so far, not the LLM in the final plan. Step 4, the linear probe, has not been run yet.</p>
+
+  <section>
+    <h2>Sentiment score at each word, over each clip</h2>
+    <p class="note">Each dot is one word; its score is for the sentence up to that word. Dashed lines mark ±0.5. Point at a word to read it.</p>
+    <div class="chart"><div class="panels" id="timeline"></div></div>
+  </section>
+
+  <section>
+    <h2>How the scores are distributed</h2>
+    <div class="legend"><span><i class="sq" style="background: var(--neutral)"></i>Within ±0.5</span><span><i class="sq" style="background: var(--s1)"></i>Beyond ±0.5</span></div>
+    <div class="chart" id="hist"></div>
+  </section>
+
+  <section>
+    <h2>Whisper encoder activations, flattened to two dimensions</h2>
+    <p class="note">Each word's 512-number activation at one encoder layer, projected onto its first two principal components (PCA). If sentiment were the main thing these activations encode, positive and negative words would separate here. Layer 0 is the input to the encoder; layer 6 is its output.</p>
+    <div class="controls">
+      <label for="layer">Layer</label>
+      <select id="layer"></select>
+      <div class="seg" role="group" aria-label="Color dots by">
+        <button type="button" data-by="sentiment" aria-pressed="true">Color by sentiment</button>
+        <button type="button" data-by="speaker" aria-pressed="false">Color by speaker</button>
+      </div>
+    </div>
+    <div class="legend" id="pca-legend"></div>
+    <p class="note" id="pca-var"></p>
+    <div class="chart" id="pca"></div>
+  </section>
+
+  <section>
+    <h2>The most negative and most positive words</h2>
+    <p class="note">The strongest scores come from what the sentence says, such as a goose being killed in a fable, while the reader's voice stays calm. A probe trained on these labels could learn word meaning instead of tone.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Word</th><th>Speaker</th><th>Time</th><th>Score</th><th>Sentence so far</th></tr></thead>
+        <tbody id="extremes"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details>
+    <summary>How these numbers were made</summary>
+    <p>Phase2/pipeline.py splits each 60-second clip into two 30-second windows. Whisper-base gives each word a start and end time. The encoder's output has one frame every 20 ms, and each word's activation is the average of the frames inside it, at each of the 7 layers (512 numbers each). The sentiment score is P(positive) − P(negative) from the cardiffnlp twitter-roberta-base-sentiment model, applied to the sentence up to that word. Phase2/export_for_viz.py fits a PCA per layer for the map and writes this file.</p>
+  </details>
+
+  <footer id="foot"></footer>
+</div>
+
+<script id="words-data" type="application/json">/*WORDS*/</script>
+<script id="layers-data" type="application/json">/*LAYERS*/</script>
+<script id="meta-data" type="application/json">/*META*/</script>
+<script>
+(function () {
+  const WORDS = JSON.parse(document.getElementById('words-data').textContent).rows;
+  const LAYERS = JSON.parse(document.getElementById('layers-data').textContent).rows;
+  const META = JSON.parse(document.getElementById('meta-data').textContent);
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+  const css = (v) => `var(--${v})`;
+  const SERIES = ['s1', 's2', 's3', 's4'];
+  const fScore = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
+  const fPct = (v) => Math.round(v * 100) + '%';
+  const fSec = (v) => v.toFixed(1) + ' s';
+  const fTick = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+  const clip = (s, n) => (s && s.length > n ? '…' + s.slice(s.length - n) : s || '');
+
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function scale(d0, d1, r0, r1) {
+    const f = (v) => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+    f.invert = (p) => d0 + (p - r0) / (r1 - r0) * (d1 - d0);
+    return f;
+  }
+  function niceTicks(lo, hi, n) {
+    const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+    const step = [1, 2, 5, 10].map((m) => m * mag).find((s) => s >= step0);
+    const out = [];
+    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+    return out;
+  }
+  function textW(svg, s) {
+    const t = el('text', {}, svg); t.textContent = s;
+    const w = t.getComputedTextLength() || s.length * 7; t.remove(); return w;
+  }
+  function makeTip(host) {
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; host.appendChild(tip);
+    return {
+      show(ev, lines) {
+        tip.replaceChildren();
+        for (const [c, t] of lines) { if (!t) continue; const d = document.createElement('div'); d.className = c; d.textContent = t; tip.appendChild(d); }
+        tip.hidden = false;
+        const r = host.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+        let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+        if (x + tw > r.width) x = Math.max(0, ev.clientX - r.left - tw - 14);
+        if (y + th > r.height) y = Math.max(0, ev.clientY - r.top - th - 14);
+        tip.style.left = x + 'px'; tip.style.top = y + 'px';
+      },
+      hide() { tip.hidden = true; }
+    };
+  }
+  function localPoint(svg, ev, W) {
+    const r = svg.getBoundingClientRect(); const k = W / r.width;
+    return [(ev.clientX - r.left) * k, (ev.clientY - r.top) * k];
+  }
+
+  // ---- summary
+  const n = WORDS.length;
+  const speakers = Array.from(new Set(WORDS.map((w) => w.speaker))).sort();
+  const mean = WORDS.reduce((s, w) => s + w.score, 0) / n;
+  const strong = WORDS.filter((w) => Math.abs(w.score) > 0.5).length / n;
+  $('t-words').textContent = n.toLocaleString('en');
+  $('t-mean').textContent = fScore(mean);
+  $('t-strong').textContent = fPct(strong);
+  $('t-dims').textContent = `${LAYERS.length} × 512`;
+  const lede = $('lede'); lede.replaceChildren();
+  const b = (t) => { const e = document.createElement('b'); e.textContent = t; return e; };
+  lede.append('The ', b(n.toLocaleString('en')), ` words from `, b(String(speakers.length)),
+    ' speakers average a sentiment score of ', b(fScore(mean)), ', and only ', b(fPct(strong)),
+    ' of them score beyond ±0.5. ' + (strong < 0.25 ? 'This audiobook narration is mostly neutral.' : ''));
+  $('foot').textContent = `Generated ${META.generated} from ${META.input}.`;
+
+  // ---- timeline small multiples
+  function drawTimeline() {
+    const host = $('timeline'); host.replaceChildren();
+    const tip = makeTip(host.parentElement);
+    const xMax = Math.max(60, Math.ceil(Math.max(...WORDS.map((w) => w.end)) / 10) * 10);
+    // Lay out every panel first, so each one's width is final before it is measured.
+    const figs = speakers.map((sp) => {
+      const pr = WORDS.filter((w) => w.speaker === sp).sort((a, b) => a.start - b.start);
+      const fig = document.createElement('figure'); host.appendChild(fig);
+      const cap = document.createElement('figcaption'); cap.textContent = `${sp} · ${pr[0] ? pr[0].clip : ''} · ${pr.length} words`; fig.appendChild(cap);
+      return [sp, pr, fig];
+    });
+    figs.forEach(([sp, pr, fig]) => {
+      const W = Math.max(260, fig.clientWidth), H = 170;
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Sentiment score over time for ${sp}` }, fig);
+      const m = { t: 6, r: 6, b: 20, l: Math.ceil(textW(svg, '−0.5')) + 8 };
+      const x = scale(0, xMax, m.l, W - m.r), y = scale(-1, 1, H - m.b, m.t);
+      [-0.5, 0.5].forEach((v) => el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css('axis'), 'stroke-dasharray': '3 3' }, svg));
+      el('line', { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: css('axis') }, svg);
+      [-1, -0.5, 0, 0.5, 1].forEach((v) => { const t = el('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, svg); t.textContent = fTick(v); });
+      niceTicks(0, xMax, W < 340 ? 3 : 6).forEach((v) => { const t = el('text', { x: x(v), y: H - 4, 'text-anchor': 'middle' }, svg); t.textContent = v + ' s'; });
+      el('path', { d: 'M' + pr.map((r) => `${x(r.start).toFixed(1)},${y(r.score).toFixed(1)}`).join('L'), fill: 'none', stroke: css('s1'), 'stroke-width': 1.25, 'stroke-opacity': 0.5 }, svg);
+      pr.forEach((r) => el('circle', { cx: x(r.start), cy: y(r.score), r: 2.25, fill: css('s1'), stroke: css('surface'), 'stroke-width': 0.75 }, svg));
+      const hl = el('circle', { r: 5, fill: 'none', stroke: css('ink'), 'stroke-width': 1.5, visibility: 'hidden' }, svg);
+      const hit = el('rect', { x: m.l, y: 0, width: W - m.l - m.r, height: H - m.b, fill: 'transparent' }, svg);
+      hit.addEventListener('pointermove', (ev) => {
+        const [px] = localPoint(svg, ev, W); const t = x.invert(px);
+        let best = pr[0]; for (const r of pr) if (Math.abs(r.start - t) < Math.abs(best.start - t)) best = r;
+        hl.setAttribute('cx', x(best.start)); hl.setAttribute('cy', y(best.score)); hl.setAttribute('visibility', 'visible');
+        tip.show(ev, [['w', best.word], ['m', `${fSec(best.start)} · score ${fScore(best.score)}`], ['p', clip(best.prefix, 140)]]);
+      });
+      hit.addEventListener('pointerleave', () => { hl.setAttribute('visibility', 'hidden'); tip.hide(); });
+    });
+  }
+
+  // ---- histogram
+  function drawHist() {
+    const host = $('hist'); host.replaceChildren();
+    const tip = makeTip(host);
+    const edges = Array.from({ length: 21 }, (_, i) => Math.round((-1 + i * 0.1) * 10) / 10);
+    const bins = edges.slice(0, -1).map((x0, i) => ({ x0, x1: edges[i + 1], c: 0 }));
+    WORDS.forEach((w) => { const i = Math.min(19, Math.max(0, Math.floor((w.score + 1) / 0.1 + 1e-9))); bins[i].c++; });
+    const W = Math.max(280, host.clientWidth - 24), H = 220;
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Histogram of ${n} sentiment scores in steps of 0.1` }, host);
+    const maxC = Math.max(...bins.map((b) => b.c)); const yT = niceTicks(0, maxC, 4); const yMax = yT[yT.length - 1] < maxC ? yT[yT.length - 1] + (yT[1] - yT[0]) : yT[yT.length - 1];
+    const m = { t: 8, r: 6, b: 22, l: Math.ceil(textW(svg, String(yMax))) + 10 };
+    const x = scale(-1, 1, m.l, W - m.r), y = scale(0, yMax, H - m.b, m.t);
+    niceTicks(0, yMax, 4).forEach((v) => { el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: css('grid') }, svg); const t = el('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, svg); t.textContent = v; });
+    [-1, -0.5, 0, 0.5, 1].forEach((v) => { const t = el('text', { x: x(v), y: H - 4, 'text-anchor': 'middle' }, svg); t.textContent = fTick(v); });
+    bins.forEach((b) => {
+      const strongBin = b.x1 <= -0.5 + 1e-9 || b.x0 >= 0.5 - 1e-9;
+      const r = el('rect', { x: x(b.x0) + 1, width: Math.max(0, x(b.x1) - x(b.x0) - 2), y: y(b.c), height: y(0) - y(b.c), rx: 2, fill: strongBin ? css('s1') : css('neutral') }, svg);
+      r.addEventListener('pointermove', (ev) => tip.show(ev, [['w', `${b.c} words`], ['m', `score ${fScore(b.x0)} to ${fScore(b.x1)}`]]));
+      r.addEventListener('pointerleave', () => tip.hide());
+    });
+    el('line', { x1: m.l, x2: W - m.r, y1: y(0), y2: y(0), stroke: css('axis') }, svg);
+  }
+
+  // ---- PCA
+  const state = { layer: LAYERS.length - 1, by: 'sentiment' };
+  const sel = $('layer');
+  LAYERS.forEach((l) => { const o = new Option(l.layer === 0 ? '0 (input)' : l.layer === LAYERS.length - 1 ? `${l.layer} (output)` : String(l.layer), l.layer); sel.appendChild(o); });
+  sel.value = String(state.layer);
+  sel.addEventListener('change', () => { state.layer = +sel.value; drawPca(); });
+  document.querySelectorAll('.seg button').forEach((btn) => btn.addEventListener('click', () => {
+    state.by = btn.dataset.by;
+    document.querySelectorAll('.seg button').forEach((o) => o.setAttribute('aria-pressed', String(o === btn)));
+    drawPca();
+  }));
+  const cls = (s) => (s > 0.25 ? 'pos' : s < -0.25 ? 'neg' : 'neu');
+  function drawPca() {
+    const L = state.layer, kx = `l${L}_x`, ky = `l${L}_y`;
+    const colorOf = (r) => state.by === 'speaker' ? css(SERIES[speakers.indexOf(r.speaker) % SERIES.length]) : css({ pos: 's1', neg: 's2', neu: 'neutral' }[cls(r.score)]);
+    const lg = $('pca-legend'); lg.replaceChildren();
+    const items = state.by === 'speaker' ? speakers.map((s, i) => [s, SERIES[i % SERIES.length]])
+      : [['Positive (above +0.25)', 's1'], ['Neutral', 'neutral'], ['Negative (below −0.25)', 's2']];
+    items.forEach(([label, v]) => { const s = document.createElement('span'); const i = document.createElement('i'); i.style.background = css(v); s.append(i, label); lg.appendChild(s); });
+    const lr = LAYERS.find((l) => l.layer === L);
+    $('pca-var').textContent = lr ? `At layer ${L}, the horizontal axis (PC1) holds ${fPct(lr.pc1_share)} of the variation between words and the vertical axis (PC2) holds ${fPct(lr.pc2_share)}.` : '';
+
+    const host = $('pca'); host.replaceChildren();
+    const tip = makeTip(host);
+    const W = Math.max(280, host.clientWidth - 24), H = Math.round(Math.min(460, Math.max(280, W * 0.6)));
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `PCA map of ${n} word activations at layer ${L}, colored by ${state.by}` }, host);
+    const xs = WORDS.map((r) => r[kx]), ys = WORDS.map((r) => r[ky]);
+    const pad = (lo, hi) => { const d = (hi - lo) * 0.04 || 1; return [lo - d, hi + d]; };
+    const [x0, x1] = pad(Math.min(...xs), Math.max(...xs)), [y0, y1] = pad(Math.min(...ys), Math.max(...ys));
+    const m = { t: 8, r: 8, b: 22, l: 8 };
+    const x = scale(x0, x1, m.l, W - m.r), y = scale(y0, y1, H - m.b, m.t);
+    el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'none', stroke: css('grid') }, svg);
+    const tx = el('text', { x: W - m.r, y: H - 4, 'text-anchor': 'end' }, svg); tx.textContent = 'PC1 →';
+    const ty = el('text', { x: m.l + 6, y: m.t + 14 }, svg); ty.textContent = '↑ PC2';
+    const order = WORDS.slice();
+    if (state.by === 'sentiment') order.sort((a, b) => (cls(b.score) === 'neu') - (cls(a.score) === 'neu'));
+    order.forEach((r) => el('circle', { cx: x(r[kx]), cy: y(r[ky]), r: 3.5, fill: colorOf(r), stroke: css('surface'), 'stroke-width': 1, 'fill-opacity': 0.9 }, svg));
+    const hl = el('circle', { r: 6.5, fill: 'none', stroke: css('ink'), 'stroke-width': 1.5, visibility: 'hidden' }, svg);
+    const hit = el('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' }, svg);
+    hit.addEventListener('pointermove', (ev) => {
+      const [px, py] = localPoint(svg, ev, W);
+      let best = null, bd = Infinity;
+      for (const r of WORDS) { const d = Math.hypot(x(r[kx]) - px, y(r[ky]) - py); if (d < bd) { bd = d; best = r; } }
+      if (!best || bd > 24) { hl.setAttribute('visibility', 'hidden'); tip.hide(); return; }
+      hl.setAttribute('cx', x(best[kx])); hl.setAttribute('cy', y(best[ky])); hl.setAttribute('visibility', 'visible');
+      tip.show(ev, [['w', best.word], ['m', `${best.speaker} · ${fSec(best.start)} · score ${fScore(best.score)}`], ['p', clip(best.prefix, 140)]]);
+    });
+    hit.addEventListener('pointerleave', () => { hl.setAttribute('visibility', 'hidden'); tip.hide(); });
+  }
+
+  // ---- extremes table
+  function drawTable() {
+    const tb = $('extremes'); tb.replaceChildren();
+    const sorted = WORDS.slice().sort((a, b) => a.score - b.score);
+    const groups = [['Most negative', sorted.slice(0, 5)], ['Most positive', sorted.slice(-5).reverse()]];
+    for (const [g, rows] of groups) {
+      const gr = document.createElement('tr'); gr.className = 'grp'; const td = document.createElement('td'); td.colSpan = 5; td.textContent = g; gr.appendChild(td); tb.appendChild(gr);
+      for (const r of rows) {
+        const tr = document.createElement('tr');
+        for (const [t, c] of [[r.word, ''], [r.speaker, ''], [fSec(r.start), 'num'], [fScore(r.score), 'num'], [clip(r.prefix, 160), 'pre']]) {
+          const d = document.createElement('td'); if (c) d.className = c; d.textContent = t; tr.appendChild(d);
+        }
+        tb.appendChild(tr);
+      }
+    }
+  }
+
+  function drawAll() { drawTimeline(); drawHist(); drawPca(); }
+  drawAll(); drawTable();
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Can a Speech Model Hear Sentiment? Phase 2 Prototype Report</title>
+<style>
+@page { size: Letter; margin: 22mm 20mm 22mm 20mm; }
+:root { --ink: #16181d; --ink2: #4c5260; --rule: #d9dce3; --accent: #2a78d6; --soft: #f3f5f8; }
+* { box-sizing: border-box; }
+body { font-family: Georgia, "Times New Roman", serif; color: var(--ink); font-size: 10.6pt; line-height: 1.5; margin: 0; }
+h1, h2, h3, .sans { font-family: "Segoe UI", Arial, sans-serif; }
+h1 { font-size: 24pt; line-height: 1.15; margin: 0 0 8pt; font-weight: 600; }
+h2 { font-size: 15pt; margin: 22pt 0 6pt; padding-top: 6pt; border-top: 1px solid var(--rule); font-weight: 600; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14pt 0 4pt; font-weight: 600; break-after: avoid; }
+p { margin: 0 0 7pt; text-align: left; }
+ul, ol { margin: 0 0 8pt 0; padding-left: 18pt; }
+li { margin-bottom: 3pt; }
+.title-page { height: 230mm; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
+.title-page .eyebrow { font-family: "Segoe UI", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; font-size: 9pt; color: var(--accent); margin-bottom: 14pt; }
+.title-page .sub { font-size: 13pt; color: var(--ink2); max-width: 140mm; }
+.title-page .meta { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; color: var(--ink2); line-height: 1.7; }
+.summary { background: var(--soft); border-left: 3px solid var(--accent); padding: 10pt 14pt; margin: 8pt 0 12pt; }
+.summary p:last-child, .note p:last-child { margin-bottom: 0; }
+.note { border: 1px solid var(--rule); padding: 8pt 12pt; margin: 8pt 0 10pt; font-size: 9.8pt; }
+.note b.sans { font-size: 9pt; letter-spacing: .04em; text-transform: uppercase; color: var(--ink2); }
+figure { margin: 10pt 0 12pt; break-inside: avoid; }
+figure img { width: 100%; display: block; }
+figcaption { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.6pt; color: var(--ink2); margin-top: 4pt; line-height: 1.4; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 12pt; font-family: "Segoe UI", Arial, sans-serif; font-size: 8.8pt; break-inside: avoid; }
+th, td { text-align: left; padding: 4pt 8pt 4pt 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--ink2); font-weight: 600; border-bottom: 1.5px solid var(--ink2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 10pt; }
+tr.hl td { background: var(--soft); font-weight: 600; }
+code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9pt; }
+.formula { font-family: Consolas, "Courier New", monospace; font-size: 9.6pt; background: var(--soft); padding: 6pt 10pt; margin: 4pt 0 9pt; }
+.pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; margin: 8pt 0 12pt; font-family: "Segoe UI", Arial, sans-serif; break-inside: avoid; }
+.pipeline div { border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: 6pt 8pt; font-size: 8.6pt; line-height: 1.35; }
+.pipeline b { display: block; font-size: 9.4pt; margin-bottom: 2pt; }
+.status { font-size: 8pt; font-weight: 600; letter-spacing: .03em; }
+.ok { color: #127a3f; } .part { color: #a4660a; } .todo { color: #b03a2e; }
+dl.gloss dt { font-family: "Segoe UI", Arial, sans-serif; font-weight: 600; font-size: 9.6pt; margin-top: 6pt; }
+dl.gloss dd { margin: 1pt 0 0 0; }
+.pb { break-before: page; }
+.toc { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.8; }
+.small { font-size: 9pt; color: var(--ink2); }
+</style>
+</head>
+<body>
+
+<section class="title-page">
+  <div>
+    <div class="eyebrow">Honours thesis · Phase 2 · prototype report</div>
+    <h1>Can a speech model hear sentiment?</h1>
+    <p class="sub">A first end-to-end test of whether the internal activations of a speech-to-text model (OpenAI's Whisper) carry the sentiment of what is being said.</p>
+  </div>
+  <div class="toc">
+    1&nbsp;&nbsp;Summary<br>
+    2&nbsp;&nbsp;Progress since the last meeting (November 10)<br>
+    3&nbsp;&nbsp;Background: sound, speech models and probes<br>
+    4&nbsp;&nbsp;The research question and the four-step plan<br>
+    5&nbsp;&nbsp;The data<br>
+    6&nbsp;&nbsp;Step 1: words and timestamps<br>
+    7&nbsp;&nbsp;Step 2: a sentiment score for every word<br>
+    8&nbsp;&nbsp;Step 3: the model's activations at every word<br>
+    9&nbsp;&nbsp;Step 4: the linear probe<br>
+    10&nbsp;&nbsp;What this does and does not show<br>
+    11&nbsp;Next steps and questions for Dr. Pu<br>
+    A&nbsp;&nbsp;Glossary · B&nbsp;&nbsp;Files and how to reproduce · C&nbsp;&nbsp;Settings
+  </div>
+  <div class="meta">
+    Lukas Fenkam<br>
+    Supervisor: Dr. Ken Pu, Ontario Tech University<br>
+    %%DATE%%
+  </div>
+</section>
+
+<h2 style="border-top:0;margin-top:0">1&nbsp;&nbsp;Summary</h2>
+<div class="summary">
+<p><b>The question.</b> Dr. Pu's hypothesis is that a speech-to-text model, while it turns audio into words, already builds internal signals that carry the <i>sentiment</i> of the speech: whether what is said is positive, negative or neutral. If that is true, a very simple model should be able to read the sentiment straight out of those internal signals.</p>
+<p><b>What was done.</b> I built a pipeline that runs all four steps of his plan on %%N_WORDS%% words from %%N_SPEAKERS%% one-minute audiobook clips (one clip per speaker): it transcribes the audio with timestamps, gives every word a sentiment score, takes Whisper's internal activations at every word, and trains a simple linear model (a "linear probe") to predict the score from the activations. Every prediction is tested on a speaker the probe never saw.</p>
+<p><b>What it found.</b> %%SUMMARY_FINDING%%</p>
+<p><b>What it means.</b> This run tests the pipeline, not the hypothesis. The audio is calmly read audiobook narration with little sentiment in it (average score %%MEAN%%; only %%STRONG%% of words score beyond ±0.5), the sentiment labels come from the words rather than the voice, there are only four speakers, and the labeller is a stand-in for the language model in the plan. The real test needs emotional speech, the chosen language model and many more speakers, as set out in section 11.</p>
+</div>
+
+<h2>2&nbsp;&nbsp;Progress since the last meeting (November 10)</h2>
+<p>At the November 10 meeting, Dr. Pu proposed the research question and the four-step plan described in section 4. At that point Phase 1 (a survey of small audio models, sample tests and an interactive web app) was finished but not yet in the repository, and none of the four steps existed yet beyond a script that printed word timestamps. What has been done since:</p>
+<table>
+  <thead><tr><th style="width:17%">Date</th><th>What was done</th><th style="width:30%">Where</th></tr></thead>
+  <tbody>
+    <tr><td>Nov 13</td><td>Cut the Phase 1 transcription script down to word-timestamp output, the starting point for step 1.</td><td class="mono">Phase1/transcribe.py</td></tr>
+    <tr><td>Nov 16</td><td>Committed all of Phase 1 to the thesis repository. Started a public, dated research log on my website, with posts back to October 20, including the research question and a list of open questions for Phase 2 (dataset, choice of language model, access to activations, audio versus text).</td><td class="mono">GitHub: honours-thesis-work; lukasfenkam.me</td></tr>
+    <tr><td>Nov 23</td><td><b>Steps 1 to 3.</b> Switched transcription from faster-whisper to the Hugging Face version of Whisper so the model's layers can be read. Built a pipeline that, for every word, records its time, a sentiment score (from a stand-in classifier) and the encoder's activations at all 7 layers. Ran it on 4 clips: %%N_WORDS%% words.</td><td class="mono">Phase2/pipeline.py</td></tr>
+    <tr><td>Nov 23</td><td><b>Dataset check.</b> Transcribing the clips answered the first open question: the dataset is calm LibriVox audiobook narration with little sentiment (average score %%MEAN%%).</td><td>Sections 5 and 7</td></tr>
+    <tr><td>Nov 23</td><td><b>Results page.</b> An offline, interactive page with the scores over time, their distribution, a map of the activations per layer and the most extreme words.</td><td class="mono">Phase2/export_for_viz.py → output/results.html</td></tr>
+    <tr><td>Nov 23</td><td><b>Finding:</b> Whisper's encoder activations are dominated by where a word sits in time, which could fake a sentiment signal. Added position controls to step 4.</td><td>Section 8</td></tr>
+    <tr><td>Nov 23</td><td><b>Step 4.</b> Linear probes for every layer, tested on unseen speakers, against shuffled scores and position-only, position-removed and text-only baselines.</td><td class="mono">Phase2/probe.py</td></tr>
+    <tr><td>Nov 23</td><td>This report.</td><td class="mono">Phase2/Phase2_Report.pdf</td></tr>
+  </tbody>
+</table>
+<p>In short: two weeks ago the plan existed only on the board. Now all four steps run end to end, with controls, on a small sample. What is not done yet: the language-model scorer, a dataset with real emotion in it, and a run large enough to test the hypothesis (section 11).</p>
+
+<h2>3&nbsp;&nbsp;Background: sound, speech models and probes</h2>
+<p>This section explains the ideas the rest of the report relies on. Readers who know how speech recognition models work can skip to section 4.</p>
+
+<h3>3.1&nbsp;&nbsp;How a computer sees sound</h3>
+<p>A microphone records sound as a <b>waveform</b>: a long list of numbers giving the air pressure many thousands of times per second (the clips here are recorded at 22,050 numbers per second, and the model uses 16,000). A waveform is hard to read directly, because speech sounds are made of many frequencies at once: low ones from the voice's pitch and higher ones that shape vowels and consonants.</p>
+<p>A <b>spectrogram</b> untangles them. It slices the audio into short overlapping moments and, for each moment, measures how much energy there is at each frequency. The result is a picture: time runs left to right, frequency bottom to top, and brightness shows energy. Vowels show up as stacked horizontal bands; consonants like "s" and "f" show as bright noise high up; pauses are dark. Figure 1 shows the first eight seconds of one of the clips, with the word boundaries that step 1 found.</p>
+<figure>
+  <img src="../output/report/fig_spectrogram.png" alt="Spectrogram of the first 8 seconds of Speaker0026's clip with word boundaries">
+  <figcaption>Figure 1. Spectrogram of the first 8 seconds of the Speaker0026 clip ("Section 0 of Aesop's Fables, a new revised version by Aesop. This LibriVox recording is in the public domain."). White lines mark where Whisper says each word starts. Whisper's transcription has errors here: "Isop" for Aesop and "labor box" for LibriVox.</figcaption>
+</figure>
+
+<h3>3.2&nbsp;&nbsp;What a speech-to-text model does inside</h3>
+<p>The speech-to-text model used here is <b>Whisper</b>, released by OpenAI in 2022. The version used, Whisper-base, has 74 million parameters (adjustable numbers learned during training) and runs on an ordinary laptop. Whisper is an <b>encoder-decoder</b> model:</p>
+<ul>
+  <li>The <b>encoder</b> takes a 30-second spectrogram and turns it into a sequence of <b>1,500 vectors</b>, one for every 20 milliseconds of audio. Each vector is a list of 512 numbers. It does this in 6 stages called <b>layers</b>; each layer takes the previous layer's vectors and transforms them. Together with the encoder's input this gives 7 points (layer 0 to layer 6) at which the vectors can be read.</li>
+  <li>The <b>decoder</b> reads the encoder's vectors and writes the transcript one word-piece at a time, also predicting timestamps.</li>
+</ul>
+<p>The vectors produced inside the model are called <b>hidden states</b> or <b>activations</b>. Nobody designs what each of the 512 numbers means; the model learns whatever internal code helps it transcribe speech. Because it was trained on 680,000 hours of real speech, its activations might also pick up things it was never directly asked about, such as who is speaking, background noise, or the speaker's emotion. Whether sentiment is among them is the question here.</p>
+
+<h3>3.3&nbsp;&nbsp;What a linear probe is</h3>
+<p>A <b>probe</b> is a small model trained to read one property out of another model's activations. A <b>linear</b> probe is the simplest kind: it multiplies each of the 512 numbers by a weight, adds them up, and adds a constant. Geometrically, it draws a single flat boundary (a hyperplane) through the space of activations.</p>
+<p>The probe is kept simple on purpose. A complicated probe could learn to compute sentiment by itself from almost any input. If a <i>linear</i> probe can predict sentiment from the activations, the information must already be laid out plainly inside the model, which is what the hypothesis claims.</p>
+
+<h2>4&nbsp;&nbsp;The research question and the four-step plan</h2>
+<p>Dr. Pu set out the hypothesis and the plan on a research board on November 10, 2026. The hypothesis: <i>some activations of a speech-to-text model can detect the sentiment score directly from audio.</i> The plan has four steps:</p>
+<div class="pipeline">
+  <div><b>Step 1</b>Run speech-to-text on the audio to get every word w<sub>i</sub> and its time t<sub>i</sub>.<br><span class="status ok">Done</span></div>
+  <div><b>Step 2</b>Ask a language model for the sentiment s<sub>i</sub> (from −1 to +1) at each word.<br><span class="status part">Done with a stand-in</span></div>
+  <div><b>Step 3</b>Extract the model's activation z<sub>i</sub> at each word's time t<sub>i</sub>.<br><span class="status ok">Done (encoder)</span></div>
+  <div><b>Step 4</b>Train a simple linear model from z<sub>i</sub> to s<sub>i</sub>. If it works, the hypothesis holds.<br><span class="status ok">Done, first run</span></div>
+</div>
+<p>The result of steps 1 to 3 is a table with one row per word: the word, its time, its sentiment score, and its activation at each layer. Step 4 learns from that table.</p>
+
+<h2>5&nbsp;&nbsp;The data</h2>
+<p>The audio comes from the <b>Speaker Recognition Audio Dataset</b> on Kaggle: 2,511 one-minute WAV clips from 50 speakers (about 4.7 GB). It was built to tell speakers apart, not for sentiment, and on listening and transcribing it turns out to be <b>LibriVox audiobook narration</b>: volunteers reading public-domain books aloud in a calm, even voice. Each clip that starts a book opens with the standard LibriVox introduction ("This is a LibriVox recording. All LibriVox recordings are in the public domain...").</p>
+<p>For this prototype I used the first clip of each of the first four speakers, which is four minutes of audio:</p>
+%%DATA_TABLE%%
+<p>Four clips is enough to make every step run and to see what the data looks like. It is far too few to draw conclusions, which section 10 comes back to.</p>
+
+<h2>6&nbsp;&nbsp;Step 1: words and timestamps</h2>
+<h3>What it does</h3>
+<p>Whisper-base transcribes each clip and reports, for every word, when it starts and ends. Whisper only accepts 30 seconds at a time, so each 60-second clip is cut into two back-to-back 30-second windows and the times are shifted back to the clip's clock. Whisper's word times come from where the decoder "looks" in the audio while writing each word (its cross-attention), so they are estimates, typically accurate to a few hundredths of a second.</p>
+<p>In Phase 1, I transcribed with a library called faster-whisper. It is fast, but it does not give access to the model's internals, which step 3 needs. So this step now uses the Hugging Face <i>transformers</i> version of the same model, which exposes every layer.</p>
+<h3>What came out</h3>
+<p>%%N_WORDS%% words with start and end times. A sample of the table:</p>
+%%STEP1_TABLE%%
+<h3>Limitations</h3>
+<ul>
+  <li><b>Transcription errors.</b> Whisper-base is a small model and makes mistakes, especially on names: "Isop" for Aesop, "labor box" and "Librevox" for LibriVox. The sentiment scorer only sees the transcript, so errors here carry into step 2.</li>
+  <li><b>Cut windows.</b> A word that straddles the 30-second cut can be split or dropped. Overlapping windows would fix this.</li>
+</ul>
+
+<h2>7&nbsp;&nbsp;Step 2: a sentiment score for every word</h2>
+<h3>What it does</h3>
+<p>The plan asks a large language model to say, at each word, how positive or negative the speech is so far, on a scale from −1 to +1. Which language model to use and exactly what it should read are not decided yet (see section 11). So that the rest of the pipeline could be built and tested now, this run uses a <b>stand-in</b>: a small text classifier called RoBERTa-sentiment (from Cardiff NLP, trained on about 124 million tweets), which reads a piece of text and gives three probabilities: negative, neutral and positive.</p>
+<p>At each word, the classifier reads the sentence up to and including that word (a new sentence starts after a full stop, question mark or exclamation mark). The score is</p>
+<div class="formula">score = P(positive) − P(negative)</div>
+<p>which is +1 for certainly positive, −1 for certainly negative, and near 0 for neutral or mixed text. For example, at the word "killed" in "...and thinking to seize the whole treasure at once, he killed" the score is −0.68.</p>
+<h3>What came out</h3>
+<p>The scores average %%MEAN%%, and only %%STRONG%% of words score beyond ±0.5 (figure 2). Most of the narration is neutral, with short swings when the story turns: figure 3 shows the clip from Aesop's Fables, where the score dips below −0.6 at the goose being killed.</p>
+<figure>
+  <img src="../output/report/fig_hist.png" alt="Histogram of sentiment scores">
+  <figcaption>Figure 2. Distribution of the %%N_WORDS%% sentiment scores, in steps of 0.1. Blue bars are words scoring beyond ±0.5.</figcaption>
+</figure>
+<figure>
+  <img src="../output/report/fig_timeline.png" alt="Sentiment score over time for the Aesop clip">
+  <figcaption>Figure 3. Sentiment score at each word over the Speaker0026 clip (Aesop's Fables). The dip at about 34 seconds is the fable "The Goose with the Golden Eggs". The reader's voice does not change there; only the words do.</figcaption>
+</figure>
+<h3>Limitations</h3>
+<ul>
+  <li><b>The labels come from text, not from the voice.</b> The classifier only reads the transcript. A sentence about killing a goose scores negative even when it is read in a perfectly calm voice. So in this setup "sentiment" means what the words say, not how they are said. Section 10 explains why this matters for step 4.</li>
+  <li><b>Little sentiment in the data.</b> With most scores near zero, there is little for a probe to learn from.</li>
+  <li><b>Stand-in model.</b> A tweet classifier is not the language model in the plan, and its scores on 19th-century prose are rough.</li>
+</ul>
+
+<h2>8&nbsp;&nbsp;Step 3: the model's activations at every word</h2>
+<h3>What it does</h3>
+<p>For each 30-second window, the encoder's activations are recorded at all 7 points (the input and the output of each of its 6 layers): 1,500 vectors of 512 numbers per layer. A word spans several 20-millisecond frames (a word lasting 0.3 seconds covers 15), so the word's activation is the <b>average of the frames inside it</b>. Each word ends up with 7 vectors of 512 numbers, one per layer.</p>
+<p>I used the <b>encoder</b> because its activations come only from the audio. Dr. Pu's diagram points at the transformer blocks between the encoder and the output words, which could mean the decoder; section 11 lists this as a question.</p>
+<h3>A look at the activations</h3>
+<p>512 numbers per word cannot be plotted directly. <b>Principal component analysis (PCA)</b> finds the two directions along which the words' activations differ the most and flattens every word onto them, so each word becomes a dot on a page. Words with similar activations land close together.</p>
+<figure>
+  <img src="../output/report/fig_pca.png" alt="PCA of layer 6 activations coloured by sentiment and by speaker">
+  <figcaption>Figure 4. Every word's activation at the last encoder layer (layer 6), flattened with PCA. Left: coloured by sentiment score. Right: coloured by speaker. Neither sentiment nor speaker forms its own group.</figcaption>
+</figure>
+<p>Two things stand out in figure 4. Positive and negative words do not separate, and neither do the four speakers. Instead the dots form one long, continuous curve. That curve turns out to be <b>position in time</b>: at every layer, one of the first two PCA directions follows where the word sits inside its 30-second window almost exactly.</p>
+%%PCA_POS_TABLE%%
+<p>This makes sense: Whisper's encoder adds a fixed "position signal" to every frame so that it knows the order of the sounds, and that signal is the largest single thing in its activations. It matters for step 4, because position could stand in for sentiment: every clip opens with the same LibriVox introduction at the same time, so a probe could learn "early in the clip means a certain score" without hearing anything about sentiment. Step 4 controls for this.</p>
+
+<h2>9&nbsp;&nbsp;Step 4: the linear probe</h2>
+<h3>What it does</h3>
+<p>For each of the 7 layers, a linear probe is trained to predict a word's sentiment score from its 512-number activation. The details, each chosen to keep the test honest:</p>
+<ul>
+  <li><b>Ridge regression.</b> The probe is a linear model with a penalty that keeps its weights small (ridge regression). With 512 inputs and only about 400 training words, an unpenalised model would simply memorise the training words. The strength of the penalty is chosen automatically from a range of 13 values. The 512 inputs are first rescaled to a common scale.</li>
+  <li><b>Tested on unseen speakers.</b> The probe is trained on three speakers and tested on the fourth, four times over, so every word's prediction comes from a probe that never heard that speaker or that text. This is called <b>leave-one-speaker-out</b> testing. Without it, neighbouring words (which share most of their sentence and so have almost the same score) would leak between training and testing.</li>
+  <li><b>Measured by correlation.</b> The main measure is the correlation <i>r</i> between predicted and true scores over all %%N_WORDS%% held-out predictions: 1 is perfect, 0 is no relationship. R² is also reported: the share of the score's variation the probe explains. R² below 0 means the probe does worse than always guessing the average score.</li>
+</ul>
+<p>The probe's result is only meaningful next to comparisons that show what "no real signal" and "a trivial signal" look like:</p>
+<ul>
+  <li><b>Shuffled scores</b> (%%N_PERM%% times per layer). The scores are randomly reassigned to words and the whole test is rerun. This shows how high <i>r</i> can get by chance with this little data. The <b>p-value</b> is the share of shuffled runs that did at least as well as the real probe; below 0.05 is the usual bar for "unlikely to be chance".</li>
+  <li><b>Position only.</b> A model that sees only where the word is (its time in the 30-second window and in the clip) and nothing about the audio.</li>
+  <li><b>Audio with position removed.</b> The same probe after subtracting from the activations everything that position can explain, so any remaining signal cannot be position.</li>
+  <li><b>Text only.</b> A model that sees only the words of the sentence so far (as word counts, TF-IDF) and no audio. Since the labels came from the text, this is the comparison an audio probe would be expected to lose to: it shows how predictable the scores are from words alone, across speakers.</li>
+</ul>
+<h3>Results</h3>
+%%PROBE_TABLE%%
+<figure>
+  <img src="../output/probe_layers.png" alt="Probe correlation by layer with baselines">
+  <figcaption>Figure 5. Correlation between predicted and true sentiment on held-out speakers, for each encoder layer. The top edge of the grey area is the 95th percentile of the shuffled-score runs at each layer; a result inside the grey area is indistinguishable from chance. Dashed and dotted lines are the text-only and position-only baselines.</figcaption>
+</figure>
+%%PROBE_TEXT%%
+
+<h2>10&nbsp;&nbsp;What this does and does not show</h2>
+<p><b>What it shows.</b> The four-step pipeline from Dr. Pu's plan runs end to end, and it produces a clean table of (word, time, score, activation) that a probe can be trained on. The testing setup (unseen speakers, shuffled scores, position and text baselines) is in place, so the same code can test the hypothesis properly once the data and the scorer are right.</p>
+<p><b>What it does not show.</b> This run cannot confirm or reject the hypothesis, for four reasons:</p>
+<ol>
+  <li><b>Too little data.</b> 4 speakers and %%N_WORDS%% words, and neighbouring words are not independent (they share a sentence and almost the same score), so the real amount of independent evidence is much smaller than %%N_WORDS%%.</li>
+  <li><b>Almost no sentiment.</b> Calm audiobook narration, with %%STRONG%% of words beyond ±0.5. A probe cannot learn what is barely there.</li>
+  <li><b>The labels measure the words, not the voice.</b> The scores come from a text classifier reading the transcript. If a probe on audio activations did predict them, the most likely reason would be that the model has partly recognised the words, not that it hears emotion in the voice. To test the hypothesis as stated, either the speech itself has to carry emotion (actors reading with feeling), or the audio probe has to beat the text-only probe, showing it knows something the words do not.</li>
+  <li><b>Position is a strong confound.</b> Whisper's activations are dominated by time position, and the clips share a fixed structure (introduction first). Any future result must be checked against position, as done here.</li>
+</ol>
+
+<h2>11&nbsp;&nbsp;Next steps and questions for Dr. Pu</h2>
+<h3>Questions</h3>
+<ol>
+  <li><b>Encoder or decoder?</b> Should the activations come from the encoder (audio only, used here) or the decoder (which also sees the words it has written)? Decoder activations could predict sentiment from the words alone.</li>
+  <li><b>Which language model, and what window?</b> Which model should score sentiment, and should it read the whole sentence so far or a fixed window of the last few words? The prompt and model version need to be fixed so the scores are reproducible.</li>
+  <li><b>Which dataset?</b> Switch to emotional speech, where actors say sentences with a given emotion: RAVDESS (24 actors), CREMA-D (91 actors, 7,442 clips) or IEMOCAP (about 12 hours of acted conversations). In CREMA-D and RAVDESS the same sentence is spoken with different emotions, which separates the voice from the words.</li>
+  <li><b>Compute.</b> Four minutes of audio took about 7 minutes on this laptop's CPU. A few hundred clips needs the V100 machine or Colab.</li>
+</ol>
+<h3>Plan for the next week</h3>
+<ol>
+  <li>Settle the dataset and the sentiment language model, with a fixed prompt.</li>
+  <li>Replace the stand-in scorer; use overlapping windows so no words are lost at the 30-second cut.</li>
+  <li>Run steps 1 to 3 on a few hundred clips on GPU, saving activations so the model runs once.</li>
+  <li>Rerun step 4 with the same baselines and add a second label: the emotion the actor was asked to express, which comes from the voice, not the words.</li>
+  <li>Plot probe accuracy by layer against the baselines: the first real result.</li>
+</ol>
+
+<h2 class="pb">Appendix A&nbsp;&nbsp;Glossary</h2>
+<dl class="gloss">
+  <dt>Activation (hidden state)</dt><dd>The list of numbers a neural network produces inside itself at some layer. Here, 512 numbers per 20 ms of audio.</dd>
+  <dt>Correlation (r)</dt><dd>How closely two lists of numbers rise and fall together, from −1 to +1. 0 means no linear relationship.</dd>
+  <dt>Cross-validation, leave-one-speaker-out</dt><dd>Testing a model on data it was not trained on. Here: train on three speakers, test on the fourth, rotate.</dd>
+  <dt>Encoder / decoder</dt><dd>The two halves of Whisper. The encoder turns the spectrogram into activations; the decoder turns those into text.</dd>
+  <dt>Frame</dt><dd>One 20-millisecond step of Whisper's encoder output. A 30-second window has 1,500.</dd>
+  <dt>Layer</dt><dd>One stage of transformation inside the model. Whisper-base's encoder has 6.</dd>
+  <dt>Linear probe</dt><dd>A weighted sum of a model's activations, trained to predict some property. Equivalent to one flat boundary (hyperplane) through activation space.</dd>
+  <dt>p-value (permutation test)</dt><dd>The share of runs with randomly shuffled labels that did at least as well as the real one. Small values mean the result is unlikely to be chance.</dd>
+  <dt>PCA (principal component analysis)</dt><dd>A way to flatten many numbers into a few by keeping the directions along which the data varies most.</dd>
+  <dt>R²</dt><dd>The share of the variation in the scores that a model explains. 1 is perfect, 0 is no better than guessing the average, below 0 is worse.</dd>
+  <dt>Ridge regression</dt><dd>Linear regression with a penalty on large weights, which stops it memorising when there are many inputs.</dd>
+  <dt>Sentiment score</dt><dd>Here, P(positive) − P(negative) from a text classifier reading the sentence so far; from −1 to +1.</dd>
+  <dt>Spectrogram</dt><dd>A picture of sound: time across, frequency up, brightness for energy.</dd>
+  <dt>TF-IDF</dt><dd>A way to turn text into numbers by counting words, giving less weight to very common words.</dd>
+  <dt>Whisper</dt><dd>OpenAI's speech-to-text model (2022). Whisper-base has 74 million parameters.</dd>
+</dl>
+
+<h2>Appendix B&nbsp;&nbsp;Files and how to reproduce</h2>
+<p>All code is in the <span class="mono">Phase2</span> folder of the thesis repository. From the <span class="mono">Thesis</span> folder:</p>
+<table>
+  <thead><tr><th>Command</th><th>What it does</th><th>Writes</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">python Phase2/pipeline.py</td><td>Steps 1 to 3 on 4 clips</td><td class="mono">output/words.csv, activations.npy, transcripts.txt, meta.json</td></tr>
+    <tr><td class="mono">python Phase2/probe.py</td><td>Step 4 with all baselines</td><td class="mono">output/probe_results.json, probe_layers.png</td></tr>
+    <tr><td class="mono">python Phase2/export_for_viz.py</td><td>Interactive results page</td><td class="mono">output/results.html</td></tr>
+    <tr><td class="mono">python Phase2/report_figures.py</td><td>Figures 1 to 4 of this report</td><td class="mono">output/report/*.png</td></tr>
+    <tr><td class="mono">python Phase2/report/build_report.py</td><td>This PDF</td><td class="mono">Phase2/Phase2_Report.pdf</td></tr>
+  </tbody>
+</table>
+<p class="small">Software: Python 3.13, PyTorch %%TORCH%% (CPU), transformers %%TRANSFORMERS%%, scikit-learn %%SKLEARN%%. Models: openai/whisper-base; cardiffnlp/twitter-roberta-base-sentiment-latest.</p>
+
+<h2>Appendix C&nbsp;&nbsp;Settings</h2>
+<table>
+  <tbody>
+    <tr><td>Audio</td><td>Resampled from 22,050 Hz to 16,000 Hz, mono; split into 30 s windows without overlap</td></tr>
+    <tr><td>Transcription</td><td>Whisper-base, English, word timestamps from cross-attention alignment</td></tr>
+    <tr><td>Sentiment</td><td>Sentence so far (reset after . ! ?), truncated to 128 tokens; score = P(pos) − P(neg)</td></tr>
+    <tr><td>Activations</td><td>Encoder hidden states, layers 0 to 6, 512 dimensions; mean over the 20 ms frames inside each word</td></tr>
+    <tr><td>Probe</td><td>Standardise, then RidgeCV with 13 penalties from 0.1 to 100,000; leave-one-speaker-out; pooled held-out predictions</td></tr>
+    <tr><td>Shuffle test</td><td>%%N_PERM%% shuffles per layer, random seed 0</td></tr>
+    <tr><td>Position features</td><td>Cubic splines (10 knots) of time-in-window and time-in-clip, plus a constant</td></tr>
+    <tr><td>Text baseline</td><td>TF-IDF of the sentence so far, then RidgeCV, same speaker split</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

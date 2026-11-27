@@ -5,3 +5,6 @@ archive.zip
 Phase2b/data/
 Phase2b/output/activations.npy
 Phase2b/output/_chunks/
+
+# private notes (server access details)
+nvidia card access notes.txt
