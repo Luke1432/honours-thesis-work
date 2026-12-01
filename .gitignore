@@ -4,7 +4,12 @@ archive.zip
 
 Phase2b/data/
 Phase2b/output/activations.npy
+# per-model activations: 0.3 to 1.3 GB each, over GitHub's 100 MB limit; rebuilt by pipeline.py
+Phase2b/output/activations_*whisper-*.npy
 Phase2b/output/_chunks/
 
 # private notes (server access details)
 nvidia card access notes.txt
+
+# Python bytecode
+__pycache__/

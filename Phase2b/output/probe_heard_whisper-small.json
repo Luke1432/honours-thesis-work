@@ -1,0 +1,249 @@
+{
+  "n_clips_total": 7442,
+  "n_clips_used": 6798,
+  "n_ties_dropped": 644,
+  "n_actors": 91,
+  "n_permutations": 0,
+  "chance_emotion_bal_acc": 0.1667,
+  "heard_emotion_counts": {
+    "anger": 986,
+    "disgust": 547,
+    "fear": 645,
+    "happy": 353,
+    "neutral": 3897,
+    "sad": 370
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "heard_emotion_bal_acc": 0.3401,
+      "heard_emotion_bal_acc_sd": 0.0113,
+      "heard_valence_r": 0.4627,
+      "heard_valence_r_sd": 0.0254,
+      "acted_emotion_bal_acc": 0.5689,
+      "acted_emotion_bal_acc_sd": 0.0217,
+      "acted_valence_r": 0.4737
+    },
+    {
+      "layer": 1,
+      "heard_emotion_bal_acc": 0.3848,
+      "heard_emotion_bal_acc_sd": 0.0098,
+      "heard_valence_r": 0.5117,
+      "heard_valence_r_sd": 0.0253,
+      "acted_emotion_bal_acc": 0.6329,
+      "acted_emotion_bal_acc_sd": 0.0155,
+      "acted_valence_r": 0.5685
+    },
+    {
+      "layer": 2,
+      "heard_emotion_bal_acc": 0.4105,
+      "heard_emotion_bal_acc_sd": 0.012,
+      "heard_valence_r": 0.5521,
+      "heard_valence_r_sd": 0.0183,
+      "acted_emotion_bal_acc": 0.6646,
+      "acted_emotion_bal_acc_sd": 0.0274,
+      "acted_valence_r": 0.6184
+    },
+    {
+      "layer": 3,
+      "heard_emotion_bal_acc": 0.4351,
+      "heard_emotion_bal_acc_sd": 0.0206,
+      "heard_valence_r": 0.5851,
+      "heard_valence_r_sd": 0.0143,
+      "acted_emotion_bal_acc": 0.6965,
+      "acted_emotion_bal_acc_sd": 0.0223,
+      "acted_valence_r": 0.6564
+    },
+    {
+      "layer": 4,
+      "heard_emotion_bal_acc": 0.4606,
+      "heard_emotion_bal_acc_sd": 0.0318,
+      "heard_valence_r": 0.6079,
+      "heard_valence_r_sd": 0.0171,
+      "acted_emotion_bal_acc": 0.7284,
+      "acted_emotion_bal_acc_sd": 0.0188,
+      "acted_valence_r": 0.6912
+    },
+    {
+      "layer": 5,
+      "heard_emotion_bal_acc": 0.466,
+      "heard_emotion_bal_acc_sd": 0.022,
+      "heard_valence_r": 0.6227,
+      "heard_valence_r_sd": 0.0224,
+      "acted_emotion_bal_acc": 0.7478,
+      "acted_emotion_bal_acc_sd": 0.0215,
+      "acted_valence_r": 0.7096
+    },
+    {
+      "layer": 6,
+      "heard_emotion_bal_acc": 0.4752,
+      "heard_emotion_bal_acc_sd": 0.0185,
+      "heard_valence_r": 0.642,
+      "heard_valence_r_sd": 0.0195,
+      "acted_emotion_bal_acc": 0.7575,
+      "acted_emotion_bal_acc_sd": 0.0196,
+      "acted_valence_r": 0.7239
+    },
+    {
+      "layer": 7,
+      "heard_emotion_bal_acc": 0.4967,
+      "heard_emotion_bal_acc_sd": 0.0261,
+      "heard_valence_r": 0.6501,
+      "heard_valence_r_sd": 0.0161,
+      "acted_emotion_bal_acc": 0.7637,
+      "acted_emotion_bal_acc_sd": 0.0196,
+      "acted_valence_r": 0.7339
+    },
+    {
+      "layer": 8,
+      "heard_emotion_bal_acc": 0.4911,
+      "heard_emotion_bal_acc_sd": 0.0314,
+      "heard_valence_r": 0.6532,
+      "heard_valence_r_sd": 0.0159,
+      "acted_emotion_bal_acc": 0.762,
+      "acted_emotion_bal_acc_sd": 0.0198,
+      "acted_valence_r": 0.731
+    },
+    {
+      "layer": 9,
+      "heard_emotion_bal_acc": 0.4942,
+      "heard_emotion_bal_acc_sd": 0.026,
+      "heard_valence_r": 0.6517,
+      "heard_valence_r_sd": 0.0125,
+      "acted_emotion_bal_acc": 0.7575,
+      "acted_emotion_bal_acc_sd": 0.0182,
+      "acted_valence_r": 0.7272
+    },
+    {
+      "layer": 10,
+      "heard_emotion_bal_acc": 0.4873,
+      "heard_emotion_bal_acc_sd": 0.0251,
+      "heard_valence_r": 0.6479,
+      "heard_valence_r_sd": 0.0109,
+      "acted_emotion_bal_acc": 0.7513,
+      "acted_emotion_bal_acc_sd": 0.0208,
+      "acted_valence_r": 0.7226
+    },
+    {
+      "layer": 11,
+      "heard_emotion_bal_acc": 0.4774,
+      "heard_emotion_bal_acc_sd": 0.032,
+      "heard_valence_r": 0.6457,
+      "heard_valence_r_sd": 0.0123,
+      "acted_emotion_bal_acc": 0.7458,
+      "acted_emotion_bal_acc_sd": 0.0239,
+      "acted_valence_r": 0.7191
+    },
+    {
+      "layer": 12,
+      "heard_emotion_bal_acc": 0.4815,
+      "heard_emotion_bal_acc_sd": 0.0254,
+      "heard_valence_r": 0.6408,
+      "heard_valence_r_sd": 0.0152,
+      "acted_emotion_bal_acc": 0.7439,
+      "acted_emotion_bal_acc_sd": 0.0247,
+      "acted_valence_r": 0.7122
+    }
+  ],
+  "best_heard_layer": 7,
+  "text_baseline_heard": {
+    "emotion_bal_acc": 0.1667,
+    "emotion_bal_acc_sd": 0.0,
+    "valence_r": 0.1215,
+    "valence_r_sd": 0.0088,
+    "valence_R2": 0.0102
+  },
+  "acoustic13_baseline_heard": {
+    "emotion_bal_acc": 0.2777,
+    "emotion_bal_acc_sd": 0.0079,
+    "valence_r": 0.4172,
+    "valence_r_sd": 0.0357,
+    "valence_R2": 0.1705
+  },
+  "egemaps_baseline_heard": {
+    "emotion_bal_acc": 0.3118,
+    "emotion_bal_acc_sd": 0.0105,
+    "valence_r": 0.3533,
+    "valence_r_sd": 0.0822,
+    "valence_R2": 0.0252
+  },
+  "disagreements": {
+    "note": "held-out predictions at Whisper layer 7",
+    "heard_neutral_share_of_disagreements": 0.7724,
+    "all_disagreements": {
+      "n_clips": 3699,
+      "share_of_clips": 0.5441,
+      "which": "heard != acted",
+      "whisper_acted_probe": {
+        "acted": 0.654,
+        "heard": 0.129,
+        "neither": 0.2171
+      },
+      "whisper_heard_probe": {
+        "acted": 0.0876,
+        "heard": 0.7726,
+        "neither": 0.1398
+      },
+      "acoustic13_acted_probe": {
+        "acted": 0.4115,
+        "heard": 0.1519,
+        "neither": 0.4366
+      },
+      "acoustic13_heard_probe": {
+        "acted": 0.0392,
+        "heard": 0.7694,
+        "neither": 0.1914
+      },
+      "egemaps_acted_probe": {
+        "acted": 0.4023,
+        "heard": 0.1946,
+        "neither": 0.4031
+      },
+      "egemaps_heard_probe": {
+        "acted": 0.0438,
+        "heard": 0.7683,
+        "neither": 0.1879
+      }
+    },
+    "emotion_swaps": {
+      "n_clips": 842,
+      "share_of_clips": 0.1239,
+      "which": "heard != acted and heard != neutral",
+      "whisper_acted_probe": {
+        "acted": 0.6485,
+        "heard": 0.2162,
+        "neither": 0.1354
+      },
+      "whisper_heard_probe": {
+        "acted": 0.2447,
+        "heard": 0.2055,
+        "neither": 0.5499
+      },
+      "acoustic13_acted_probe": {
+        "acted": 0.3492,
+        "heard": 0.2767,
+        "neither": 0.3741
+      },
+      "acoustic13_heard_probe": {
+        "acted": 0.1247,
+        "heard": 0.0998,
+        "neither": 0.7755
+      },
+      "egemaps_acted_probe": {
+        "acted": 0.3729,
+        "heard": 0.285,
+        "neither": 0.342
+      },
+      "egemaps_heard_probe": {
+        "acted": 0.1306,
+        "heard": 0.1223,
+        "neither": 0.747
+      }
+    }
+  },
+  "heard_probe_split": {
+    "heard_probe_on_agreeing_clips": 0.5747,
+    "heard_probe_on_disagreeing_clips": 0.289
+  },
+  "method": "same as probe.py: StandardScaler + RidgeClassifierCV / RidgeCV; GroupKFold(5) by actor; metrics averaged over folds; tie votes dropped"
+}

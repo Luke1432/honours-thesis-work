@@ -1,0 +1,42 @@
+{
+  "dataset": "CREMA-D (github.com/CheyneyComputerScience/CREMA-D), ODbL",
+  "encoder": "openai/whisper-small",
+  "activation": "mean of encoder frames covering the clip's real audio (padding excluded), layers 0-12",
+  "activations_shape": [
+    60,
+    13,
+    768
+  ],
+  "labels": {
+    "emotion": "acted (intended) emotion from the filename",
+    "valence": {
+      "happy": 1.0,
+      "neutral": 0.0,
+      "anger": -1.0,
+      "disgust": -1.0,
+      "fear": -1.0,
+      "sad": -1.0
+    },
+    "voice_vote": "majority emotion from crowd raters who heard the audio only ('tie' = no single winner)",
+    "text_score": "cardiffnlp/twitter-roberta-base-sentiment-latest, P(pos) - P(neg) of the sentence"
+  },
+  "text_scores": {
+    "It's eleven o'clock.": 0.09230848401784897,
+    "That is exactly what happened.": -0.44169872999191284,
+    "I'm on my way to the meeting.": 0.1497732698917389,
+    "I wonder what this is about.": -0.055548522621393204,
+    "The airplane is almost full.": 0.0033709555864334106,
+    "Maybe tomorrow it will be cold.": -0.26395201683044434,
+    "I would like a new alarm clock.": 0.13837206363677979,
+    "I think I have a doctor's appointment.": 0.10359521955251694,
+    "Don't forget a jacket.": 0.42726022005081177,
+    "I think I've seen this before.": 0.06626172363758087,
+    "The surface is slick.": 0.028643786907196045,
+    "We'll stop in a couple of minutes.": 0.07076507061719894
+  },
+  "skipped_clips": [],
+  "clip_length_limits_s": [
+    0.5,
+    10.0
+  ]
+}

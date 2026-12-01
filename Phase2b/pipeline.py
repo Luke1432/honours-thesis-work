@@ -22,15 +22,20 @@ Output (Phase2b/output/):
   clips.csv          one row per clip: file, actor, sentence, emotion, intensity,
                      valence, voice_vote (what listeners heard, audio only),
                      duration, text_score, ac_* acoustic features
-  activations.npy    float32 (n_clips, 7, 512): mean of Whisper-base encoder frames
-                     over the clip, layers 0 (input) to 6; row i = row i of clips.csv
+  activations.npy    float32 (n_clips, n_layers + 1, width): mean of the Whisper encoder
+                     frames over the clip, layer 0 (input) to the last; row i = row i of
+                     clips.csv. Whisper-base gives (n_clips, 7, 512), large-v3 (n_clips, 33, 1280)
   meta.json          models, settings, skipped clips
+  Models other than whisper-base add their name to each file: clips_whisper-medium.csv, ...
 
 Usage (from the Thesis folder):
   python Phase2b/download_cremad.py
   python Phase2b/pipeline.py               # all 7,442 clips, resumable
   python Phase2b/pipeline.py --limit 60    # quick test on 60 clips
   python Phase2b/pipeline.py --partial     # use only the chunks a stopped run saved
+  python Phase2b/pipeline.py --model openai/whisper-large-v3   # other model: files tagged _whisper-large-v3
+
+Uses a CUDA GPU when one is visible (pick a card with CUDA_VISIBLE_DEVICES), else the CPU.
 """
 
 import argparse
@@ -173,13 +178,13 @@ def acoustic_features(x: np.ndarray) -> dict:
 @torch.no_grad()
 def encoder_means(fe, enc, clips: list[np.ndarray]) -> np.ndarray:
     """Mean encoder state over each clip's real frames: (batch, n_layers + 1, dim)."""
-    feats = fe(clips, sampling_rate=SR, return_tensors="pt").input_features
+    feats = fe(clips, sampling_rate=SR, return_tensors="pt").input_features.to(enc.device)
     hs = torch.stack(enc(feats, output_hidden_states=True).hidden_states, dim=1)  # (B, L, 1500, D)
     out = []
     for b, x in enumerate(clips):
         n = min(max(math.ceil(len(x) / SR / FRAME_S), 1), N_FRAMES)
         out.append(hs[b, :, :n].mean(dim=1))
-    return torch.stack(out).float().numpy()
+    return torch.stack(out).float().cpu().numpy()
 
 
 @torch.no_grad()
@@ -210,13 +215,19 @@ def main():
     if df.empty:
         raise SystemExit(f"No clips in {DATA / 'AudioWAV'}; run Phase2b/download_cremad.py first")
     OUT.mkdir(parents=True, exist_ok=True)
-    tag = f"limit{args.limit}" if args.limit else "all"
+    # whisper-base keeps its original, untagged file names so earlier chunks still resume
+    mtag = "" if args.model == "openai/whisper-base" else "_" + args.model.split("/")[-1]
+    tag = (f"limit{args.limit}" if args.limit else "all") + mtag
     chunk_dir = OUT / "_chunks" / tag
     chunk_dir.mkdir(parents=True, exist_ok=True)
 
     print(f"{len(df)} clips, {df['actor'].nunique()} actors")
     fe = WhisperFeatureExtractor.from_pretrained(args.model)
-    enc = WhisperModel.from_pretrained(args.model).get_encoder().eval()
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    # .float(): large-v3's weights are stored in half precision, but the input features are float32
+    enc =WhisperModel.from_pretrained(args.model).get_encoder().float().eval().to(device)
+    n_hidden, dim = enc.config.encoder_layers + 1, enc.config.d_model
+    print(f"{args.model} on {device}" + (f" ({torch.cuda.get_device_name(0)})" if device == "cuda" else ""))
     t0 = time.time()
 
     for c0 in range(0, len(df), args.chunk):
@@ -237,7 +248,7 @@ def main():
                     feats.append(acoustic_features(x))
             if batch:
                 acts.append(encoder_means(fe, enc, batch))
-        np.savez(path, acts=np.concatenate(acts) if acts else np.zeros((0, 7, 512), np.float32),
+        np.savez(path, acts=np.concatenate(acts) if acts else np.zeros((0, n_hidden, dim), np.float32),
                  keep=np.array(keep), feats=json.dumps(feats))
         done = min(c0 + args.chunk, len(df))
         el = time.time() - t0
@@ -268,13 +279,13 @@ def main():
     scores = text_scores(list(SENTENCES.values()))
     df.insert(df.columns.get_loc("sentence_text") + 1, "text_score", df["sentence_text"].map(scores).round(4))
 
-    suffix = (f"_limit{args.limit}" if args.limit else "") + ("_partial" if args.partial else "")
+    suffix = (f"_limit{args.limit}" if args.limit else "") + mtag + ("_partial" if args.partial else "")
     df.to_csv(OUT / f"clips{suffix}.csv", index=False, encoding="utf-8")
     np.save(OUT / f"activations{suffix}.npy", A)
     (OUT / f"meta{suffix}.json").write_text(json.dumps({
         "dataset": "CREMA-D (github.com/CheyneyComputerScience/CREMA-D), ODbL",
         "encoder": args.model,
-        "activation": "mean of encoder frames covering the clip's real audio (padding excluded), layers 0-6",
+        "activation": f"mean of encoder frames covering the clip's real audio (padding excluded), layers 0-{n_hidden - 1}",
         "activations_shape": list(A.shape),
         "labels": {"emotion": "acted (intended) emotion from the filename",
                    "valence": VALENCE,

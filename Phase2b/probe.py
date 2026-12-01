@@ -73,6 +73,14 @@ def prep_acoustic(Z_tr, Z_te):
     return f(Z_tr), f(Z_te)
 
 
+def layer_axis(ax, Ls, suffix):
+    """Label a layer axis with the model's name (from meta{suffix}.json); thin the ticks for deep models."""
+    meta = OUT / f"meta{suffix}.json"
+    model = json.loads(meta.read_text())["encoder"].split("/")[-1] if meta.exists() else "Whisper"
+    ax.set_xticks(Ls[::max(1, len(Ls) // 12)])
+    ax.set_xlabel(f"{model} encoder layer (0 = input, {Ls[-1]} = output)")
+
+
 def run_cv(X, y_emo, y_val, folds, residual_on=None):
     """Fit both probes on each fold. Returns per-fold metrics and pooled predictions."""
     pred_emo = np.empty(len(y_emo), dtype=object)
@@ -229,8 +237,7 @@ def main():
         ax.axhline(text[key], color="#eda100", lw=2, ls=":", label="Text baseline")
         ax.axhline(chance, color="#898781", lw=0.8)
         ax.set_title(title, fontsize=10)
-        ax.set_xlabel("Whisper-base encoder layer (0 = input, 6 = output)")
-        ax.set_xticks(Ls)
+        layer_axis(ax, Ls, args.suffix)
         ax.spines[["top", "right"]].set_visible(False)
     axes[0].set_ylim(0, 1)
     axes[1].set_ylim(-0.1, 1)

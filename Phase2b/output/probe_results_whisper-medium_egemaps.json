@@ -1,0 +1,741 @@
+{
+  "n_clips": 7442,
+  "n_actors": 91,
+  "n_permutations": 0,
+  "chance_emotion_bal_acc": 0.1667,
+  "layers": [
+    {
+      "emotion_bal_acc": 0.5724,
+      "emotion_bal_acc_sd": 0.0339,
+      "valence_r": 0.4987,
+      "valence_r_sd": 0.009,
+      "valence_R2": 0.2228,
+      "layer": 0
+    },
+    {
+      "emotion_bal_acc": 0.627,
+      "emotion_bal_acc_sd": 0.0348,
+      "valence_r": 0.5707,
+      "valence_r_sd": 0.0112,
+      "valence_R2": 0.3015,
+      "layer": 1
+    },
+    {
+      "emotion_bal_acc": 0.65,
+      "emotion_bal_acc_sd": 0.0318,
+      "valence_r": 0.5952,
+      "valence_r_sd": 0.0154,
+      "valence_R2": 0.3347,
+      "layer": 2
+    },
+    {
+      "emotion_bal_acc": 0.6683,
+      "emotion_bal_acc_sd": 0.0279,
+      "valence_r": 0.6333,
+      "valence_r_sd": 0.0193,
+      "valence_R2": 0.3917,
+      "layer": 3
+    },
+    {
+      "emotion_bal_acc": 0.691,
+      "emotion_bal_acc_sd": 0.0327,
+      "valence_r": 0.6559,
+      "valence_r_sd": 0.0162,
+      "valence_R2": 0.4194,
+      "layer": 4
+    },
+    {
+      "emotion_bal_acc": 0.7053,
+      "emotion_bal_acc_sd": 0.0335,
+      "valence_r": 0.6676,
+      "valence_r_sd": 0.0218,
+      "valence_R2": 0.4341,
+      "layer": 5
+    },
+    {
+      "emotion_bal_acc": 0.7202,
+      "emotion_bal_acc_sd": 0.0294,
+      "valence_r": 0.6819,
+      "valence_r_sd": 0.0178,
+      "valence_R2": 0.4559,
+      "layer": 6
+    },
+    {
+      "emotion_bal_acc": 0.7394,
+      "emotion_bal_acc_sd": 0.0271,
+      "valence_r": 0.7031,
+      "valence_r_sd": 0.0198,
+      "valence_R2": 0.4903,
+      "layer": 7
+    },
+    {
+      "emotion_bal_acc": 0.7466,
+      "emotion_bal_acc_sd": 0.0226,
+      "valence_r": 0.719,
+      "valence_r_sd": 0.0217,
+      "valence_R2": 0.5136,
+      "layer": 8
+    },
+    {
+      "emotion_bal_acc": 0.7603,
+      "emotion_bal_acc_sd": 0.0272,
+      "valence_r": 0.7301,
+      "valence_r_sd": 0.0203,
+      "valence_R2": 0.5305,
+      "layer": 9
+    },
+    {
+      "emotion_bal_acc": 0.7641,
+      "emotion_bal_acc_sd": 0.0268,
+      "valence_r": 0.7367,
+      "valence_r_sd": 0.0225,
+      "valence_R2": 0.5402,
+      "layer": 10
+    },
+    {
+      "emotion_bal_acc": 0.7737,
+      "emotion_bal_acc_sd": 0.0247,
+      "valence_r": 0.7454,
+      "valence_r_sd": 0.0207,
+      "valence_R2": 0.5539,
+      "layer": 11
+    },
+    {
+      "emotion_bal_acc": 0.7775,
+      "emotion_bal_acc_sd": 0.0242,
+      "valence_r": 0.75,
+      "valence_r_sd": 0.0208,
+      "valence_R2": 0.5606,
+      "layer": 12
+    },
+    {
+      "emotion_bal_acc": 0.7756,
+      "emotion_bal_acc_sd": 0.022,
+      "valence_r": 0.7509,
+      "valence_r_sd": 0.0205,
+      "valence_R2": 0.5613,
+      "layer": 13
+    },
+    {
+      "emotion_bal_acc": 0.7714,
+      "emotion_bal_acc_sd": 0.0198,
+      "valence_r": 0.7509,
+      "valence_r_sd": 0.018,
+      "valence_R2": 0.5614,
+      "layer": 14
+    },
+    {
+      "emotion_bal_acc": 0.7745,
+      "emotion_bal_acc_sd": 0.0194,
+      "valence_r": 0.7489,
+      "valence_r_sd": 0.0173,
+      "valence_R2": 0.5586,
+      "layer": 15
+    },
+    {
+      "emotion_bal_acc": 0.772,
+      "emotion_bal_acc_sd": 0.0224,
+      "valence_r": 0.7517,
+      "valence_r_sd": 0.0166,
+      "valence_R2": 0.5629,
+      "layer": 16
+    },
+    {
+      "emotion_bal_acc": 0.7748,
+      "emotion_bal_acc_sd": 0.0257,
+      "valence_r": 0.755,
+      "valence_r_sd": 0.0172,
+      "valence_R2": 0.5677,
+      "layer": 17
+    },
+    {
+      "emotion_bal_acc": 0.7703,
+      "emotion_bal_acc_sd": 0.0211,
+      "valence_r": 0.7558,
+      "valence_r_sd": 0.0173,
+      "valence_R2": 0.5688,
+      "layer": 18
+    },
+    {
+      "emotion_bal_acc": 0.7691,
+      "emotion_bal_acc_sd": 0.02,
+      "valence_r": 0.7536,
+      "valence_r_sd": 0.0176,
+      "valence_R2": 0.5645,
+      "layer": 19
+    },
+    {
+      "emotion_bal_acc": 0.7683,
+      "emotion_bal_acc_sd": 0.0191,
+      "valence_r": 0.7513,
+      "valence_r_sd": 0.018,
+      "valence_R2": 0.5603,
+      "layer": 20
+    },
+    {
+      "emotion_bal_acc": 0.7661,
+      "emotion_bal_acc_sd": 0.0227,
+      "valence_r": 0.7517,
+      "valence_r_sd": 0.0172,
+      "valence_R2": 0.5622,
+      "layer": 21
+    },
+    {
+      "emotion_bal_acc": 0.763,
+      "emotion_bal_acc_sd": 0.0245,
+      "valence_r": 0.7551,
+      "valence_r_sd": 0.0161,
+      "valence_R2": 0.5674,
+      "layer": 22
+    },
+    {
+      "emotion_bal_acc": 0.7596,
+      "emotion_bal_acc_sd": 0.0205,
+      "valence_r": 0.7533,
+      "valence_r_sd": 0.0189,
+      "valence_R2": 0.5646,
+      "layer": 23
+    },
+    {
+      "emotion_bal_acc": 0.7589,
+      "emotion_bal_acc_sd": 0.023,
+      "valence_r": 0.7471,
+      "valence_r_sd": 0.0194,
+      "valence_R2": 0.5544,
+      "layer": 24
+    }
+  ],
+  "layers_acoustic_removed": [
+    {
+      "emotion_bal_acc": 0.4518,
+      "emotion_bal_acc_sd": 0.025,
+      "valence_r": 0.3571,
+      "valence_r_sd": 0.0235,
+      "valence_R2": 0.1058,
+      "layer": 0
+    },
+    {
+      "emotion_bal_acc": 0.4978,
+      "emotion_bal_acc_sd": 0.0208,
+      "valence_r": 0.4437,
+      "valence_r_sd": 0.0131,
+      "valence_R2": 0.1839,
+      "layer": 1
+    },
+    {
+      "emotion_bal_acc": 0.5338,
+      "emotion_bal_acc_sd": 0.0279,
+      "valence_r": 0.4831,
+      "valence_r_sd": 0.01,
+      "valence_R2": 0.227,
+      "layer": 2
+    },
+    {
+      "emotion_bal_acc": 0.5636,
+      "emotion_bal_acc_sd": 0.0319,
+      "valence_r": 0.5324,
+      "valence_r_sd": 0.0125,
+      "valence_R2": 0.281,
+      "layer": 3
+    },
+    {
+      "emotion_bal_acc": 0.5872,
+      "emotion_bal_acc_sd": 0.0243,
+      "valence_r": 0.56,
+      "valence_r_sd": 0.0168,
+      "valence_R2": 0.3104,
+      "layer": 4
+    },
+    {
+      "emotion_bal_acc": 0.5983,
+      "emotion_bal_acc_sd": 0.0276,
+      "valence_r": 0.572,
+      "valence_r_sd": 0.0155,
+      "valence_R2": 0.3239,
+      "layer": 5
+    },
+    {
+      "emotion_bal_acc": 0.6106,
+      "emotion_bal_acc_sd": 0.0218,
+      "valence_r": 0.5895,
+      "valence_r_sd": 0.0171,
+      "valence_R2": 0.3448,
+      "layer": 6
+    },
+    {
+      "emotion_bal_acc": 0.6334,
+      "emotion_bal_acc_sd": 0.0192,
+      "valence_r": 0.608,
+      "valence_r_sd": 0.0207,
+      "valence_R2": 0.3686,
+      "layer": 7
+    },
+    {
+      "emotion_bal_acc": 0.6411,
+      "emotion_bal_acc_sd": 0.0244,
+      "valence_r": 0.6254,
+      "valence_r_sd": 0.0238,
+      "valence_R2": 0.3899,
+      "layer": 8
+    },
+    {
+      "emotion_bal_acc": 0.6518,
+      "emotion_bal_acc_sd": 0.0253,
+      "valence_r": 0.639,
+      "valence_r_sd": 0.0195,
+      "valence_R2": 0.4072,
+      "layer": 9
+    },
+    {
+      "emotion_bal_acc": 0.6636,
+      "emotion_bal_acc_sd": 0.028,
+      "valence_r": 0.6457,
+      "valence_r_sd": 0.0241,
+      "valence_R2": 0.4152,
+      "layer": 10
+    },
+    {
+      "emotion_bal_acc": 0.6703,
+      "emotion_bal_acc_sd": 0.0266,
+      "valence_r": 0.6567,
+      "valence_r_sd": 0.022,
+      "valence_R2": 0.4296,
+      "layer": 11
+    },
+    {
+      "emotion_bal_acc": 0.6747,
+      "emotion_bal_acc_sd": 0.0211,
+      "valence_r": 0.6609,
+      "valence_r_sd": 0.0219,
+      "valence_R2": 0.4355,
+      "layer": 12
+    },
+    {
+      "emotion_bal_acc": 0.6815,
+      "emotion_bal_acc_sd": 0.0225,
+      "valence_r": 0.6611,
+      "valence_r_sd": 0.023,
+      "valence_R2": 0.436,
+      "layer": 13
+    },
+    {
+      "emotion_bal_acc": 0.6792,
+      "emotion_bal_acc_sd": 0.0203,
+      "valence_r": 0.6618,
+      "valence_r_sd": 0.0213,
+      "valence_R2": 0.4368,
+      "layer": 14
+    },
+    {
+      "emotion_bal_acc": 0.6761,
+      "emotion_bal_acc_sd": 0.0227,
+      "valence_r": 0.6603,
+      "valence_r_sd": 0.0224,
+      "valence_R2": 0.4348,
+      "layer": 15
+    },
+    {
+      "emotion_bal_acc": 0.6757,
+      "emotion_bal_acc_sd": 0.0233,
+      "valence_r": 0.6626,
+      "valence_r_sd": 0.0225,
+      "valence_R2": 0.4381,
+      "layer": 16
+    },
+    {
+      "emotion_bal_acc": 0.6761,
+      "emotion_bal_acc_sd": 0.0242,
+      "valence_r": 0.6659,
+      "valence_r_sd": 0.0223,
+      "valence_R2": 0.4423,
+      "layer": 17
+    },
+    {
+      "emotion_bal_acc": 0.6791,
+      "emotion_bal_acc_sd": 0.0287,
+      "valence_r": 0.6662,
+      "valence_r_sd": 0.024,
+      "valence_R2": 0.4428,
+      "layer": 18
+    },
+    {
+      "emotion_bal_acc": 0.6757,
+      "emotion_bal_acc_sd": 0.0284,
+      "valence_r": 0.6662,
+      "valence_r_sd": 0.0225,
+      "valence_R2": 0.4428,
+      "layer": 19
+    },
+    {
+      "emotion_bal_acc": 0.674,
+      "emotion_bal_acc_sd": 0.0285,
+      "valence_r": 0.6685,
+      "valence_r_sd": 0.0225,
+      "valence_R2": 0.4465,
+      "layer": 20
+    },
+    {
+      "emotion_bal_acc": 0.6726,
+      "emotion_bal_acc_sd": 0.0252,
+      "valence_r": 0.6689,
+      "valence_r_sd": 0.0217,
+      "valence_R2": 0.447,
+      "layer": 21
+    },
+    {
+      "emotion_bal_acc": 0.668,
+      "emotion_bal_acc_sd": 0.0239,
+      "valence_r": 0.6723,
+      "valence_r_sd": 0.0239,
+      "valence_R2": 0.4516,
+      "layer": 22
+    },
+    {
+      "emotion_bal_acc": 0.666,
+      "emotion_bal_acc_sd": 0.0332,
+      "valence_r": 0.6693,
+      "valence_r_sd": 0.0272,
+      "valence_R2": 0.4481,
+      "layer": 23
+    },
+    {
+      "emotion_bal_acc": 0.6604,
+      "emotion_bal_acc_sd": 0.0311,
+      "valence_r": 0.664,
+      "valence_r_sd": 0.0265,
+      "valence_R2": 0.4409,
+      "layer": 24
+    }
+  ],
+  "acoustic_baseline": {
+    "emotion_bal_acc": 0.4313,
+    "emotion_bal_acc_sd": 0.0162,
+    "valence_r": 0.3541,
+    "valence_r_sd": 0.0136,
+    "valence_R2": 0.1234
+  },
+  "acoustic_features": [
+    "ac_duration",
+    "ac_speech_s",
+    "ac_db_mean",
+    "ac_db_std",
+    "ac_db_max",
+    "ac_pitch_mean",
+    "ac_pitch_p10",
+    "ac_pitch_p90",
+    "ac_pitch_std",
+    "ac_voiced_frac",
+    "ac_centroid_mean",
+    "ac_centroid_std",
+    "ac_zcr_mean"
+  ],
+  "text_baseline": {
+    "emotion_bal_acc": 0.1667,
+    "emotion_bal_acc_sd": 0.0,
+    "valence_r": 0.032,
+    "valence_r_sd": 0.0002,
+    "valence_R2": 0.0001
+  },
+  "text_score_by_sentence": {
+    "DFA": 0.427,
+    "IEO": 0.092,
+    "IOM": 0.15,
+    "ITH": 0.104,
+    "ITS": 0.066,
+    "IWL": 0.138,
+    "IWW": -0.056,
+    "MTI": -0.264,
+    "TAI": 0.003,
+    "TIE": -0.442,
+    "TSI": 0.029,
+    "WSI": 0.071
+  },
+  "best_layer": 12,
+  "best_layer_recall_per_emotion": {
+    "anger": 0.8718,
+    "disgust": 0.7301,
+    "fear": 0.6916,
+    "happy": 0.8104,
+    "neutral": 0.8905,
+    "sad": 0.6703
+  },
+  "best_layer_confusion": {
+    "labels": [
+      "anger",
+      "disgust",
+      "fear",
+      "happy",
+      "neutral",
+      "sad"
+    ],
+    "rows_true_cols_pred": [
+      [
+        1108,
+        45,
+        18,
+        49,
+        43,
+        8
+      ],
+      [
+        78,
+        928,
+        59,
+        44,
+        39,
+        123
+      ],
+      [
+        44,
+        49,
+        879,
+        48,
+        46,
+        205
+      ],
+      [
+        60,
+        39,
+        61,
+        1030,
+        61,
+        20
+      ],
+      [
+        10,
+        11,
+        20,
+        20,
+        968,
+        58
+      ],
+      [
+        11,
+        112,
+        134,
+        39,
+        123,
+        852
+      ]
+    ]
+  },
+  "voice_recognised_subset": {
+    "clips": 3099,
+    "share": 0.4164,
+    "whisper_best_layer_bal_acc": 0.8945,
+    "acoustic_bal_acc": 0.4881,
+    "egemaps_bal_acc": 0.6056,
+    "note": "pooled held-out predictions restricted to clips where audio-only raters' majority vote matched the acted emotion"
+  },
+  "method": "StandardScaler + RidgeClassifierCV / RidgeCV (alphas 1e-1..1e5); GroupKFold(5) by actor; metrics averaged over folds",
+  "egemaps_baseline": {
+    "emotion_bal_acc": 0.5073,
+    "emotion_bal_acc_sd": 0.022,
+    "valence_r": 0.326,
+    "valence_r_sd": 0.0972,
+    "valence_R2": -0.1512
+  },
+  "egemaps_n_features": 88,
+  "layers_egemaps_removed": [
+    {
+      "emotion_bal_acc": 0.3651,
+      "emotion_bal_acc_sd": 0.0117,
+      "valence_r": 0.2809,
+      "valence_r_sd": 0.0769,
+      "valence_R2": -0.0339,
+      "layer": 0
+    },
+    {
+      "emotion_bal_acc": 0.4214,
+      "emotion_bal_acc_sd": 0.0168,
+      "valence_r": 0.3637,
+      "valence_r_sd": 0.0898,
+      "valence_R2": -0.0323,
+      "layer": 1
+    },
+    {
+      "emotion_bal_acc": 0.4541,
+      "emotion_bal_acc_sd": 0.0208,
+      "valence_r": 0.4001,
+      "valence_r_sd": 0.089,
+      "valence_R2": 0.0468,
+      "layer": 2
+    },
+    {
+      "emotion_bal_acc": 0.4858,
+      "emotion_bal_acc_sd": 0.0216,
+      "valence_r": 0.432,
+      "valence_r_sd": 0.126,
+      "valence_R2": -0.0721,
+      "layer": 3
+    },
+    {
+      "emotion_bal_acc": 0.512,
+      "emotion_bal_acc_sd": 0.0227,
+      "valence_r": 0.4676,
+      "valence_r_sd": 0.1164,
+      "valence_R2": 0.0475,
+      "layer": 4
+    },
+    {
+      "emotion_bal_acc": 0.5219,
+      "emotion_bal_acc_sd": 0.0283,
+      "valence_r": 0.4851,
+      "valence_r_sd": 0.1066,
+      "valence_R2": 0.1342,
+      "layer": 5
+    },
+    {
+      "emotion_bal_acc": 0.5451,
+      "emotion_bal_acc_sd": 0.024,
+      "valence_r": 0.4976,
+      "valence_r_sd": 0.1075,
+      "valence_R2": 0.1722,
+      "layer": 6
+    },
+    {
+      "emotion_bal_acc": 0.5599,
+      "emotion_bal_acc_sd": 0.0249,
+      "valence_r": 0.5106,
+      "valence_r_sd": 0.1338,
+      "valence_R2": 0.1226,
+      "layer": 7
+    },
+    {
+      "emotion_bal_acc": 0.573,
+      "emotion_bal_acc_sd": 0.031,
+      "valence_r": 0.5242,
+      "valence_r_sd": 0.135,
+      "valence_R2": 0.1413,
+      "layer": 8
+    },
+    {
+      "emotion_bal_acc": 0.5801,
+      "emotion_bal_acc_sd": 0.0313,
+      "valence_r": 0.5554,
+      "valence_r_sd": 0.1086,
+      "valence_R2": 0.2567,
+      "layer": 9
+    },
+    {
+      "emotion_bal_acc": 0.5903,
+      "emotion_bal_acc_sd": 0.0353,
+      "valence_r": 0.5622,
+      "valence_r_sd": 0.1174,
+      "valence_R2": 0.2574,
+      "layer": 10
+    },
+    {
+      "emotion_bal_acc": 0.6008,
+      "emotion_bal_acc_sd": 0.0361,
+      "valence_r": 0.5722,
+      "valence_r_sd": 0.1185,
+      "valence_R2": 0.2723,
+      "layer": 11
+    },
+    {
+      "emotion_bal_acc": 0.6138,
+      "emotion_bal_acc_sd": 0.0304,
+      "valence_r": 0.5757,
+      "valence_r_sd": 0.1193,
+      "valence_R2": 0.2709,
+      "layer": 12
+    },
+    {
+      "emotion_bal_acc": 0.6223,
+      "emotion_bal_acc_sd": 0.0325,
+      "valence_r": 0.5785,
+      "valence_r_sd": 0.1151,
+      "valence_R2": 0.2822,
+      "layer": 13
+    },
+    {
+      "emotion_bal_acc": 0.6168,
+      "emotion_bal_acc_sd": 0.0258,
+      "valence_r": 0.5787,
+      "valence_r_sd": 0.1141,
+      "valence_R2": 0.283,
+      "layer": 14
+    },
+    {
+      "emotion_bal_acc": 0.6132,
+      "emotion_bal_acc_sd": 0.0282,
+      "valence_r": 0.5803,
+      "valence_r_sd": 0.1088,
+      "valence_R2": 0.2956,
+      "layer": 15
+    },
+    {
+      "emotion_bal_acc": 0.6111,
+      "emotion_bal_acc_sd": 0.0291,
+      "valence_r": 0.5787,
+      "valence_r_sd": 0.1173,
+      "valence_R2": 0.2807,
+      "layer": 16
+    },
+    {
+      "emotion_bal_acc": 0.6129,
+      "emotion_bal_acc_sd": 0.0353,
+      "valence_r": 0.578,
+      "valence_r_sd": 0.125,
+      "valence_R2": 0.2678,
+      "layer": 17
+    },
+    {
+      "emotion_bal_acc": 0.6131,
+      "emotion_bal_acc_sd": 0.03,
+      "valence_r": 0.5831,
+      "valence_r_sd": 0.1177,
+      "valence_R2": 0.2917,
+      "layer": 18
+    },
+    {
+      "emotion_bal_acc": 0.6101,
+      "emotion_bal_acc_sd": 0.0306,
+      "valence_r": 0.5893,
+      "valence_r_sd": 0.1029,
+      "valence_R2": 0.32,
+      "layer": 19
+    },
+    {
+      "emotion_bal_acc": 0.6109,
+      "emotion_bal_acc_sd": 0.0303,
+      "valence_r": 0.5894,
+      "valence_r_sd": 0.1008,
+      "valence_R2": 0.3229,
+      "layer": 20
+    },
+    {
+      "emotion_bal_acc": 0.6098,
+      "emotion_bal_acc_sd": 0.0319,
+      "valence_r": 0.5896,
+      "valence_r_sd": 0.1023,
+      "valence_R2": 0.3199,
+      "layer": 21
+    },
+    {
+      "emotion_bal_acc": 0.6083,
+      "emotion_bal_acc_sd": 0.0253,
+      "valence_r": 0.585,
+      "valence_r_sd": 0.1176,
+      "valence_R2": 0.2961,
+      "layer": 22
+    },
+    {
+      "emotion_bal_acc": 0.6025,
+      "emotion_bal_acc_sd": 0.0323,
+      "valence_r": 0.585,
+      "valence_r_sd": 0.114,
+      "valence_R2": 0.306,
+      "layer": 23
+    },
+    {
+      "emotion_bal_acc": 0.6041,
+      "emotion_bal_acc_sd": 0.0285,
+      "valence_r": 0.584,
+      "valence_r_sd": 0.1056,
+      "valence_R2": 0.3134,
+      "layer": 24
+    }
+  ]
+}

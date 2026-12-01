@@ -1,0 +1,189 @@
+{
+  "n_clips_total": 2400,
+  "n_clips_used": 2188,
+  "n_ties_dropped": 212,
+  "n_actors": 30,
+  "n_permutations": 0,
+  "chance_emotion_bal_acc": 0.1667,
+  "heard_emotion_counts": {
+    "anger": 353,
+    "disgust": 189,
+    "fear": 215,
+    "happy": 120,
+    "neutral": 1145,
+    "sad": 166
+  },
+  "layers": [
+    {
+      "layer": 0,
+      "heard_emotion_bal_acc": 0.3305,
+      "heard_emotion_bal_acc_sd": 0.0181,
+      "heard_valence_r": 0.4141,
+      "heard_valence_r_sd": 0.0703,
+      "acted_emotion_bal_acc": 0.5501,
+      "acted_emotion_bal_acc_sd": 0.0372,
+      "acted_valence_r": 0.4725
+    },
+    {
+      "layer": 1,
+      "heard_emotion_bal_acc": 0.3597,
+      "heard_emotion_bal_acc_sd": 0.0243,
+      "heard_valence_r": 0.505,
+      "heard_valence_r_sd": 0.036,
+      "acted_emotion_bal_acc": 0.6352,
+      "acted_emotion_bal_acc_sd": 0.0203,
+      "acted_valence_r": 0.5757
+    },
+    {
+      "layer": 2,
+      "heard_emotion_bal_acc": 0.399,
+      "heard_emotion_bal_acc_sd": 0.0321,
+      "heard_valence_r": 0.5549,
+      "heard_valence_r_sd": 0.0424,
+      "acted_emotion_bal_acc": 0.6921,
+      "acted_emotion_bal_acc_sd": 0.0111,
+      "acted_valence_r": 0.6185
+    },
+    {
+      "layer": 3,
+      "heard_emotion_bal_acc": 0.4171,
+      "heard_emotion_bal_acc_sd": 0.0267,
+      "heard_valence_r": 0.5825,
+      "heard_valence_r_sd": 0.0403,
+      "acted_emotion_bal_acc": 0.6986,
+      "acted_emotion_bal_acc_sd": 0.0142,
+      "acted_valence_r": 0.6385
+    },
+    {
+      "layer": 4,
+      "heard_emotion_bal_acc": 0.4242,
+      "heard_emotion_bal_acc_sd": 0.0155,
+      "heard_valence_r": 0.5916,
+      "heard_valence_r_sd": 0.0351,
+      "acted_emotion_bal_acc": 0.7054,
+      "acted_emotion_bal_acc_sd": 0.015,
+      "acted_valence_r": 0.6412
+    },
+    {
+      "layer": 5,
+      "heard_emotion_bal_acc": 0.4187,
+      "heard_emotion_bal_acc_sd": 0.0173,
+      "heard_valence_r": 0.6017,
+      "heard_valence_r_sd": 0.0347,
+      "acted_emotion_bal_acc": 0.6908,
+      "acted_emotion_bal_acc_sd": 0.0152,
+      "acted_valence_r": 0.6509
+    },
+    {
+      "layer": 6,
+      "heard_emotion_bal_acc": 0.4025,
+      "heard_emotion_bal_acc_sd": 0.0203,
+      "heard_valence_r": 0.5888,
+      "heard_valence_r_sd": 0.0278,
+      "acted_emotion_bal_acc": 0.6806,
+      "acted_emotion_bal_acc_sd": 0.027,
+      "acted_valence_r": 0.6289
+    }
+  ],
+  "best_heard_layer": 4,
+  "text_baseline_heard": {
+    "emotion_bal_acc": 0.1667,
+    "emotion_bal_acc_sd": 0.0,
+    "valence_r": 0.1117,
+    "valence_r_sd": 0.025,
+    "valence_R2": 0.0043
+  },
+  "acoustic13_baseline_heard": {
+    "emotion_bal_acc": 0.2853,
+    "emotion_bal_acc_sd": 0.0135,
+    "valence_r": 0.408,
+    "valence_r_sd": 0.0628,
+    "valence_R2": 0.1572
+  },
+  "egemaps_baseline_heard": {
+    "emotion_bal_acc": 0.3006,
+    "emotion_bal_acc_sd": 0.0239,
+    "valence_r": 0.2812,
+    "valence_r_sd": 0.0949,
+    "valence_R2": -0.4313
+  },
+  "disagreements": {
+    "note": "held-out predictions at Whisper layer 4",
+    "heard_neutral_share_of_disagreements": 0.7174,
+    "all_disagreements": {
+      "n_clips": 1136,
+      "share_of_clips": 0.5192,
+      "which": "heard != acted",
+      "whisper_acted_probe": {
+        "acted": 0.5739,
+        "heard": 0.1549,
+        "neither": 0.2711
+      },
+      "whisper_heard_probe": {
+        "acted": 0.0757,
+        "heard": 0.7315,
+        "neither": 0.1928
+      },
+      "acoustic13_acted_probe": {
+        "acted": 0.3803,
+        "heard": 0.1752,
+        "neither": 0.4445
+      },
+      "acoustic13_heard_probe": {
+        "acted": 0.0467,
+        "heard": 0.7165,
+        "neither": 0.2368
+      },
+      "egemaps_acted_probe": {
+        "acted": 0.3856,
+        "heard": 0.1893,
+        "neither": 0.4252
+      },
+      "egemaps_heard_probe": {
+        "acted": 0.0405,
+        "heard": 0.7262,
+        "neither": 0.2333
+      }
+    },
+    "emotion_swaps": {
+      "n_clips": 321,
+      "share_of_clips": 0.1467,
+      "which": "heard != acted and heard != neutral",
+      "whisper_acted_probe": {
+        "acted": 0.5514,
+        "heard": 0.2492,
+        "neither": 0.1994
+      },
+      "whisper_heard_probe": {
+        "acted": 0.1713,
+        "heard": 0.2118,
+        "neither": 0.6168
+      },
+      "acoustic13_acted_probe": {
+        "acted": 0.3146,
+        "heard": 0.2897,
+        "neither": 0.3956
+      },
+      "acoustic13_heard_probe": {
+        "acted": 0.1121,
+        "heard": 0.1153,
+        "neither": 0.7726
+      },
+      "egemaps_acted_probe": {
+        "acted": 0.3427,
+        "heard": 0.3115,
+        "neither": 0.3458
+      },
+      "egemaps_heard_probe": {
+        "acted": 0.1059,
+        "heard": 0.134,
+        "neither": 0.7601
+      }
+    }
+  },
+  "heard_probe_split": {
+    "heard_probe_on_agreeing_clips": 0.4877,
+    "heard_probe_on_disagreeing_clips": 0.2893
+  },
+  "method": "same as probe.py: StandardScaler + RidgeClassifierCV / RidgeCV; GroupKFold(5) by actor; metrics averaged over folds; tie votes dropped"
+}

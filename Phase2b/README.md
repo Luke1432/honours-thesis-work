@@ -27,16 +27,27 @@ Phase 2 is untouched. Everything here lives in `Phase2b/`.
 | File | What it does | Writes |
 |---|---|---|
 | `download_cremad.py` | Downloads the 7,442 WAV files plus crowd ratings and actor demographics | `data/cremad/` (about 600 MB; git-ignored) |
-| `pipeline.py` | Steps 1 to 3: labels, acoustic features, Whisper-base encoder activations | `output/clips.csv`, `output/activations.npy`, `output/meta.json` |
-| `probe.py` | Step 4: linear probes per layer, with all baselines | `output/probe_results.json`, `output/probe_layers.png`, `output/confusion.png` |
+| `pipeline.py` | Steps 1 to 3: labels, acoustic features, Whisper encoder activations (`--model` picks the Whisper size; uses a GPU when one is visible) | `output/clips.csv`, `output/activations.npy`, `output/meta.json` |
+| `acoustic_egemaps.py` | The 88 standard eGeMAPS speech-emotion features (openSMILE): a stronger acoustic baseline | `output/egemaps.csv` |
+| `probe.py` | Step 4: linear probes per layer on the acted emotion, with all baselines (`--egemaps` adds eGeMAPS) | `output/probe_results*.json`, `output/probe_layers*.png`, `output/confusion*.png` |
+| `probe_heard.py` | The same probes on what listeners *heard* (crowd vote), and which label Whisper follows when the two disagree | `output/probe_heard*.json`, `output/probe_heard_layers*.png` |
+
+Models other than whisper-base add their name to every file (`clips_whisper-medium.csv`,
+`probe_results_whisper-medium_egemaps.json`, ...); pass it to the probes with `--suffix _whisper-medium`.
+Activation files (`activations*.npy`, 0.1 to 1.3 GB) are not in git: rerun `pipeline.py` to rebuild them.
 
 ## Run it (from the Thesis folder)
 
 ```
 python Phase2b/download_cremad.py
-python Phase2b/pipeline.py            # about 2 h on CPU; resumes if stopped
-python Phase2b/probe.py --n-perm 30
+python Phase2b/pipeline.py            # about 3 h on CPU, minutes on a GPU; resumes if stopped
+python Phase2b/acoustic_egemaps.py    # about 15 min
+python Phase2b/probe.py --egemaps --n-perm 30
+python Phase2b/probe_heard.py --egemaps
 ```
+
+Another Whisper size: `python Phase2b/pipeline.py --model openai/whisper-medium`, then the two probes
+with `--suffix _whisper-medium`. On the lab server, put `CUDA_VISIBLE_DEVICES=3` in front of `pipeline.py`.
 
 Quick test: `python Phase2b/pipeline.py --limit 60`, then `python Phase2b/probe.py --suffix _limit60 --n-perm 2`.
 
