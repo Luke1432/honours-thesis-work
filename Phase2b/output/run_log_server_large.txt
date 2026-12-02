@@ -1,0 +1,195 @@
+7442 clips, 91 actors
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/1259 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 1122/1259 [00:00<00:00, 11213.70it/s]Loading weights: 100%|██████████| 1259/1259 [00:00<00:00, 11531.12it/s]
+openai/whisper-large-v3 on cuda (Tesla V100-SXM2-32GB)
+  400/7442 clips  (1.7 min elapsed)
+  800/7442 clips  (3.4 min elapsed)
+  1200/7442 clips  (5.1 min elapsed)
+  1600/7442 clips  (6.7 min elapsed)
+  2000/7442 clips  (8.4 min elapsed)
+  2400/7442 clips  (10.0 min elapsed)
+  2800/7442 clips  (11.6 min elapsed)
+  3200/7442 clips  (13.3 min elapsed)
+  3600/7442 clips  (14.9 min elapsed)
+  4000/7442 clips  (16.6 min elapsed)
+  4400/7442 clips  (18.2 min elapsed)
+  4800/7442 clips  (19.9 min elapsed)
+  5200/7442 clips  (21.5 min elapsed)
+  5600/7442 clips  (23.2 min elapsed)
+  6000/7442 clips  (24.8 min elapsed)
+  6400/7442 clips  (26.5 min elapsed)
+  6800/7442 clips  (28.1 min elapsed)
+  7200/7442 clips  (29.8 min elapsed)
+  7442/7442 clips  (30.8 min elapsed)
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6125.74it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: cardiffnlp/twitter-roberta-base-sentiment-latest
+Key                         | Status     |  | 
+----------------------------+------------+--+-
+roberta.pooler.dense.bias   | UNEXPECTED |  | 
+roberta.pooler.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+
+Done in 31.0 min: 7442 clips kept, 0 skipped []
+activations: (7442, 33, 1280)
+clips per emotion: {'anger': 1271, 'disgust': 1271, 'fear': 1271, 'happy': 1271, 'sad': 1271, 'neutral': 1087}
+text score per sentence: {"It's eleven o'clock.": 0.09, 'That is exactly what happened.': -0.44, "I'm on my way to the meeting.": 0.15, 'I wonder what this is about.': -0.06, 'The airplane is almost full.': 0.0, 'Maybe tomorrow it will be cold.': -0.26, 'I would like a new alarm clock.': 0.14, "I think I have a doctor's appointment.": 0.1, "Don't forget a jacket.": 0.43, "I think I've seen this before.": 0.07, 'The surface is slick.': 0.03, "We'll stop in a couple of minutes.": 0.07}
+7442 clips, 91 actors, 5 actor-held-out folds, 13 acoustic features, 88 eGeMAPS features
+acoustic baseline: emotion 0.431  valence r +0.354
+text baseline:     emotion 0.167  valence r +0.032
+eGeMAPS baseline:  emotion 0.507  valence r +0.326
+[whisper] layer 0: emotion 0.551 (sd 0.037)  valence r +0.413
+[whisper] layer 1: emotion 0.609 (sd 0.039)  valence r +0.506
+[whisper] layer 2: emotion 0.626 (sd 0.030)  valence r +0.576
+[whisper] layer 3: emotion 0.641 (sd 0.026)  valence r +0.600
+[whisper] layer 4: emotion 0.660 (sd 0.031)  valence r +0.617
+[whisper] layer 5: emotion 0.662 (sd 0.034)  valence r +0.619
+[whisper] layer 6: emotion 0.673 (sd 0.031)  valence r +0.641
+[whisper] layer 7: emotion 0.683 (sd 0.034)  valence r +0.653
+[whisper] layer 8: emotion 0.692 (sd 0.025)  valence r +0.655
+[whisper] layer 9: emotion 0.704 (sd 0.028)  valence r +0.663
+[whisper] layer 10: emotion 0.698 (sd 0.029)  valence r +0.668
+[whisper] layer 11: emotion 0.710 (sd 0.028)  valence r +0.676
+[whisper] layer 12: emotion 0.724 (sd 0.025)  valence r +0.687
+[whisper] layer 13: emotion 0.733 (sd 0.027)  valence r +0.698
+[whisper] layer 14: emotion 0.735 (sd 0.026)  valence r +0.709
+[whisper] layer 15: emotion 0.741 (sd 0.025)  valence r +0.716
+[whisper] layer 16: emotion 0.745 (sd 0.024)  valence r +0.719
+[whisper] layer 17: emotion 0.754 (sd 0.027)  valence r +0.728
+[whisper] layer 18: emotion 0.764 (sd 0.025)  valence r +0.731
+[whisper] layer 19: emotion 0.770 (sd 0.025)  valence r +0.745
+[whisper] layer 20: emotion 0.775 (sd 0.026)  valence r +0.748
+[whisper] layer 21: emotion 0.773 (sd 0.021)  valence r +0.748
+[whisper] layer 22: emotion 0.774 (sd 0.022)  valence r +0.753
+[whisper] layer 23: emotion 0.778 (sd 0.022)  valence r +0.753
+[whisper] layer 24: emotion 0.780 (sd 0.023)  valence r +0.761
+[whisper] layer 25: emotion 0.782 (sd 0.027)  valence r +0.762
+[whisper] layer 26: emotion 0.780 (sd 0.026)  valence r +0.763
+[whisper] layer 27: emotion 0.784 (sd 0.025)  valence r +0.760
+[whisper] layer 28: emotion 0.781 (sd 0.026)  valence r +0.758
+[whisper] layer 29: emotion 0.777 (sd 0.027)  valence r +0.755
+[whisper] layer 30: emotion 0.776 (sd 0.027)  valence r +0.755
+[whisper] layer 31: emotion 0.773 (sd 0.026)  valence r +0.752
+[whisper] layer 32: emotion 0.766 (sd 0.031)  valence r +0.749
+[whisper minus acoustic] layer 0: emotion 0.440 (sd 0.032)  valence r +0.290
+[whisper minus acoustic] layer 1: emotion 0.483 (sd 0.029)  valence r +0.407
+[whisper minus acoustic] layer 2: emotion 0.506 (sd 0.024)  valence r +0.460
+[whisper minus acoustic] layer 3: emotion 0.530 (sd 0.028)  valence r +0.487
+[whisper minus acoustic] layer 4: emotion 0.543 (sd 0.026)  valence r +0.513
+[whisper minus acoustic] layer 5: emotion 0.550 (sd 0.021)  valence r +0.520
+[whisper minus acoustic] layer 6: emotion 0.565 (sd 0.026)  valence r +0.542
+[whisper minus acoustic] layer 7: emotion 0.578 (sd 0.031)  valence r +0.556
+[whisper minus acoustic] layer 8: emotion 0.586 (sd 0.030)  valence r +0.561
+[whisper minus acoustic] layer 9: emotion 0.600 (sd 0.032)  valence r +0.571
+[whisper minus acoustic] layer 10: emotion 0.597 (sd 0.029)  valence r +0.570
+[whisper minus acoustic] layer 11: emotion 0.608 (sd 0.028)  valence r +0.580
+[whisper minus acoustic] layer 12: emotion 0.622 (sd 0.028)  valence r +0.591
+[whisper minus acoustic] layer 13: emotion 0.629 (sd 0.026)  valence r +0.603
+[whisper minus acoustic] layer 14: emotion 0.631 (sd 0.027)  valence r +0.618
+[whisper minus acoustic] layer 15: emotion 0.638 (sd 0.026)  valence r +0.621
+[whisper minus acoustic] layer 16: emotion 0.643 (sd 0.027)  valence r +0.627
+[whisper minus acoustic] layer 17: emotion 0.652 (sd 0.035)  valence r +0.635
+[whisper minus acoustic] layer 18: emotion 0.659 (sd 0.025)  valence r +0.640
+[whisper minus acoustic] layer 19: emotion 0.668 (sd 0.036)  valence r +0.657
+[whisper minus acoustic] layer 20: emotion 0.665 (sd 0.028)  valence r +0.660
+[whisper minus acoustic] layer 21: emotion 0.675 (sd 0.029)  valence r +0.661
+[whisper minus acoustic] layer 22: emotion 0.675 (sd 0.024)  valence r +0.667
+[whisper minus acoustic] layer 23: emotion 0.673 (sd 0.027)  valence r +0.668
+[whisper minus acoustic] layer 24: emotion 0.686 (sd 0.028)  valence r +0.676
+[whisper minus acoustic] layer 25: emotion 0.689 (sd 0.031)  valence r +0.677
+[whisper minus acoustic] layer 26: emotion 0.686 (sd 0.029)  valence r +0.676
+[whisper minus acoustic] layer 27: emotion 0.683 (sd 0.027)  valence r +0.673
+[whisper minus acoustic] layer 28: emotion 0.685 (sd 0.031)  valence r +0.670
+[whisper minus acoustic] layer 29: emotion 0.683 (sd 0.032)  valence r +0.668
+[whisper minus acoustic] layer 30: emotion 0.676 (sd 0.031)  valence r +0.669
+[whisper minus acoustic] layer 31: emotion 0.673 (sd 0.035)  valence r +0.668
+[whisper minus acoustic] layer 32: emotion 0.667 (sd 0.035)  valence r +0.663
+[whisper minus eGeMAPS] layer 0: emotion 0.358 (sd 0.015)  valence r +0.277
+[whisper minus eGeMAPS] layer 1: emotion 0.400 (sd 0.015)  valence r +0.363
+[whisper minus eGeMAPS] layer 2: emotion 0.429 (sd 0.016)  valence r +0.381
+[whisper minus eGeMAPS] layer 3: emotion 0.454 (sd 0.017)  valence r +0.401
+[whisper minus eGeMAPS] layer 4: emotion 0.466 (sd 0.021)  valence r +0.416
+[whisper minus eGeMAPS] layer 5: emotion 0.477 (sd 0.024)  valence r +0.424
+[whisper minus eGeMAPS] layer 6: emotion 0.485 (sd 0.019)  valence r +0.457
+[whisper minus eGeMAPS] layer 7: emotion 0.502 (sd 0.028)  valence r +0.463
+[whisper minus eGeMAPS] layer 8: emotion 0.504 (sd 0.026)  valence r +0.466
+[whisper minus eGeMAPS] layer 9: emotion 0.519 (sd 0.030)  valence r +0.473
+[whisper minus eGeMAPS] layer 10: emotion 0.503 (sd 0.030)  valence r +0.481
+[whisper minus eGeMAPS] layer 11: emotion 0.519 (sd 0.032)  valence r +0.496
+[whisper minus eGeMAPS] layer 12: emotion 0.548 (sd 0.024)  valence r +0.504
+[whisper minus eGeMAPS] layer 13: emotion 0.549 (sd 0.027)  valence r +0.509
+[whisper minus eGeMAPS] layer 14: emotion 0.565 (sd 0.034)  valence r +0.528
+[whisper minus eGeMAPS] layer 15: emotion 0.561 (sd 0.034)  valence r +0.540
+[whisper minus eGeMAPS] layer 16: emotion 0.575 (sd 0.028)  valence r +0.546
+[whisper minus eGeMAPS] layer 17: emotion 0.573 (sd 0.031)  valence r +0.564
+[whisper minus eGeMAPS] layer 18: emotion 0.585 (sd 0.031)  valence r +0.570
+[whisper minus eGeMAPS] layer 19: emotion 0.593 (sd 0.031)  valence r +0.576
+[whisper minus eGeMAPS] layer 20: emotion 0.595 (sd 0.037)  valence r +0.574
+[whisper minus eGeMAPS] layer 21: emotion 0.600 (sd 0.038)  valence r +0.575
+[whisper minus eGeMAPS] layer 22: emotion 0.602 (sd 0.031)  valence r +0.585
+[whisper minus eGeMAPS] layer 23: emotion 0.613 (sd 0.029)  valence r +0.588
+[whisper minus eGeMAPS] layer 24: emotion 0.623 (sd 0.026)  valence r +0.597
+[whisper minus eGeMAPS] layer 25: emotion 0.621 (sd 0.029)  valence r +0.590
+[whisper minus eGeMAPS] layer 26: emotion 0.622 (sd 0.025)  valence r +0.588
+[whisper minus eGeMAPS] layer 27: emotion 0.617 (sd 0.027)  valence r +0.591
+[whisper minus eGeMAPS] layer 28: emotion 0.621 (sd 0.026)  valence r +0.590
+[whisper minus eGeMAPS] layer 29: emotion 0.621 (sd 0.032)  valence r +0.590
+[whisper minus eGeMAPS] layer 30: emotion 0.616 (sd 0.031)  valence r +0.585
+[whisper minus eGeMAPS] layer 31: emotion 0.613 (sd 0.030)  valence r +0.584
+[whisper minus eGeMAPS] layer 32: emotion 0.606 (sd 0.034)  valence r +0.577
+best layer 27; saved probe_results_whisper-large-v3_egemaps.json, probe_layers_whisper-large-v3_egemaps.png, confusion_whisper-large-v3_egemaps.png
+6798 of 7442 clips have a single heard emotion (644 ties left out); 91 actors; heard and acted differ on 54%
+heard emotions: {'anger': 986, 'disgust': 547, 'fear': 645, 'happy': 353, 'neutral': 3897, 'sad': 370}
+text baseline (heard):      emotion 0.167  valence r +0.121
+13 features baseline (heard): emotion 0.278  valence r +0.417
+eGeMAPS baseline (heard):   emotion 0.312  valence r +0.353
+layer 0: heard 0.336 (r +0.442)  acted 0.538
+layer 1: heard 0.363 (r +0.482)  acted 0.606
+layer 2: heard 0.379 (r +0.511)  acted 0.629
+layer 3: heard 0.389 (r +0.535)  acted 0.650
+layer 4: heard 0.402 (r +0.548)  acted 0.659
+layer 5: heard 0.410 (r +0.556)  acted 0.659
+layer 6: heard 0.425 (r +0.571)  acted 0.678
+layer 7: heard 0.430 (r +0.580)  acted 0.683
+layer 8: heard 0.421 (r +0.586)  acted 0.696
+layer 9: heard 0.422 (r +0.591)  acted 0.706
+layer 10: heard 0.422 (r +0.596)  acted 0.697
+layer 11: heard 0.427 (r +0.597)  acted 0.713
+layer 12: heard 0.440 (r +0.602)  acted 0.731
+layer 13: heard 0.446 (r +0.607)  acted 0.743
+layer 14: heard 0.451 (r +0.615)  acted 0.739
+layer 15: heard 0.453 (r +0.622)  acted 0.747
+layer 16: heard 0.455 (r +0.627)  acted 0.752
+layer 17: heard 0.469 (r +0.633)  acted 0.757
+layer 18: heard 0.481 (r +0.641)  acted 0.765
+layer 19: heard 0.482 (r +0.654)  acted 0.776
+layer 20: heard 0.488 (r +0.666)  acted 0.776
+layer 21: heard 0.489 (r +0.662)  acted 0.777
+layer 22: heard 0.494 (r +0.663)  acted 0.780
+layer 23: heard 0.493 (r +0.666)  acted 0.781
+layer 24: heard 0.525 (r +0.679)  acted 0.782
+layer 25: heard 0.522 (r +0.675)  acted 0.785
+layer 26: heard 0.519 (r +0.675)  acted 0.786
+layer 27: heard 0.521 (r +0.671)  acted 0.782
+layer 28: heard 0.516 (r +0.669)  acted 0.787
+layer 29: heard 0.511 (r +0.671)  acted 0.780
+layer 30: heard 0.508 (r +0.671)  acted 0.776
+layer 31: heard 0.504 (r +0.670)  acted 0.770
+layer 32: heard 0.501 (r +0.665)  acted 0.768
+best heard layer 24; 77% of disagreements were heard as neutral
+  all_disagreements (3699 clips: heard != acted):
+    whisper_acted_probe      matches acted 67%, heard 12%, neither 21%
+    whisper_heard_probe      matches acted 10%, heard 77%, neither 13%
+    acoustic13_acted_probe   matches acted 41%, heard 15%, neither 44%
+    acoustic13_heard_probe   matches acted 4%, heard 77%, neither 19%
+    egemaps_acted_probe      matches acted 40%, heard 19%, neither 40%
+    egemaps_heard_probe      matches acted 4%, heard 77%, neither 19%
+  emotion_swaps (842 clips: heard != acted and heard != neutral):
+    whisper_acted_probe      matches acted 67%, heard 21%, neither 12%
+    whisper_heard_probe      matches acted 28%, heard 21%, neither 51%
+    acoustic13_acted_probe   matches acted 35%, heard 28%, neither 37%
+    acoustic13_heard_probe   matches acted 12%, heard 10%, neither 78%
+    egemaps_acted_probe      matches acted 37%, heard 28%, neither 34%
+    egemaps_heard_probe      matches acted 13%, heard 12%, neither 75%
+saved probe_heard_whisper-large-v3.json and probe_heard_layers_whisper-large-v3.png
