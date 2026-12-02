@@ -142,7 +142,7 @@ dl.gloss dd { margin: 1pt 0 0 0; }
 </ul>
 <h3>6.4&nbsp;&nbsp;Controls</h3>
 <ul>
-  <li><b>Shuffled labels</b> (%%N_PERM%% times per layer): the emotions are randomly reassigned to clips and the whole test is rerun. This shows how well a probe can do by luck.</li>
+  <li><b>Shuffled labels</b> (%%PERM_SCOPE%%): the emotions are randomly reassigned to clips and the whole test is rerun. This shows how well a probe can do by luck.</li>
   <li><b>Text only</b>: a model that knows which sentence was said and its Phase 2 text-sentiment score, and nothing about the voice. It should sit at chance.</li>
   <li><b>The two acoustic baselines</b> and "Whisper minus acoustic", above.</li>
 </ul>
@@ -231,7 +231,7 @@ dl.gloss dd { margin: 1pt 0 0 0; }
     <tr><td>eGeMAPS</td><td>openSMILE eGeMAPSv02, functionals, 88 features per clip; missing values filled with the training median</td></tr>
     <tr><td>Probe</td><td>Standardise, then RidgeClassifierCV (emotion) or RidgeCV (valence), 13 penalties from 0.1 to 100,000; GroupKFold(5) by actor; metrics averaged over folds</td></tr>
     <tr><td>Acoustic removal</td><td>Least-squares fit of the activations on the acoustic features plus a constant, fitted on the training folds only, subtracted from training and test activations</td></tr>
-    <tr><td>Shuffle test</td><td>%%N_PERM%% shuffles per layer, random seed 0</td></tr>
+    <tr><td>Shuffle test</td><td>shuffled %%PERM_SCOPE%%, random seed 0</td></tr>
   </tbody>
 </table>
 

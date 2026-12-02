@@ -16,8 +16,10 @@ noted in Phase 2.
   valence   Pearson r and R2
 
 Compared against (same folds):
-  shuffled  the same probe on shuffled labels, N_PERM times: what chance looks like
-  text      the sentence's identity + the Phase 2 text sentiment score. The 12
+  shuffled  the same probe on shuffled labels, N_PERM times: what chance looks like.
+            By default at every layer; with --perm-best-only, only at Whisper's best
+            layer (in each of the Whisper passes), which is much faster on deep models
+  text     the sentence's identity + the Phase 2 text sentiment score. The 12
             sentences are each spoken in all 6 emotions, so this should sit at chance.
   acoustic  13 simple voice measurements (loudness, pitch, duration, brightness).
             THE key baseline: emotion is partly just loud/high/slow. The question is
@@ -36,7 +38,7 @@ With --egemaps, two more comparisons (needs output/egemaps.csv from acoustic_ege
 Results then go to files tagged _egemaps, so earlier results are never overwritten.
 
 Output: Phase2b/output/probe_results{suffix}{tag}.json, probe_layers{...}.png, confusion{...}.png
-Usage:  python Phase2b/probe.py [--n-perm 30] [--suffix _partial] [--egemaps]
+Usage:  python Phase2b/probe.py [--n-perm 30] [--perm-best-only] [--suffix _partial] [--egemaps]
 """
 
 import argparse
@@ -110,6 +112,8 @@ def run_cv(X, y_emo, y_val, folds, residual_on=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-perm", type=int, default=30, help="shuffled-label runs per layer")
+    ap.add_argument("--perm-best-only", action="store_true",
+                    help="run the shuffles only at Whisper's best layer, not at every layer (much faster)")
     ap.add_argument("--suffix", default="", help="e.g. _limit60 to probe a test run")
     ap.add_argument("--egemaps", action="store_true", help="add the eGeMAPS baseline (output/egemaps.csv)")
     ap.add_argument("--tag", default=None, help="added to output file names (default: _egemaps with --egemaps, else none)")
@@ -152,36 +156,49 @@ def main():
         print(f"eGeMAPS baseline:  emotion {egemaps['emotion_bal_acc']:.3f}  valence r {egemaps['valence_r']:+.3f}")
 
     # --- Whisper, per layer, with a shuffle test
-    def layer_runs(label, residual):
-        """residual: None, True (= the 13 simple features, as before) or a feature matrix to remove."""
+    def shuffle_test(s, X, R):
+        """Rerun the probe on N_PERM label shuffles; add the 95% band and p-values to s."""
+        null_acc, null_r = [], []
+        for _ in range(args.n_perm):
+            p = rng.permutation(len(y_emo))
+            ns, _, _ = run_cv(X, y_emo[p], y_val[p], folds, residual_on=R)
+            null_acc.append(ns["emotion_bal_acc"]); null_r.append(ns["valence_r"])
+        s["shuffled_acc_95"] = round(float(np.quantile(null_acc, 0.95)), 4)
+        s["shuffled_r_95"] = round(float(np.quantile(null_r, 0.95)), 4)
+        s["p_emotion"] = round((np.sum(np.array(null_acc) >= s["emotion_bal_acc"]) + 1) / (args.n_perm + 1), 4)
+        s["p_valence"] = round((np.sum(np.array(null_r) >= s["valence_r"]) + 1) / (args.n_perm + 1), 4)
+
+    def show(label, s):
+        print(f"[{label}] layer {s['layer']}: emotion {s['emotion_bal_acc']:.3f} (sd {s['emotion_bal_acc_sd']:.3f})"
+              f"  valence r {s['valence_r']:+.3f}"
+              + (f"  | shuffled 95%: acc {s['shuffled_acc_95']:.3f}, r {s['shuffled_r_95']:+.3f}" if "shuffled_acc_95" in s else ""))
+
+    def layer_runs(label, residual, perm_layers):
+        """residual: None, True (= the 13 simple features) or a feature matrix to remove.
+        perm_layers: the layers that get a shuffle test (an empty list = none)."""
         R = Z if residual is True else residual
         out, preds = [], {}
         for L in range(A.shape[1]):
             X = A[:, L, :]
             s, pe, pv = run_cv(X, y_emo, y_val, folds, residual_on=R)
             preds[L] = (pe, pv)
-            null_acc, null_r = [], []
-            for _ in range(args.n_perm):
-                p = rng.permutation(len(y_emo))
-                ns, _, _ = run_cv(X, y_emo[p], y_val[p], folds, residual_on=R)
-                null_acc.append(ns["emotion_bal_acc"]); null_r.append(ns["valence_r"])
-            if args.n_perm:
-                s["shuffled_acc_95"] = round(float(np.quantile(null_acc, 0.95)), 4)
-                s["shuffled_r_95"] = round(float(np.quantile(null_r, 0.95)), 4)
-                s["p_emotion"] = round((np.sum(np.array(null_acc) >= s["emotion_bal_acc"]) + 1) / (args.n_perm + 1), 4)
-                s["p_valence"] = round((np.sum(np.array(null_r) >= s["valence_r"]) + 1) / (args.n_perm + 1), 4)
             s["layer"] = L
+            if args.n_perm and L in perm_layers:
+                shuffle_test(s, X, R)
             out.append(s)
-            print(f"[{label}] layer {L}: emotion {s['emotion_bal_acc']:.3f} (sd {s['emotion_bal_acc_sd']:.3f})"
-                  f"  valence r {s['valence_r']:+.3f}"
-                  + (f"  | shuffled 95%: acc {s['shuffled_acc_95']:.3f}, r {s['shuffled_r_95']:+.3f}" if args.n_perm else ""))
+            show(label, s)
         return out, preds
 
-    layers, preds = layer_runs("whisper", residual=None)
-    layers_res, _ = layer_runs("whisper minus acoustic", residual=True)
-    layers_res_eg = layer_runs("whisper minus eGeMAPS", residual=E)[0] if args.egemaps else None
-
+    all_layers = list(range(A.shape[1]))
+    # with --perm-best-only the best layer is only known after the first pass, so its shuffles come afterwards
+    layers, preds = layer_runs("whisper", None, [] if args.perm_best_only else all_layers)
     best = max(layers, key=lambda d: d["emotion_bal_acc"])["layer"]
+    if args.perm_best_only and args.n_perm:
+        shuffle_test(layers[best], A[:, best, :], None)
+        show("whisper, shuffle test", layers[best])
+    perm_layers = [best] if args.perm_best_only else all_layers
+    layers_res, _ = layer_runs("whisper minus acoustic", True, perm_layers)
+    layers_res_eg = layer_runs("whisper minus eGeMAPS", E, perm_layers)[0] if args.egemaps else None
     pe = preds[best][0]
     cm = confusion_matrix(y_emo, pe, labels=EMOS)
     recall = {e: round(float(cm[i, i] / cm[i].sum()), 4) for i, e in enumerate(EMOS)}
@@ -199,6 +216,7 @@ def main():
 
     result = {
         "n_clips": int(len(df)), "n_actors": int(df["actor"].nunique()), "n_permutations": args.n_perm,
+        "permutation_layers": (perm_layers if args.n_perm else []),
         "chance_emotion_bal_acc": round(1 / 6, 4),
         "layers": layers, "layers_acoustic_removed": layers_res,
         "acoustic_baseline": acoustic, "acoustic_features": ac_cols,
@@ -222,9 +240,13 @@ def main():
     panels = [("emotion_bal_acc", "shuffled_acc_95", "Emotion (6 classes): balanced accuracy", 1 / 6),
               ("valence_r", "shuffled_r_95", "Valence: correlation r", 0.0)]
     for ax, (key, band, title, chance) in zip(axes, panels):
-        if args.n_perm:
+        if args.n_perm and not args.perm_best_only:
             ax.fill_between(Ls, [d[band] for d in layers], [min(0, chance)] * len(Ls),
                             color="#e1e0d9", label="Shuffled labels (95% of runs below)")
+        elif args.n_perm:  # one shuffle test, at the best layer: draw its band across the plot
+            top = max(d[best][band] for d in [layers, layers_res] + ([layers_res_eg] if args.egemaps else []))
+            ax.axhspan(min(0, chance), top, color="#e1e0d9",
+                       label=f"Shuffled labels at layer {best} (95% of runs below)")
         ax.errorbar(Ls, [d[key] for d in layers], yerr=[d[key + "_sd"] for d in layers] if key + "_sd" in layers[0] else None,
                     marker="o", color="#2a78d6", lw=2, capsize=3, label="Whisper probe")
         ax.plot(Ls, [d[key] for d in layers_res], marker="s", color="#1baf7a", lw=2,

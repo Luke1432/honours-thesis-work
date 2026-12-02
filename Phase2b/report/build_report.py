@@ -79,8 +79,9 @@ def main():
     best_e = max(Le, key=lambda d: d["emotion_bal_acc"])
     best_v = max(L, key=lambda d: d["valence_r"])
     best_ev = max(Le, key=lambda d: d["valence_r"])
-    shuf_acc = max(d["shuffled_acc_95"] for d in L + Ls + Le)
-    shuf_r = max(d["shuffled_r_95"] for d in L + Ls + Le)
+    # shuffle tests may cover every layer or only the best one (probe.py --perm-best-only)
+    shuf_acc = max((d["shuffled_acc_95"] for d in L + Ls + Le if "shuffled_acc_95" in d), default=1 / 6)
+    shuf_r = max((d["shuffled_r_95"] for d in L + Ls + Le if "shuffled_r_95" in d), default=0.0)
     chance = 1 / 6
     margin = best["emotion_bal_acc"] - eg["emotion_bal_acc"]
     beats_eg = margin > 2 * best["emotion_bal_acc_sd"]
@@ -186,7 +187,8 @@ def main():
     main_text = "\n".join(p)
 
     layer_rows = [[str(a["layer"]), f2(a["emotion_bal_acc"]), f2(s["emotion_bal_acc"]), f2(e["emotion_bal_acc"]),
-                   fs(a["valence_r"]), fs(e["valence_r"]), f2(a["shuffled_acc_95"])]
+                   fs(a["valence_r"]), fs(e["valence_r"]),
+                   f2(a["shuffled_acc_95"]) if "shuffled_acc_95" in a else "–"]
                   for a, s, e in zip(L, Ls, Le)]
     layer_table = table(["Layer", "Whisper", "minus 13 simple", "minus eGeMAPS", "Whisper r", "minus eGeMAPS r",
                          "Shuffled (95%)"], layer_rows, num_cols=tuple(range(1, 7)), hl_rows=(best["layer"],))
@@ -296,6 +298,9 @@ def main():
         "SUMMARY_DONE": done, "SUMMARY_FOUND": found, "SUMMARY_MEANS": means,
         "LOG_TABLE": log_table, "CHANGES_TABLE": changes, "N_CLIPS": f"{res['n_clips']:,}",
         "N_PERM": str(res["n_permutations"]),
+        "PERM_SCOPE": (f"{res['n_permutations']} times per layer"
+                       if len(res.get("permutation_layers", L)) == len(L) else
+                       f"{res['n_permutations']} times, at Whisper's best layer ({best['layer']}) only"),
         "RESULTS_DATA": data_par, "RESULTS_MAIN_TABLE": main_table, "RESULTS_MAIN_TEXT": main_text,
         "LAYERS_FIG": f"probe_layers{suffix}_egemaps.png", "CONF_FIG": f"confusion{suffix}_egemaps.png",
         "RESULTS_LAYER_TABLE": layer_table, "RESULTS_LAYER_TEXT": layer_text,

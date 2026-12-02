@@ -47,7 +47,8 @@ python Phase2b/probe_heard.py --egemaps
 ```
 
 Another Whisper size: `python Phase2b/pipeline.py --model openai/whisper-medium`, then the two probes
-with `--suffix _whisper-medium`. On the lab server, put `CUDA_VISIBLE_DEVICES=3` in front of `pipeline.py`.
+with `--suffix _whisper-medium`. For deep models add `--perm-best-only` to `probe.py`: the shuffle test then
+runs only at the best layer instead of every layer (hours instead of days). The probes use only the CPU. On the lab server, put `CUDA_VISIBLE_DEVICES=3` in front of `pipeline.py`.
 
 Quick test: `python Phase2b/pipeline.py --limit 60`, then `python Phase2b/probe.py --suffix _limit60 --n-perm 2`.
 
