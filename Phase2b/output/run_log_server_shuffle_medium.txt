@@ -1,0 +1,81 @@
+7442 clips, 91 actors, 5 actor-held-out folds, 13 acoustic features, 88 eGeMAPS features
+acoustic baseline: emotion 0.431  valence r +0.354
+text baseline:     emotion 0.167  valence r +0.032
+eGeMAPS baseline:  emotion 0.507  valence r +0.326
+[whisper] layer 0: emotion 0.572 (sd 0.034)  valence r +0.499
+[whisper] layer 1: emotion 0.627 (sd 0.035)  valence r +0.571
+[whisper] layer 2: emotion 0.650 (sd 0.032)  valence r +0.595
+[whisper] layer 3: emotion 0.668 (sd 0.028)  valence r +0.633
+[whisper] layer 4: emotion 0.691 (sd 0.033)  valence r +0.656
+[whisper] layer 5: emotion 0.705 (sd 0.034)  valence r +0.668
+[whisper] layer 6: emotion 0.720 (sd 0.029)  valence r +0.682
+[whisper] layer 7: emotion 0.739 (sd 0.027)  valence r +0.703
+[whisper] layer 8: emotion 0.747 (sd 0.023)  valence r +0.719
+[whisper] layer 9: emotion 0.760 (sd 0.027)  valence r +0.730
+[whisper] layer 10: emotion 0.764 (sd 0.027)  valence r +0.737
+[whisper] layer 11: emotion 0.774 (sd 0.025)  valence r +0.745
+[whisper] layer 12: emotion 0.777 (sd 0.024)  valence r +0.750
+[whisper] layer 13: emotion 0.776 (sd 0.022)  valence r +0.751
+[whisper] layer 14: emotion 0.771 (sd 0.020)  valence r +0.751
+[whisper] layer 15: emotion 0.774 (sd 0.019)  valence r +0.749
+[whisper] layer 16: emotion 0.772 (sd 0.022)  valence r +0.752
+[whisper] layer 17: emotion 0.775 (sd 0.026)  valence r +0.755
+[whisper] layer 18: emotion 0.770 (sd 0.021)  valence r +0.756
+[whisper] layer 19: emotion 0.769 (sd 0.020)  valence r +0.754
+[whisper] layer 20: emotion 0.768 (sd 0.019)  valence r +0.751
+[whisper] layer 21: emotion 0.766 (sd 0.023)  valence r +0.752
+[whisper] layer 22: emotion 0.763 (sd 0.025)  valence r +0.755
+[whisper] layer 23: emotion 0.760 (sd 0.021)  valence r +0.753
+[whisper] layer 24: emotion 0.759 (sd 0.023)  valence r +0.747
+[whisper, shuffle test] layer 12: emotion 0.777 (sd 0.024)  valence r +0.750  | shuffled 95%: acc 0.174, r +0.023
+[whisper minus acoustic] layer 0: emotion 0.452 (sd 0.025)  valence r +0.357
+[whisper minus acoustic] layer 1: emotion 0.498 (sd 0.021)  valence r +0.444
+[whisper minus acoustic] layer 2: emotion 0.534 (sd 0.028)  valence r +0.483
+[whisper minus acoustic] layer 3: emotion 0.564 (sd 0.032)  valence r +0.532
+[whisper minus acoustic] layer 4: emotion 0.587 (sd 0.024)  valence r +0.560
+[whisper minus acoustic] layer 5: emotion 0.598 (sd 0.028)  valence r +0.572
+[whisper minus acoustic] layer 6: emotion 0.611 (sd 0.022)  valence r +0.590
+[whisper minus acoustic] layer 7: emotion 0.633 (sd 0.019)  valence r +0.608
+[whisper minus acoustic] layer 8: emotion 0.641 (sd 0.024)  valence r +0.625
+[whisper minus acoustic] layer 9: emotion 0.652 (sd 0.025)  valence r +0.639
+[whisper minus acoustic] layer 10: emotion 0.664 (sd 0.028)  valence r +0.646
+[whisper minus acoustic] layer 11: emotion 0.670 (sd 0.027)  valence r +0.657
+[whisper minus acoustic] layer 12: emotion 0.675 (sd 0.021)  valence r +0.661  | shuffled 95%: acc 0.173, r +0.027
+[whisper minus acoustic] layer 13: emotion 0.681 (sd 0.022)  valence r +0.661
+[whisper minus acoustic] layer 14: emotion 0.679 (sd 0.020)  valence r +0.662
+[whisper minus acoustic] layer 15: emotion 0.676 (sd 0.023)  valence r +0.660
+[whisper minus acoustic] layer 16: emotion 0.676 (sd 0.023)  valence r +0.663
+[whisper minus acoustic] layer 17: emotion 0.676 (sd 0.024)  valence r +0.666
+[whisper minus acoustic] layer 18: emotion 0.679 (sd 0.029)  valence r +0.666
+[whisper minus acoustic] layer 19: emotion 0.676 (sd 0.028)  valence r +0.666
+[whisper minus acoustic] layer 20: emotion 0.674 (sd 0.029)  valence r +0.668
+[whisper minus acoustic] layer 21: emotion 0.673 (sd 0.025)  valence r +0.669
+[whisper minus acoustic] layer 22: emotion 0.668 (sd 0.024)  valence r +0.672
+[whisper minus acoustic] layer 23: emotion 0.666 (sd 0.033)  valence r +0.669
+[whisper minus acoustic] layer 24: emotion 0.660 (sd 0.031)  valence r +0.664
+[whisper minus eGeMAPS] layer 0: emotion 0.365 (sd 0.012)  valence r +0.281
+[whisper minus eGeMAPS] layer 1: emotion 0.421 (sd 0.017)  valence r +0.364
+[whisper minus eGeMAPS] layer 2: emotion 0.454 (sd 0.021)  valence r +0.400
+[whisper minus eGeMAPS] layer 3: emotion 0.486 (sd 0.022)  valence r +0.432
+[whisper minus eGeMAPS] layer 4: emotion 0.512 (sd 0.023)  valence r +0.468
+[whisper minus eGeMAPS] layer 5: emotion 0.522 (sd 0.028)  valence r +0.485
+[whisper minus eGeMAPS] layer 6: emotion 0.545 (sd 0.024)  valence r +0.498
+[whisper minus eGeMAPS] layer 7: emotion 0.560 (sd 0.025)  valence r +0.511
+[whisper minus eGeMAPS] layer 8: emotion 0.573 (sd 0.031)  valence r +0.524
+[whisper minus eGeMAPS] layer 9: emotion 0.580 (sd 0.031)  valence r +0.555
+[whisper minus eGeMAPS] layer 10: emotion 0.590 (sd 0.035)  valence r +0.562
+[whisper minus eGeMAPS] layer 11: emotion 0.601 (sd 0.036)  valence r +0.572
+[whisper minus eGeMAPS] layer 12: emotion 0.614 (sd 0.030)  valence r +0.576  | shuffled 95%: acc 0.176, r +0.027
+[whisper minus eGeMAPS] layer 13: emotion 0.622 (sd 0.033)  valence r +0.579
+[whisper minus eGeMAPS] layer 14: emotion 0.617 (sd 0.026)  valence r +0.579
+[whisper minus eGeMAPS] layer 15: emotion 0.613 (sd 0.028)  valence r +0.580
+[whisper minus eGeMAPS] layer 16: emotion 0.611 (sd 0.029)  valence r +0.579
+[whisper minus eGeMAPS] layer 17: emotion 0.613 (sd 0.035)  valence r +0.578
+[whisper minus eGeMAPS] layer 18: emotion 0.613 (sd 0.030)  valence r +0.583
+[whisper minus eGeMAPS] layer 19: emotion 0.610 (sd 0.031)  valence r +0.589
+[whisper minus eGeMAPS] layer 20: emotion 0.611 (sd 0.030)  valence r +0.589
+[whisper minus eGeMAPS] layer 21: emotion 0.610 (sd 0.032)  valence r +0.590
+[whisper minus eGeMAPS] layer 22: emotion 0.608 (sd 0.025)  valence r +0.585
+[whisper minus eGeMAPS] layer 23: emotion 0.603 (sd 0.032)  valence r +0.585
+[whisper minus eGeMAPS] layer 24: emotion 0.604 (sd 0.029)  valence r +0.584
+best layer 12; saved probe_results_whisper-medium_egemaps_shuffle.json, probe_layers_whisper-medium_egemaps_shuffle.png, confusion_whisper-medium_egemaps_shuffle.png
